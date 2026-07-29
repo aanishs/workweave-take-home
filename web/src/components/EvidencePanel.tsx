@@ -141,7 +141,16 @@ function ContributionItem({ contribution: c, expanded, onToggle }: ContributionI
           <div className="acc-footer">
             <span>
               Iteration intensity:{" "}
-              <strong className="num">{fmtIterationIntensity(c.iterationIntensity)}</strong>
+              <strong
+                className="num"
+                title={
+                  c.iterationIntensity === null
+                    ? undefined
+                    : String(c.iterationIntensity)
+                }
+              >
+                {fmtIterationIntensity(c.iterationIntensity)}
+              </strong>
             </span>
             <a href={c.url} target="_blank" rel="noopener noreferrer">
               View PR on GitHub <IconExternal />
@@ -150,6 +159,19 @@ function ContributionItem({ contribution: c, expanded, onToggle }: ContributionI
         </div>
       )}
     </div>
+  );
+}
+
+/** Adjudication disclosures ([ADJUDICATED 2→1: …]) stay visible by design;
+ *  the bracketed suffix just renders muted. */
+function renderJustification(text: string) {
+  const m = /^([\s\S]*?)(\[ADJUDICATED[^\]]*\])\s*$/.exec(text);
+  if (!m || m[1] === undefined || m[2] === undefined) return text;
+  return (
+    <>
+      {m[1]}
+      <span className="adjudication-note">{m[2]}</span>
+    </>
   );
 }
 
@@ -176,7 +198,7 @@ function Dimension({ label, rating, contributionUrl }: DimensionProps) {
         <span className="dim-rating num">{rating.rating}/3</span>
       </div>
       <p className="dim-just">
-        {rating.justification}{" "}
+        {renderJustification(rating.justification)}{" "}
         {rating.basis === "fact" ? (
           <span className="pill pill-fact">fact</span>
         ) : (

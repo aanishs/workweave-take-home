@@ -125,7 +125,7 @@ export function MethodologyDrawer({ snapshot, onClose }: MethodologyDrawerProps)
             </p>
           )}
 
-          <h3>Next five considered (ranks 6–10)</h3>
+          <h3>Next considered (ranks {snapshot.top5.length + 1}+)</h3>
           <table className="drawer-table">
             <thead>
               <tr>
@@ -136,19 +136,34 @@ export function MethodologyDrawer({ snapshot, onClose }: MethodologyDrawerProps)
               </tr>
             </thead>
             <tbody>
-              {snapshot.nextConsidered.map((n, i) => (
-                <tr key={n.login}>
-                  <td className="num">{snapshot.top5.length + i + 1}</td>
-                  <td>{n.login}</td>
-                  <td className="num">{fmtScore(n.portfolioScore)}</td>
-                  <td>
-                    <a href={n.bestPrUrl} target="_blank" rel="noopener noreferrer">
-                      {n.bestPrUrl.replace("https://github.com/PostHog/posthog/pull/", "#")}{" "}
-                      <IconExternal />
-                    </a>
-                  </td>
-                </tr>
-              ))}
+              {(() => {
+                // Competition numbering: equal portfolio scores share a rank
+                // and the next distinct score jumps by the tie-group size.
+                let rank = snapshot.top5.length + 1;
+                let prevScore: number | null = null;
+                return snapshot.nextConsidered.map((n, i) => {
+                  if (prevScore !== null && n.portfolioScore !== prevScore) {
+                    rank = snapshot.top5.length + 1 + i;
+                  }
+                  prevScore = n.portfolioScore;
+                  return (
+                    <tr key={n.login}>
+                      <td className="num">{rank}</td>
+                      <td>{n.login}</td>
+                      <td className="num">{fmtScore(n.portfolioScore)}</td>
+                      <td>
+                        <a href={n.bestPrUrl} target="_blank" rel="noopener noreferrer">
+                          {n.bestPrUrl.replace(
+                            "https://github.com/PostHog/posthog/pull/",
+                            "#"
+                          )}{" "}
+                          <IconExternal />
+                        </a>
+                      </td>
+                    </tr>
+                  );
+                });
+              })()}
             </tbody>
           </table>
 

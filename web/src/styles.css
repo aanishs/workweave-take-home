@@ -481,6 +481,13 @@ button {
   color: var(--text-muted);
 }
 
+/* Deliberate disclosure, visibly present but visually quiet. */
+.adjudication-note {
+  font-size: 11px;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
 /* ---------- accordion ---------- */
 
 .accordion {

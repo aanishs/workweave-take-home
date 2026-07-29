@@ -33,7 +33,10 @@ export function fmtScore(n: number): string {
   return n.toFixed(2);
 }
 
-/** Iteration intensity is a ratio; null means n/a (zero net additions). */
+/** Iteration intensity is a ratio; null means n/a (zero net additions).
+ *  Real outliers reach 646.33 — cap the display, exact value goes in title. */
 export function fmtIterationIntensity(v: number | null): string {
-  return v === null ? "n/a" : v.toFixed(1);
+  if (v === null) return "n/a";
+  if (v > 50) return "50+";
+  return v.toFixed(1);
 }
