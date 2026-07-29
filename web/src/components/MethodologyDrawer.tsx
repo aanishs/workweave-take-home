@@ -75,7 +75,13 @@ export function MethodologyDrawer({ snapshot, onClose }: MethodologyDrawerProps)
       >
         <div className="drawer-head">
           <h2>Methodology</h2>
-          <button type="button" ref={closeRef} className="drawer-close" onClick={onClose}>
+          <button
+            type="button"
+            ref={closeRef}
+            className="drawer-close"
+            aria-label="Close methodology"
+            onClick={onClose}
+          >
             Close <IconClose />
           </button>
         </div>

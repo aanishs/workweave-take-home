@@ -112,7 +112,12 @@ function ContributionItem({ contribution: c, expanded, onToggle }: ContributionI
         <div id={regionId} className="acc-body" role="region">
           <div className="dims">
             {DIMENSION_LABELS.map(({ key, label }) => (
-              <Dimension key={key} label={label} rating={c.deepRating[key]} />
+              <Dimension
+                key={key}
+                label={label}
+                rating={c.deepRating[key]}
+                contributionUrl={c.url}
+              />
             ))}
           </div>
           {c.negativeEvidence.length > 0 && (
@@ -148,7 +153,17 @@ function ContributionItem({ contribution: c, expanded, onToggle }: ContributionI
   );
 }
 
-function Dimension({ label, rating }: { label: string; rating: DimensionRating }) {
+interface DimensionProps {
+  label: string;
+  rating: DimensionRating;
+  /** The contribution's own PR URL — the card's "View PR" already covers it. */
+  contributionUrl: string;
+}
+
+function Dimension({ label, rating, contributionUrl }: DimensionProps) {
+  // Full-string compare on purpose: a #fragment deep link into the same PR is
+  // distinct evidence and must stay visible.
+  const showEvidence = rating.evidenceUrl !== contributionUrl;
   return (
     <div className="dim">
       <div className="dim-head">
@@ -166,15 +181,21 @@ function Dimension({ label, rating }: { label: string; rating: DimensionRating }
           <span className="pill pill-fact">fact</span>
         ) : (
           <span className="basis-inference">inference</span>
-        )}{" "}
-        <a
-          href={rating.evidenceUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Evidence for ${label.toLowerCase()}`}
-        >
-          evidence <IconExternal />
-        </a>
+        )}
+        {showEvidence && (
+          <>
+            {" "}
+            <a
+              href={rating.evidenceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Evidence for ${label.toLowerCase()}`}
+              title={rating.evidenceUrl}
+            >
+              evidence <IconExternal />
+            </a>
+          </>
+        )}
       </p>
     </div>
   );

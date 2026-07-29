@@ -10,6 +10,7 @@ import { Header } from "./components/Header";
 import { Rail } from "./components/Rail";
 import { EvidencePanel } from "./components/EvidencePanel";
 import { MethodologyDrawer } from "./components/MethodologyDrawer";
+import { PulseStrip } from "./components/PulseStrip";
 import { IconWarning } from "./components/icons";
 import "./styles.css";
 
@@ -94,6 +95,7 @@ export function App() {
         />
         <EvidencePanel key={selected.login} contributor={selected} />
       </div>
+      {snapshot.pulse !== undefined && <PulseStrip pulse={snapshot.pulse} />}
       {drawerOpen && (
         <MethodologyDrawer snapshot={snapshot} onClose={() => setDrawerOpen(false)} />
       )}
