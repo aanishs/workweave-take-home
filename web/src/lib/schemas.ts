@@ -253,6 +253,35 @@ export const ImpactSnapshot = z.object({
   nextConsidered: z.array(NextConsidered),
   signalsNotScored: z.array(SignalNotScored),
   methodologyNote: z.string().min(1),
+  /** Code-flow graph — deterministic Layer-1 churn: which window PRs superseded
+   *  lines of which earlier window PRs (git-blame attribution, noise-filtered).
+   *  UNINTERPRETED data: superseding is usually iteration or planned direction
+   *  change, NOT criticism — the UI must render that disclaimer. Never a rank
+   *  input. Optional: absence never blocks publish or render. */
+  churnGraph: z
+    .object({
+      disclaimer: z.string().min(1),
+      /** capped top edges by lines; neutral vocabulary by design */
+      topEdges: z
+        .array(
+          z.object({
+            byPr: z.number().int(),
+            byAuthor: z.string(),
+            ofPr: z.number().int(),
+            ofAuthor: z.string(),
+            lines: z.number().int().positive(),
+          })
+        )
+        .max(100),
+      /** cross-author aggregates, "from→to" */
+      authorPairs: z
+        .array(z.object({ pair: z.string(), lines: z.number().int().positive() }))
+        .max(100),
+      /** same-author supersession = healthy iteration, shown separately */
+      selfIterationLines: z.number().int().nonnegative(),
+      totalEdges: z.number().int().nonnegative(),
+    })
+    .optional(),
   /** Repo pulse — deterministic repo-level trivia. The repo is the character;
    *  people are never gamified (no streaks, no per-person badges). Optional:
    *  absence never blocks publish or render. */

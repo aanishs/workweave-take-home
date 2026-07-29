@@ -723,6 +723,62 @@
     }
   ],
   "methodologyNote": "GitHub-observable impact, not total performance. Every merged PR in the frozen 90-day window was individually triaged against anchored examples; the top 10 contributors were deep-rated on cited evidence by a single judge; 5 published. Association is not employment.",
+  "churnGraph": {
+    "disclaimer": "Deterministic git-blame attribution only. Superseded code is USUALLY healthy iteration or a planned direction change — this graph is uninterpreted and does not affect any ranking.",
+    "topEdges": [
+      {
+        "byPr": 30011,
+        "byAuthor": "fixture-grace",
+        "ofPr": 30001,
+        "ofAuthor": "fixture-ada",
+        "lines": 340
+      },
+      {
+        "byPr": 30021,
+        "byAuthor": "fixture-alan",
+        "ofPr": 30001,
+        "ofAuthor": "fixture-ada",
+        "lines": 120
+      },
+      {
+        "byPr": 30031,
+        "byAuthor": "fixture-edsger",
+        "ofPr": 30012,
+        "ofAuthor": "fixture-grace",
+        "lines": 85
+      },
+      {
+        "byPr": 30041,
+        "byAuthor": "fixture-barbara",
+        "ofPr": 30022,
+        "ofAuthor": "fixture-alan",
+        "lines": 60
+      },
+      {
+        "byPr": 30012,
+        "byAuthor": "fixture-grace",
+        "ofPr": 30032,
+        "ofAuthor": "fixture-edsger",
+        "lines": 45
+      }
+    ],
+    "authorPairs": [
+      {
+        "pair": "fixture-grace→fixture-ada",
+        "lines": 340
+      },
+      {
+        "pair": "fixture-alan→fixture-ada",
+        "lines": 120
+      },
+      {
+        "pair": "fixture-edsger→fixture-grace",
+        "lines": 85
+      }
+    ],
+    "selfIterationLines": 4210,
+    "totalEdges": 512
+  },
   "pulse": {
     "busiestDay": {
       "date": "2026-06-16",
