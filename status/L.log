@@ -3,3 +3,4 @@
 [18:09] LEAD TOOLING READY — score.ts (24 tests green), publish.ts gates, verify.ts anti-circular harness, vercel.json
 [18:12] ADVERSE LEAD TOOLING READY — P1:8 fixed:8 P2:2 fixed:1 deferred:1 (two-pass verifier isolation declined per §6 single-pass design)
 [18:17] PREVIEW DEPLOYED — https://web-1b5gggba0-aanishs-projects.vercel.app (fixture, banner active, headers verified, protection disabled, project renamed posthog-impact). DEVIATION NOTED: CLI v58 put deploy on production target; mitigated — gate 5 hard-fails on fixture banner, real data replaces at L5
+[18:18] ADVERSE PREVIEW DEPLOYED — P1:0 P2:4 fixed:4 (checklist hardening)

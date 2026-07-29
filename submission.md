@@ -32,5 +32,8 @@
 - [ ] Resize to 1280×700 — no horizontal scroll
 - [ ] Devtools network tab: same-origin requests only
 - [ ] Load comfortably under 10 s
-- [ ] Session exports secret-scanned
+- [ ] Session exports secret-scanned — scan EXTRACTED files (not zip bytes), patterns: `ghp_|gho_|github_pat_|sk-|vercel.*token|AKIA|Bearer |authorization:`
+- [ ] Stale-fixture sweep: deployed HTML + JSON contain no "FIXTURE", no fixture-* logins, `"fixture": false` only
+- [ ] Dashboard URL filled in above, clickable, and matches the verified production alias
+- [ ] `grep -E '_____|___ ' submission.md` returns ONLY this line (no unfilled placeholders)
 - [ ] Timer stopped, time recorded
