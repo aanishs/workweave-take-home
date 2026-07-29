@@ -11,3 +11,4 @@
 [19:08] PULSE DATA READY — real corpus stats computed; snapshot field optional; UI strip remains stretch
 [19:20] L4-L5 DRESS REHEARSAL PASS — full chain on synthetic data: all gates fire correctly, happy path publishes; 2 bugs fixed (error-order, signals fallback)
 [19:21] SURVIVAL L1 RUNNING — map done (11,441 commits↔PRs), repo-wide blame in background; graph mode ready
+[19:34] SUBMISSION PACKET DRAFTED — README, 10k-char approach story ([BLANKS] pending real results), 5-slot upload plan
