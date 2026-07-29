@@ -426,13 +426,17 @@ ${JUDGE_RUBRIC}
 <candidate-data>
 ${candidateData}
 </candidate-data>`;
+  // Prompt goes via stdin ("-"): with an argv prompt and a piped stdin, codex
+  // waits on "additional input from stdin" and exits with empty output.
   return new Promise((resolve, reject) => {
-    execFile(
+    const child = execFile(
       "codex",
-      ["exec", prompt, "-s", "read-only", "-c", 'model_reasoning_effort="medium"'],
+      ["exec", "-", "-s", "read-only", "-c", 'model_reasoning_effort="medium"'],
       { timeout: JUDGE_TIMEOUT_MS, maxBuffer: 50 * 1024 * 1024 },
       (err, stdout) => (err ? reject(err) : resolve(stdout))
     );
+    child.stdin?.write(prompt);
+    child.stdin?.end();
   });
 }
 
