@@ -1,0 +1,387 @@
+{
+  "fallback": false,
+  "shortlist": [
+    {
+      "login": "webjunkie",
+      "association": "CONTRIBUTOR",
+      "score": 8.75,
+      "c5": 3,
+      "c4": 33,
+      "c3": 79,
+      "topPrs": [
+        {
+          "prNumber": 52408,
+          "significance": 5
+        },
+        {
+          "prNumber": 68872,
+          "significance": 5
+        },
+        {
+          "prNumber": 70407,
+          "significance": 5
+        },
+        {
+          "prNumber": 57934,
+          "significance": 4
+        },
+        {
+          "prNumber": 59664,
+          "significance": 4
+        },
+        {
+          "prNumber": 60700,
+          "significance": 4
+        }
+      ]
+    },
+    {
+      "login": "Gilbert09",
+      "association": "MEMBER",
+      "score": 8.5,
+      "c5": 2,
+      "c4": 45,
+      "c3": 461,
+      "topPrs": [
+        {
+          "prNumber": 72023,
+          "significance": 5
+        },
+        {
+          "prNumber": 73588,
+          "significance": 5
+        },
+        {
+          "prNumber": 55946,
+          "significance": 4
+        },
+        {
+          "prNumber": 56132,
+          "significance": 4
+        },
+        {
+          "prNumber": 56478,
+          "significance": 4
+        },
+        {
+          "prNumber": 56487,
+          "significance": 4
+        }
+      ]
+    },
+    {
+      "login": "andrewm4894",
+      "association": "MEMBER",
+      "score": 8,
+      "c5": 1,
+      "c4": 29,
+      "c3": 94,
+      "topPrs": [
+        {
+          "prNumber": 57757,
+          "significance": 5
+        },
+        {
+          "prNumber": 54588,
+          "significance": 4
+        },
+        {
+          "prNumber": 54589,
+          "significance": 4
+        },
+        {
+          "prNumber": 54591,
+          "significance": 4
+        },
+        {
+          "prNumber": 55185,
+          "significance": 4
+        },
+        {
+          "prNumber": 56938,
+          "significance": 4
+        }
+      ]
+    },
+    {
+      "login": "jose-sequeira",
+      "association": "CONTRIBUTOR",
+      "score": 8,
+      "c5": 1,
+      "c4": 21,
+      "c3": 31,
+      "topPrs": [
+        {
+          "prNumber": 72823,
+          "significance": 5
+        },
+        {
+          "prNumber": 58802,
+          "significance": 4
+        },
+        {
+          "prNumber": 60223,
+          "significance": 4
+        },
+        {
+          "prNumber": 60618,
+          "significance": 4
+        },
+        {
+          "prNumber": 60832,
+          "significance": 4
+        },
+        {
+          "prNumber": 61077,
+          "significance": 4
+        }
+      ]
+    },
+    {
+      "login": "matheus-vb",
+      "association": "MEMBER",
+      "score": 8,
+      "c5": 1,
+      "c4": 14,
+      "c3": 21,
+      "topPrs": [
+        {
+          "prNumber": 61317,
+          "significance": 5
+        },
+        {
+          "prNumber": 58460,
+          "significance": 4
+        },
+        {
+          "prNumber": 58882,
+          "significance": 4
+        },
+        {
+          "prNumber": 61179,
+          "significance": 4
+        },
+        {
+          "prNumber": 67940,
+          "significance": 4
+        },
+        {
+          "prNumber": 67984,
+          "significance": 4
+        }
+      ]
+    },
+    {
+      "login": "yasen-posthog",
+      "association": "CONTRIBUTOR",
+      "score": 8,
+      "c5": 1,
+      "c4": 12,
+      "c3": 28,
+      "topPrs": [
+        {
+          "prNumber": 67329,
+          "significance": 5
+        },
+        {
+          "prNumber": 56037,
+          "significance": 4
+        },
+        {
+          "prNumber": 57364,
+          "significance": 4
+        },
+        {
+          "prNumber": 58011,
+          "significance": 4
+        },
+        {
+          "prNumber": 61229,
+          "significance": 4
+        },
+        {
+          "prNumber": 62103,
+          "significance": 4
+        }
+      ]
+    },
+    {
+      "login": "mayteio",
+      "association": "CONTRIBUTOR",
+      "score": 8,
+      "c5": 1,
+      "c4": 11,
+      "c3": 25,
+      "topPrs": [
+        {
+          "prNumber": 72913,
+          "significance": 5
+        },
+        {
+          "prNumber": 60388,
+          "significance": 4
+        },
+        {
+          "prNumber": 61001,
+          "significance": 4
+        },
+        {
+          "prNumber": 63583,
+          "significance": 4
+        },
+        {
+          "prNumber": 64001,
+          "significance": 4
+        },
+        {
+          "prNumber": 70823,
+          "significance": 4
+        }
+      ]
+    },
+    {
+      "login": "benjackwhite",
+      "association": "CONTRIBUTOR",
+      "score": 8,
+      "c5": 1,
+      "c4": 10,
+      "c3": 30,
+      "topPrs": [
+        {
+          "prNumber": 64997,
+          "significance": 5
+        },
+        {
+          "prNumber": 50936,
+          "significance": 4
+        },
+        {
+          "prNumber": 57142,
+          "significance": 4
+        },
+        {
+          "prNumber": 61452,
+          "significance": 4
+        },
+        {
+          "prNumber": 62616,
+          "significance": 4
+        },
+        {
+          "prNumber": 63988,
+          "significance": 4
+        }
+      ]
+    },
+    {
+      "login": "sortafreel",
+      "association": "CONTRIBUTOR",
+      "score": 8,
+      "c5": 1,
+      "c4": 8,
+      "c3": 9,
+      "topPrs": [
+        {
+          "prNumber": 64651,
+          "significance": 5
+        },
+        {
+          "prNumber": 56241,
+          "significance": 4
+        },
+        {
+          "prNumber": 57655,
+          "significance": 4
+        },
+        {
+          "prNumber": 57835,
+          "significance": 4
+        },
+        {
+          "prNumber": 64869,
+          "significance": 4
+        },
+        {
+          "prNumber": 66456,
+          "significance": 4
+        }
+      ]
+    },
+    {
+      "login": "mariusandra",
+      "association": "COLLABORATOR",
+      "score": 8,
+      "c5": 1,
+      "c4": 5,
+      "c3": 15,
+      "topPrs": [
+        {
+          "prNumber": 61108,
+          "significance": 5
+        },
+        {
+          "prNumber": 61781,
+          "significance": 4
+        },
+        {
+          "prNumber": 63257,
+          "significance": 4
+        },
+        {
+          "prNumber": 63292,
+          "significance": 4
+        },
+        {
+          "prNumber": 64059,
+          "significance": 4
+        },
+        {
+          "prNumber": 70015,
+          "significance": 4
+        }
+      ]
+    }
+  ],
+  "nearMisses": [
+    {
+      "prNumber": 63448,
+      "login": "rorylshanks",
+      "title": "feat(hogql): add events json schema support",
+      "significance": 5,
+      "reason": "Platform-level events schema migration to native JSON cutting events storage 70-80% at massive scale",
+      "url": "https://github.com/PostHog/posthog/pull/63448"
+    },
+    {
+      "prNumber": 69107,
+      "login": "daniloc",
+      "title": "fix(agent_platform): harden platform invariants across bug-classes",
+      "significance": 5,
+      "reason": "platform-wide security hardening closing IDOR, fail-open, and unbounded-input bug classes across 109 files",
+      "url": "https://github.com/PostHog/posthog/pull/69107"
+    },
+    {
+      "prNumber": 69690,
+      "login": "tomasfarias",
+      "title": "feat(s3): Role based authentication for s3 batch export",
+      "significance": 5,
+      "reason": "Implements role-based double-hop STS authentication for S3/Redshift batch exports; closes issue, exceptional 69 reviews",
+      "url": "https://github.com/PostHog/posthog/pull/69690"
+    },
+    {
+      "prNumber": 70604,
+      "login": "charlesvien",
+      "title": "feat(desktop): Implement loops ➿",
+      "significance": 5,
+      "reason": "Major new platform capability for cloud-executed agent automations, exceptional 40-review engagement across backend and MCP surface",
+      "url": "https://github.com/PostHog/posthog/pull/70604"
+    },
+    {
+      "prNumber": 46846,
+      "login": "abhischekt",
+      "title": "fix(billing): Refresh org before applying usage quota limiting",
+      "significance": 4,
+      "reason": "Critical billing correctness fix preventing customer usage/limit data from being clobbered mid-cron, 11 reviews, real incident.",
+      "url": "https://github.com/PostHog/posthog/pull/46846"
+    }
+  ]
+}

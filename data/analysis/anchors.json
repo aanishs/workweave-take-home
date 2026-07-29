@@ -1,0 +1,38 @@
+[
+  {
+    "prNumber": 69187,
+    "title": "chore(frontend): fix 'wether' typos in comments",
+    "significance": 0,
+    "rationale": "cosmetic comment-only typo fix (+4/-4); no behavior change, no user-visible consequence"
+  },
+  {
+    "prNumber": 71585,
+    "title": "chore: update readme with self-driving positioning",
+    "significance": 1,
+    "rationale": "minor documentation/copy improvement; useful but no functional change and local in effect"
+  },
+  {
+    "prNumber": 69090,
+    "title": "fix(llma): highlight correct span in sidebar when deep-linking via event",
+    "significance": 2,
+    "rationale": "small scoped bugfix in one product flow, closes a linked issue, reviewed; users of that flow notice"
+  },
+  {
+    "prNumber": 67931,
+    "title": "feat(infra): add SSE connection metrics and event loop lag gauge",
+    "significance": 3,
+    "rationale": "solid scoped feature (+279, 15 files, 4 reviews, closes an issue) adding real observability capability to one subsystem"
+  },
+  {
+    "prNumber": 71874,
+    "title": "feat(managed-migrations): add trial run API and UI",
+    "significance": 4,
+    "rationale": "subsystem-level capability (API + UI, +1220, 26 reviews drawn) that de-risks customer migrations; broad corroborated engagement"
+  },
+  {
+    "prNumber": 72913,
+    "title": "feat(workflows): encrypt secret function inputs on hog flow actions",
+    "significance": 5,
+    "rationale": "platform-level security work encrypting customer secrets across workflow actions (+1053, 23 reviews, closes an issue); rare clearly-consequential class"
+  }
+]
