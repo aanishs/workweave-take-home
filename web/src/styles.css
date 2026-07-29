@@ -181,7 +181,12 @@ button {
   padding: 8px 16px;
   font-weight: 600;
   font-size: 13px;
-  transition: background var(--ease-fast);
+  transition: background var(--ease-fast), transform var(--ease-fast);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn-methodology:active {
+    transform: translateY(1px);
+  }
 }
 @media (hover: hover) {
   .btn-methodology:hover {
@@ -253,12 +258,20 @@ button {
   border-radius: var(--radius-card);
   padding: 12px;
   box-shadow: var(--shadow-card);
-  transition: border-color var(--ease-fast);
+  transition: border-color var(--ease-fast), transform var(--ease-fast);
 }
 @media (hover: hover) {
   .rail-item:hover {
     border-color: var(--action-primary-hover);
   }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .rail-item:hover {
+    transform: translateY(-1px);
+  }
+}
+.rail-item:active {
+  transform: none;
 }
 .rail-item.selected {
   border-color: var(--action-primary);
@@ -318,6 +331,23 @@ button {
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+/* The panel remounts per selected contributor — a soft entrance sells the swap. */
+@media (prefers-reduced-motion: no-preference) {
+  .panel {
+    animation: rise-in 0.22s ease;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .panel-head {
@@ -715,6 +745,20 @@ button {
   background: rgba(84, 37, 31, 0.28);
   z-index: var(--z-overlay);
 }
+@media (prefers-reduced-motion: no-preference) {
+  .drawer-backdrop {
+    animation: fade-in 0.2s ease;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
 
 .drawer {
   position: fixed;
@@ -728,6 +772,22 @@ button {
   z-index: var(--z-drawer);
   display: flex;
   flex-direction: column;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .drawer {
+    animation: drawer-in 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .drawer-head {
