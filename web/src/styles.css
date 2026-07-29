@@ -816,6 +816,139 @@ button {
   text-align: center;
 }
 
+/* ---------- subject focus (one author at a time) ---------- */
+
+.subject-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.subject-cycle {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  color: var(--action-primary);
+  transition: border-color var(--ease-fast);
+}
+@media (hover: hover) {
+  .subject-cycle:hover {
+    border-color: var(--action-primary);
+  }
+}
+
+.subject-cycle-prev {
+  display: flex;
+  transform: rotate(180deg);
+}
+
+.subject-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.subject-pill {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: border-color var(--ease-fast), background var(--ease-fast);
+}
+@media (hover: hover) {
+  .subject-pill:hover {
+    border-color: var(--action-primary);
+  }
+}
+.subject-pill[aria-pressed="true"] {
+  background: var(--action-primary);
+  border-color: var(--action-primary);
+  color: #fff;
+}
+
+.subject-view {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.subject-col {
+  min-width: 0;
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.subject-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.subject-row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+}
+.subject-row-top strong {
+  color: var(--text-heading);
+}
+.subject-row-top .num {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.subject-bar-track {
+  height: 8px;
+  background: var(--surface-recessed);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 4px 0;
+}
+
+.subject-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--action-primary);
+}
+
+.subject-row-links {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.subject-empty {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  padding: 8px 0;
+}
+
+@media (max-width: 1023px) {
+  .subject-view {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 1023px) {
   .flow-grid {
     grid-template-columns: 1fr;

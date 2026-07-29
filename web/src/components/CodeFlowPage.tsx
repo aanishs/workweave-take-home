@@ -1,10 +1,11 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { ResponsiveChord } from "@nivo/chord";
 import type { ImpactSnapshot } from "../lib/schemas";
 import { fmtInt } from "../lib/format";
 import { IconChevron, IconExternal, IconWarning } from "./icons";
 
 type ChurnGraph = NonNullable<ImpactSnapshot["churnGraph"]>;
+type Edge = ChurnGraph["topEdges"][number];
 
 const prUrl = (n: number) => `https://github.com/PostHog/posthog/pull/${n}`;
 
@@ -40,6 +41,8 @@ interface CodeFlowPageProps {
  * is uninterpreted git-blame data about real people and feeds no score.
  */
 export function CodeFlowPage({ graph, fixture }: CodeFlowPageProps) {
+  /** null = the all-authors chord overview. */
+  const [subject, setSubject] = useState<string | null>(null);
   // The chord matrix is SYMMETRIC (total lines flowing between a pair) so an
   // author's arc reflects total involvement — d3-chord sizes arcs by row sums,
   // and a purely built-upon author would otherwise collapse to a sliver.
@@ -79,6 +82,10 @@ export function CodeFlowPage({ graph, fixture }: CodeFlowPageProps) {
     return { authors, matrix, edges, directed };
   }, [graph]);
 
+  // A subject that fell out of the filtered author set degrades to overview.
+  const activeSubject =
+    subject !== null && authors.includes(subject) ? subject : null;
+
   return (
     <div className="flow-page">
       {fixture && (
@@ -116,14 +123,24 @@ export function CodeFlowPage({ graph, fixture }: CodeFlowPageProps) {
 
       <div className="flow-self">
         <span className="flow-self-num num">{fmtInt(graph.selfIterationLines)}</span>{" "}
-        lines superseded by their own authors — healthy iteration. The chord
-        below shows only cross-author flows.
+        lines superseded by their own authors — healthy iteration. The views
+        below show only cross-author flows.
       </div>
+
+      {edges.length > 0 && (
+        <SubjectBar
+          authors={authors}
+          subject={activeSubject}
+          onSelect={setSubject}
+        />
+      )}
 
       {edges.length === 0 ? (
         <p className="flow-empty">
           No cross-author supersession edges were measured in this window.
         </p>
+      ) : activeSubject !== null ? (
+        <SubjectView subject={activeSubject} edges={edges} />
       ) : (
         <div className="flow-grid">
           <div
@@ -206,6 +223,158 @@ export function CodeFlowPage({ graph, fixture }: CodeFlowPageProps) {
         </div>
       )}
 
+    </div>
+  );
+}
+
+interface SubjectBarProps {
+  authors: string[];
+  subject: string | null;
+  onSelect: (s: string | null) => void;
+}
+
+/** One subject at a time; ‹ › cycles through All + every author. */
+function SubjectBar({ authors, subject, onSelect }: SubjectBarProps) {
+  const order: Array<string | null> = [null, ...authors];
+  const cycle = (dir: 1 | -1) => {
+    const i = order.findIndex((v) => v === subject);
+    onSelect(order[(i + dir + order.length) % order.length] ?? null);
+  };
+  return (
+    <div className="subject-bar">
+      <button
+        type="button"
+        className="subject-cycle"
+        aria-label="Previous author"
+        onClick={() => cycle(-1)}
+      >
+        <span className="subject-cycle-prev">
+          <IconChevron />
+        </span>
+      </button>
+      <div className="subject-pills" aria-label="Focus on one author">
+        <button
+          type="button"
+          className="subject-pill"
+          aria-pressed={subject === null}
+          onClick={() => onSelect(null)}
+        >
+          All authors
+        </button>
+        {authors.map((a) => (
+          <button
+            key={a}
+            type="button"
+            className="subject-pill"
+            aria-pressed={subject === a}
+            onClick={() => onSelect(a)}
+          >
+            {a}
+          </button>
+        ))}
+      </div>
+      <button
+        type="button"
+        className="subject-cycle"
+        aria-label="Next author"
+        onClick={() => cycle(1)}
+      >
+        <IconChevron />
+      </button>
+    </div>
+  );
+}
+
+interface FlowRow {
+  other: string;
+  lines: number;
+  ofPr: number;
+  byPr: number;
+}
+
+/** The focused view: one subject, their two flow directions side by side. */
+function SubjectView({ subject, edges }: { subject: string; edges: Edge[] }) {
+  const built: FlowRow[] = edges
+    .filter((e) => e.byAuthor === subject)
+    .map((e) => ({ other: e.ofAuthor, lines: e.lines, ofPr: e.ofPr, byPr: e.byPr }));
+  const builtUpon: FlowRow[] = edges
+    .filter((e) => e.ofAuthor === subject)
+    .map((e) => ({ other: e.byAuthor, lines: e.lines, ofPr: e.ofPr, byPr: e.byPr }));
+  const max = Math.max(
+    1,
+    ...built.map((r) => r.lines),
+    ...builtUpon.map((r) => r.lines)
+  );
+  return (
+    <div className="subject-view">
+      <FlowColumn
+        title={`${subject} built upon`}
+        emptyText={`${subject} did not supersede other authors' window code (within the shipped edges).`}
+        rows={built}
+        max={max}
+      />
+      <FlowColumn
+        title={`Built upon ${subject}'s code`}
+        emptyText={`No shipped edge supersedes ${subject}'s window code.`}
+        rows={builtUpon}
+        max={max}
+      />
+    </div>
+  );
+}
+
+function FlowColumn({
+  title,
+  emptyText,
+  rows,
+  max,
+}: {
+  title: string;
+  emptyText: string;
+  rows: FlowRow[];
+  max: number;
+}) {
+  return (
+    <div className="subject-col">
+      <h2 className="section-label">{title}</h2>
+      {rows.length === 0 ? (
+        <p className="subject-empty">{emptyText}</p>
+      ) : (
+        <ul className="subject-rows">
+          {rows.map((r) => (
+            <li key={`${r.byPr}-${r.ofPr}`}>
+              <div className="subject-row-top">
+                <strong>{r.other}</strong>
+                <span className="num">{fmtInt(r.lines)} lines</span>
+              </div>
+              <div className="subject-bar-track">
+                <div
+                  className="subject-bar-fill"
+                  style={{ width: `${Math.min(100, (r.lines / max) * 100)}%` }}
+                />
+              </div>
+              <div className="subject-row-links">
+                superseded code in{" "}
+                <a
+                  href={prUrl(r.ofPr)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  PR #{r.ofPr} <IconExternal />
+                </a>{" "}
+                via{" "}
+                <a
+                  href={prUrl(r.byPr)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  PR #{r.byPr} <IconExternal />
+                </a>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
