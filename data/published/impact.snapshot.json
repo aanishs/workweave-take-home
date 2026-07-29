@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "fixture": false,
-  "generatedAt": "2026-07-29T04:28:12.368Z",
+  "generatedAt": "2026-07-29T04:32:29.336Z",
   "repo": "PostHog/posthog",
   "window": {
     "cutoff": "2026-04-30T01:08:25Z",
@@ -130,7 +130,7 @@
             "changedFiles": 173,
             "reviewThreads": 24,
             "checkState": "SUCCESS",
-            "crossReferencedPrs": 8,
+            "crossReferencedPrs": 5,
             "linkedIssues": []
           },
           "negativeEvidence": []
@@ -280,7 +280,7 @@
             "changedFiles": 109,
             "reviewThreads": 3,
             "checkState": "SUCCESS",
-            "crossReferencedPrs": 22,
+            "crossReferencedPrs": 2,
             "linkedIssues": []
           },
           "negativeEvidence": []
@@ -473,7 +473,7 @@
             "changedFiles": 39,
             "reviewThreads": 46,
             "checkState": "SUCCESS",
-            "crossReferencedPrs": 2,
+            "crossReferencedPrs": 0,
             "linkedIssues": []
           },
           "negativeEvidence": []
@@ -578,7 +578,7 @@
             "changedFiles": 57,
             "reviewThreads": 27,
             "checkState": "SUCCESS",
-            "crossReferencedPrs": 2,
+            "crossReferencedPrs": 0,
             "linkedIssues": []
           },
           "negativeEvidence": []
@@ -623,7 +623,7 @@
             "changedFiles": 74,
             "reviewThreads": 51,
             "checkState": "FAILURE",
-            "crossReferencedPrs": 4,
+            "crossReferencedPrs": 3,
             "linkedIssues": []
           },
           "negativeEvidence": []
@@ -667,7 +667,7 @@
             "changedFiles": 112,
             "reviewThreads": 302,
             "checkState": "SUCCESS",
-            "crossReferencedPrs": 2,
+            "crossReferencedPrs": 1,
             "linkedIssues": []
           },
           "negativeEvidence": []
@@ -728,7 +728,7 @@
             "changedFiles": 974,
             "reviewThreads": 7,
             "checkState": "SUCCESS",
-            "crossReferencedPrs": 32,
+            "crossReferencedPrs": 3,
             "linkedIssues": []
           },
           "negativeEvidence": []

@@ -197,8 +197,8 @@ function ContributionItem({ contribution: c, expanded, onToggle }: ContributionI
               {c.evidenceRefs.crossReferencedPrs > 0 && (
                 <>
                   {" · "}
-                  <span title="Other PRs in the window that reference this one">
-                    {c.evidenceRefs.crossReferencedPrs} related PRs
+                  <span title="Merged PRs inside the analyzed window that reference this one">
+                    {c.evidenceRefs.crossReferencedPrs} related PRs in window
                   </span>
                 </>
               )}

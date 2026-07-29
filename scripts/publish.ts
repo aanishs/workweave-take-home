@@ -333,7 +333,7 @@ function main() {
               changedFiles?: number | string;
               reviewThreadCount?: number | string;
               checkState?: string | null;
-              crossReferencedPrs?: unknown[];
+              crossReferencedPrs?: { number?: number; url?: string }[];
               linkedIssues?: { number?: number; title?: string; url?: string }[];
             }
           | undefined;
@@ -352,7 +352,11 @@ function main() {
                   changedFiles: Number(rawEnr.changedFiles ?? 0),
                   reviewThreads: Number(rawEnr.reviewThreadCount ?? 0),
                   checkState: rawEnr.checkState ?? null,
-                  crossReferencedPrs: (rawEnr.crossReferencedPrs ?? []).length,
+                  // Only count cross-references that are themselves merged PRs
+                  // inside the analyzed window, so the UI's claim is checkable.
+                  crossReferencedPrs: (rawEnr.crossReferencedPrs ?? []).filter(
+                    (x) => x.number !== undefined && corpus.has(Number(x.number))
+                  ).length,
                   linkedIssues: (rawEnr.linkedIssues ?? [])
                     .filter((li) => li.number !== undefined && li.url !== undefined)
                     .map((li) => ({
