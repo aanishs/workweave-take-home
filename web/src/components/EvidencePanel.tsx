@@ -202,9 +202,10 @@ interface DimensionProps {
 }
 
 function Dimension({ label, rating, contributionUrl }: DimensionProps) {
-  // Full-string compare on purpose: a #fragment deep link into the same PR is
-  // distinct evidence and must stay visible.
-  const showEvidence = rating.evidenceUrl !== contributionUrl;
+  // Every rating shows an explicit "view evidence" link — the citation behind
+  // the fact/inference label should be one visible click away, even when it
+  // points at the contribution's own PR.
+  const showEvidence = true;
   return (
     <div className="dim">
       <div className="dim-head">
@@ -230,10 +231,10 @@ function Dimension({ label, rating, contributionUrl }: DimensionProps) {
               href={rating.evidenceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Evidence for ${label.toLowerCase()}`}
+              aria-label={`View evidence for ${label.toLowerCase()}`}
               title={rating.evidenceUrl}
             >
-              evidence <IconExternal />
+              view evidence <IconExternal />
             </a>
           </>
         )}
