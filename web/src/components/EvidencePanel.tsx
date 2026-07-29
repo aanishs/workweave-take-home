@@ -157,6 +157,66 @@ function ContributionItem({ contribution: c, expanded, onToggle }: ContributionI
               hadn&rsquo;t shipped: {c.deepRating.counterfactual}
             </p>
           )}
+          {c.evidenceRefs !== undefined && (
+            <p className="evidence-refs">
+              <span className="evidence-refs-label">Evidence:</span>{" "}
+              <a
+                href={`${c.url}/files`}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Open the diff on GitHub"
+              >
+                {c.evidenceRefs.changedFiles} files changed <IconExternal />
+              </a>
+              {c.evidenceRefs.reviewThreads > 0 && (
+                <>
+                  {" · "}
+                  <a
+                    href={c.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Open the review conversation on GitHub"
+                  >
+                    {c.evidenceRefs.reviewThreads} review threads <IconExternal />
+                  </a>
+                </>
+              )}
+              {c.evidenceRefs.checkState !== null && (
+                <>
+                  {" · "}
+                  <a
+                    href={`${c.url}/checks`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Open CI checks on GitHub"
+                  >
+                    checks {c.evidenceRefs.checkState.toLowerCase()} <IconExternal />
+                  </a>
+                </>
+              )}
+              {c.evidenceRefs.crossReferencedPrs > 0 && (
+                <>
+                  {" · "}
+                  <span title="Other PRs in the window that reference this one">
+                    {c.evidenceRefs.crossReferencedPrs} related PRs
+                  </span>
+                </>
+              )}
+              {c.evidenceRefs.linkedIssues.map((li) => (
+                <span key={li.number}>
+                  {" · "}
+                  <a
+                    href={li.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={li.title}
+                  >
+                    closes #{li.number} <IconExternal />
+                  </a>
+                </span>
+              ))}
+            </p>
+          )}
           <div className="acc-footer">
             <span title={ITERATION_INTENSITY_EXPLAINER}>
               Iteration intensity:{" "}
@@ -202,10 +262,12 @@ interface DimensionProps {
 }
 
 function Dimension({ label, rating, contributionUrl }: DimensionProps) {
-  // Every rating shows an explicit "view evidence" link — the citation behind
-  // the fact/inference label should be one visible click away, even when it
-  // points at the contribution's own PR.
-  const showEvidence = true;
+  // Show a per-rating link ONLY when it cites something other than this
+  // contribution's own PR. Repeating the same link on all four dimensions is
+  // noise; the shared citation is covered by the Evidence row below.
+  // Full-string compare on purpose: a #fragment deep link into the same PR is
+  // distinct evidence and must stay visible.
+  const showEvidence = rating.evidenceUrl !== contributionUrl;
   return (
     <div className="dim">
       <div className="dim-head">

@@ -326,6 +326,17 @@ function main() {
               r.riskReductionQuality.rating * rubric.dimensions.riskReductionQuality) *
               100
           ) / 100;
+        const rawEnr = enrichedRaw
+          .find((e) => e.login === cand.login)
+          ?.contributions.find((c) => Number(c.prNumber) === r.prNumber) as
+          | {
+              changedFiles?: number | string;
+              reviewThreadCount?: number | string;
+              checkState?: string | null;
+              crossReferencedPrs?: unknown[];
+              linkedIssues?: { number?: number; title?: string; url?: string }[];
+            }
+          | undefined;
         return {
           prNumber: r.prNumber,
           title: enr.title,
@@ -335,6 +346,23 @@ function main() {
           deepRating: r,
           iterationIntensity: enr.iterationIntensity,
           negativeEvidence: enr.negativeEvidence,
+          ...(rawEnr
+            ? {
+                evidenceRefs: {
+                  changedFiles: Number(rawEnr.changedFiles ?? 0),
+                  reviewThreads: Number(rawEnr.reviewThreadCount ?? 0),
+                  checkState: rawEnr.checkState ?? null,
+                  crossReferencedPrs: (rawEnr.crossReferencedPrs ?? []).length,
+                  linkedIssues: (rawEnr.linkedIssues ?? [])
+                    .filter((li) => li.number !== undefined && li.url !== undefined)
+                    .map((li) => ({
+                      number: Number(li.number),
+                      title: String(li.title ?? ""),
+                      url: String(li.url),
+                    })),
+                },
+              }
+            : {}),
         };
       })
       .filter((x): x is NonNullable<typeof x> => x !== null)
