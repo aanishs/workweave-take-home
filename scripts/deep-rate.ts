@@ -28,13 +28,14 @@ async function ghGraphql(query: string, vars: Record<string, string | number>): 
   for (const [k, v] of Object.entries(vars))
     args.push(typeof v === "number" ? "-F" : "-f", `${k}=${v}`);
   let lastErr: unknown;
-  for (let attempt = 1; attempt <= 3; attempt++) {
+  for (let attempt = 1; attempt <= 5; attempt++) {
     try {
       const { stdout } = await execFileP("gh", args, { maxBuffer: 100 * 1024 * 1024 });
       return JSON.parse(stdout);
     } catch (err) {
       lastErr = err;
-      await new Promise((r) => setTimeout(r, attempt * 3000));
+      console.error(`[gh] attempt ${attempt} failed (${String(err).slice(0, 80)}); backing off`);
+      await new Promise((r) => setTimeout(r, attempt * 4000));
     }
   }
   throw lastErr;
