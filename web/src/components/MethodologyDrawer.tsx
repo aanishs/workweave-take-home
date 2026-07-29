@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import type { ImpactSnapshot } from "../lib/schemas";
 import { fmtInt, fmtScore } from "../lib/format";
+import { IconClose, IconExternal } from "./icons";
 
 interface MethodologyDrawerProps {
   snapshot: ImpactSnapshot;
@@ -18,13 +19,39 @@ const DIMENSION_LABELS: ReadonlyArray<{
 ];
 
 export function MethodologyDrawer({ snapshot, onClose }: MethodologyDrawerProps) {
+  const drawerRef = useRef<HTMLElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
+  // Escape closes; Tab is trapped inside; focus returns to the trigger on
+  // close (DESIGN.md §6 overlay contract).
   useEffect(() => {
     const opener = document.activeElement;
     closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        onClose();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const root = drawerRef.current;
+      if (!root) return;
+      const focusables = Array.from(
+        root.querySelectorAll<HTMLElement>("a[href], button:not([disabled])")
+      );
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (!first || !last) return;
+      const active = document.activeElement;
+      if (active !== null && !root.contains(active)) {
+        e.preventDefault();
+        first.focus();
+      } else if (e.shiftKey && active === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => {
@@ -39,11 +66,17 @@ export function MethodologyDrawer({ snapshot, onClose }: MethodologyDrawerProps)
   return (
     <>
       <div className="drawer-backdrop" onClick={onClose} aria-hidden="true" />
-      <aside className="drawer" role="dialog" aria-modal="true" aria-label="Methodology">
+      <aside
+        ref={drawerRef}
+        className="drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Methodology"
+      >
         <div className="drawer-head">
           <h2>Methodology</h2>
           <button type="button" ref={closeRef} className="drawer-close" onClick={onClose}>
-            Close ✕
+            Close <IconClose />
           </button>
         </div>
         <div className="drawer-body">
@@ -99,12 +132,13 @@ export function MethodologyDrawer({ snapshot, onClose }: MethodologyDrawerProps)
             <tbody>
               {snapshot.nextConsidered.map((n, i) => (
                 <tr key={n.login}>
-                  <td>{snapshot.top5.length + i + 1}</td>
+                  <td className="num">{snapshot.top5.length + i + 1}</td>
                   <td>{n.login}</td>
                   <td className="num">{fmtScore(n.portfolioScore)}</td>
                   <td>
                     <a href={n.bestPrUrl} target="_blank" rel="noopener noreferrer">
-                      {n.bestPrUrl.replace("https://github.com/PostHog/posthog/pull/", "#")} ↗
+                      {n.bestPrUrl.replace("https://github.com/PostHog/posthog/pull/", "#")}{" "}
+                      <IconExternal />
                     </a>
                   </td>
                 </tr>

@@ -5,6 +5,7 @@ import type {
   RatedContribution,
 } from "../lib/schemas";
 import { fmtDate, fmtIterationIntensity, fmtScore } from "../lib/format";
+import { IconChevron, IconExternal } from "./icons";
 
 const DIMENSION_LABELS: ReadonlyArray<{
   key: "consequence" | "reach" | "leverage" | "riskReductionQuality";
@@ -44,7 +45,7 @@ export function EvidencePanel({ contributor }: EvidencePanelProps) {
         <p className="panel-thesis">{contributor.impactThesis}</p>
         <div className="score-card">
           <div>
-            <span className="score-num">{fmtScore(contributor.portfolioScore)}</span>
+            <span className="score-num num">{fmtScore(contributor.portfolioScore)}</span>
             <span className="score-label">portfolio score</span>
           </div>
           <p className="computed-line" title="Computed from the rubric's portfolio weights">
@@ -57,8 +58,8 @@ export function EvidencePanel({ contributor }: EvidencePanelProps) {
           </p>
         )}
         <p className="panel-context">
-          Also reviewed {contributor.reviewedCount} of the window&rsquo;s merged PRs{" "}
-          <span className="pill pill-quiet">context · not ranked</span>
+          Also reviewed {contributor.reviewedCount} of the window&rsquo;s merged
+          PRs — context, not part of the ranking
         </p>
       </div>
 
@@ -96,15 +97,15 @@ function ContributionItem({ contribution: c, expanded, onToggle }: ContributionI
         aria-controls={regionId}
         onClick={onToggle}
       >
-        <span className="acc-chevron" aria-hidden="true">
-          ▶
+        <span className="acc-chevron">
+          <IconChevron />
         </span>
         <span className="acc-title">
-          <span className="acc-pr">#{c.prNumber}</span> {c.title}
+          <span className="acc-pr num">#{c.prNumber}</span> {c.title}
         </span>
         <span className="acc-meta">
           <span className="acc-date">{fmtDate(c.mergedAt)}</span>
-          <span className="acc-score">{fmtScore(c.contributionScore)}</span>
+          <span className="acc-score num">{fmtScore(c.contributionScore)}</span>
         </span>
       </button>
       {expanded && (
@@ -120,7 +121,7 @@ function ContributionItem({ contribution: c, expanded, onToggle }: ContributionI
                 <li key={n.url}>
                   <span className="pill pill-negative">negative evidence</span>{" "}
                   <a href={n.url} target="_blank" rel="noopener noreferrer">
-                    {n.note}
+                    {n.note} <IconExternal />
                   </a>
                 </li>
               ))}
@@ -128,17 +129,17 @@ function ContributionItem({ contribution: c, expanded, onToggle }: ContributionI
           )}
           {c.deepRating.counterfactual !== undefined && (
             <p className="counterfactual">
-              <span className="pill pill-inference">inference</span> If this hadn&rsquo;t
-              shipped: {c.deepRating.counterfactual}
+              <span className="basis-inference">inference</span> If this
+              hadn&rsquo;t shipped: {c.deepRating.counterfactual}
             </p>
           )}
           <div className="acc-footer">
             <span>
               Iteration intensity:{" "}
-              <strong>{fmtIterationIntensity(c.iterationIntensity)}</strong>
+              <strong className="num">{fmtIterationIntensity(c.iterationIntensity)}</strong>
             </span>
             <a href={c.url} target="_blank" rel="noopener noreferrer">
-              View PR on GitHub ↗
+              View PR on GitHub <IconExternal />
             </a>
           </div>
         </div>
@@ -157,13 +158,22 @@ function Dimension({ label, rating }: { label: string; rating: DimensionRating }
             <span key={i} className={`dot${i < rating.rating ? " on" : ""}`} />
           ))}
         </span>
-        <span className="dim-rating">{rating.rating}/3</span>
+        <span className="dim-rating num">{rating.rating}/3</span>
       </div>
       <p className="dim-just">
         {rating.justification}{" "}
-        <span className={`pill pill-${rating.basis}`}>{rating.basis}</span>{" "}
-        <a href={rating.evidenceUrl} target="_blank" rel="noopener noreferrer">
-          evidence ↗
+        {rating.basis === "fact" ? (
+          <span className="pill pill-fact">fact</span>
+        ) : (
+          <span className="basis-inference">inference</span>
+        )}{" "}
+        <a
+          href={rating.evidenceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Evidence for ${label.toLowerCase()}`}
+        >
+          evidence <IconExternal />
         </a>
       </p>
     </div>

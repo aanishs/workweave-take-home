@@ -5,16 +5,17 @@
  */
 import { useEffect, useMemo, useState } from "react";
 import type { ImpactSnapshot } from "./lib/schemas";
-import { loadSnapshot } from "./lib/loadSnapshot";
+import { loadSnapshot, SnapshotError } from "./lib/loadSnapshot";
 import { Header } from "./components/Header";
 import { Rail } from "./components/Rail";
 import { EvidencePanel } from "./components/EvidencePanel";
 import { MethodologyDrawer } from "./components/MethodologyDrawer";
+import { IconWarning } from "./components/icons";
 import "./styles.css";
 
 type LoadState =
   | { status: "loading" }
-  | { status: "error"; message: string }
+  | { status: "error"; kind: "unreachable" | "invalid"; message: string }
   | { status: "ready"; snapshot: ImpactSnapshot };
 
 export function App() {
@@ -29,9 +30,13 @@ export function App() {
         if (!cancelled) setState({ status: "ready", snapshot });
       })
       .catch((e: unknown) => {
-        if (!cancelled) {
+        if (cancelled) return;
+        if (e instanceof SnapshotError) {
+          setState({ status: "error", kind: e.kind, message: e.message });
+        } else {
           setState({
             status: "error",
+            kind: "unreachable",
             message: e instanceof Error ? e.message : String(e),
           });
         }
@@ -52,30 +57,20 @@ export function App() {
   );
 
   if (state.status === "loading") {
-    return <div className="load-state">Loading snapshot…</div>;
+    return <AppSkeleton />;
   }
   if (state.status === "error") {
-    return (
-      <div className="load-state">
-        <div className="load-error" role="alert">
-          Snapshot failed to load or validate — nothing is rendered from unvalidated
-          data.{"\n\n"}
-          {state.message}
-        </div>
-      </div>
-    );
+    return <LoadFailure kind={state.kind} message={state.message} />;
   }
 
   const { snapshot } = state;
-  const selected =
-    byRank.find((c) => c.login === selectedLogin) ?? byRank[0];
+  const selected = byRank.find((c) => c.login === selectedLogin) ?? byRank[0];
   if (selected === undefined) {
     return (
-      <div className="load-state">
-        <div className="load-error" role="alert">
-          Snapshot contains no contributors.
-        </div>
-      </div>
+      <LoadFailure
+        kind="invalid"
+        message="The snapshot validated but contains no contributors to rank."
+      />
     );
   }
 
@@ -83,8 +78,11 @@ export function App() {
     <div className="app">
       {snapshot.fixture && (
         <div className="fixture-banner" role="alert">
-          ⚠ FIXTURE DATA — fabricated contributors for preview only. Not real analysis
-          output.
+          <IconWarning />
+          <span>
+            Fixture data — fabricated contributors for preview only, not real
+            analysis output
+          </span>
         </div>
       )}
       <Header snapshot={snapshot} onOpenMethodology={() => setDrawerOpen(true)} />
@@ -99,6 +97,66 @@ export function App() {
       {drawerOpen && (
         <MethodologyDrawer snapshot={snapshot} onClose={() => setDrawerOpen(false)} />
       )}
+    </div>
+  );
+}
+
+/** Layout-matched skeleton: the frame stays stable while the snapshot loads. */
+function AppSkeleton() {
+  return (
+    <div className="app" aria-busy="true" aria-label="Loading snapshot">
+      <div className="header">
+        <div className="header-title">
+          <div className="skel" style={{ width: 260, height: 24 }} />
+          <div className="skel" style={{ width: 200, height: 13, marginTop: 8 }} />
+        </div>
+        <div className="header-meta" />
+        <div className="skel" style={{ width: 110, height: 36, borderRadius: 12 }} />
+      </div>
+      <div className="main">
+        <div className="rail" aria-hidden="true">
+          {[0, 1, 2, 3, 4].map((i) => (
+            <div key={i} className="skel" style={{ height: 54 }} />
+          ))}
+        </div>
+        <div className="panel" aria-hidden="true">
+          <div className="skel" style={{ width: 240, height: 24 }} />
+          <div className="skel" style={{ width: "60%", height: 16 }} />
+          <div className="skel" style={{ width: 340, height: 48 }} />
+          <div className="skel" style={{ height: 220, marginTop: 8 }} />
+          <div className="skel" style={{ height: 40 }} />
+          <div className="skel" style={{ height: 40 }} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function LoadFailure({
+  kind,
+  message,
+}: {
+  kind: "unreachable" | "invalid";
+  message: string;
+}) {
+  return (
+    <div className="load-state">
+      <div className="load-error" role="alert">
+        <h1>
+          {kind === "unreachable"
+            ? "The snapshot could not be loaded"
+            : "The snapshot failed validation"}
+        </h1>
+        <p>
+          {kind === "unreachable"
+            ? "The bundled data file did not load. Nothing is rendered from unvalidated data, and the dashboard never falls back to live GitHub calls."
+            : "The bundled data file loaded but did not match the published schema, so none of it is trusted or rendered."}
+        </p>
+        <pre>{message}</pre>
+        <button type="button" className="btn-secondary" onClick={() => window.location.reload()}>
+          Reload
+        </button>
+      </div>
     </div>
   );
 }

@@ -25,10 +25,10 @@ export function Header({ snapshot, onOpenMethodology }: HeaderProps) {
           {fmtInt(counts.analyzed)} merged PRs analyzed, {fmtInt(counts.botPrsExcluded)} bot PRs
           excluded
         </span>
-        <span className="meta-sep" aria-hidden="true">
+        <span className="meta-sep meta-low" aria-hidden="true">
           ·
         </span>
-        <span>Snapshot {fmtDateTime(snapshot.generatedAt)}</span>
+        <span className="meta-low">Snapshot {fmtDateTime(snapshot.generatedAt)}</span>
       </div>
       <button type="button" className="btn-methodology" onClick={onOpenMethodology}>
         Methodology
