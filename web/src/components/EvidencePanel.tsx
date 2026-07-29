@@ -4,8 +4,14 @@ import type {
   DimensionRating,
   RatedContribution,
 } from "../lib/schemas";
-import { fmtDate, fmtIterationIntensity, fmtScore } from "../lib/format";
+import { fmtCompact, fmtDate, fmtIterationIntensity, fmtScore } from "../lib/format";
 import { IconChevron, IconExternal } from "./icons";
+
+const ITERATION_INTENSITY_EXPLAINER =
+  "Sum of per-commit additions ÷ net additions. How much the code was reworked on its way to merge — higher = more iteration during review. Ambiguous by nature (thorough iteration vs churn); context only, never scored.";
+
+const CODE_SURVIVAL_EXPLAINER =
+  "Share of this contributor's window-added lines still present in HEAD per git blame. Low values often mean heavy iteration — e.g. benjackwhite's largest supersession is his own later PR replacing 59k of his own lines (see code-flow graph). Uninterpreted; never enters any score.";
 
 const DIMENSION_LABELS: ReadonlyArray<{
   key: "consequence" | "reach" | "leverage" | "riskReductionQuality";
@@ -49,6 +55,7 @@ export function EvidencePanel({ contributor }: EvidencePanelProps) {
             <span className="score-label">portfolio score</span>
           </div>
           <p className="computed-line" title="Computed from the rubric's portfolio weights">
+            <span className="score-math-label">Score math:</span>{" "}
             {contributor.computedLine}
           </p>
         </div>
@@ -61,6 +68,16 @@ export function EvidencePanel({ contributor }: EvidencePanelProps) {
           Also reviewed {contributor.reviewedCount} of the window&rsquo;s merged
           PRs — context, not part of the ranking
         </p>
+        {contributor.unscoredSignals !== undefined &&
+          contributor.unscoredSignals.codeSurvivalRatio !== null && (
+            <p className="panel-context" title={CODE_SURVIVAL_EXPLAINER}>
+              Code survival:{" "}
+              {Math.round(contributor.unscoredSignals.codeSurvivalRatio * 100)}% (
+              {fmtCompact(contributor.unscoredSignals.survivingLines)} of{" "}
+              {fmtCompact(contributor.unscoredSignals.windowAdditions)} added
+              lines still in HEAD) — context, not part of the ranking
+            </p>
+          )}
       </div>
 
       <h3 className="section-label">Top contributions</h3>
@@ -139,14 +156,14 @@ function ContributionItem({ contribution: c, expanded, onToggle }: ContributionI
             </p>
           )}
           <div className="acc-footer">
-            <span>
+            <span title={ITERATION_INTENSITY_EXPLAINER}>
               Iteration intensity:{" "}
               <strong
                 className="num"
                 title={
                   c.iterationIntensity === null
-                    ? undefined
-                    : String(c.iterationIntensity)
+                    ? ITERATION_INTENSITY_EXPLAINER
+                    : `${c.iterationIntensity} — ${ITERATION_INTENSITY_EXPLAINER}`
                 }
               >
                 {fmtIterationIntensity(c.iterationIntensity)}

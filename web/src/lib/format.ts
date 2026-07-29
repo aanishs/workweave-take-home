@@ -33,6 +33,13 @@ export function fmtScore(n: number): string {
   return n.toFixed(2);
 }
 
+/** Compact line counts for chips: 879295 → "879k", 1200678 → "1.2M". */
+export function fmtCompact(n: number): string {
+  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1).replace(/\.0$/, "")}M`;
+  if (n >= 1000) return `${Math.round(n / 1000)}k`;
+  return String(n);
+}
+
 /** Iteration intensity is a ratio; null means n/a (zero net additions).
  *  Real outliers reach 646.33 — cap the display, exact value goes in title. */
 export function fmtIterationIntensity(v: number | null): string {
