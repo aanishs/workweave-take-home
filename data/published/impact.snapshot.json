@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "fixture": false,
-  "generatedAt": "2026-07-29T03:16:47.806Z",
+  "generatedAt": "2026-07-29T03:38:31.454Z",
   "repo": "PostHog/posthog",
   "window": {
     "cutoff": "2026-04-30T01:08:25Z",
@@ -204,7 +204,12 @@
           "negativeEvidence": []
         }
       ],
-      "reviewedCount": 28
+      "reviewedCount": 28,
+      "unscoredSignals": {
+        "codeSurvivalRatio": 0.097,
+        "survivingLines": 11828,
+        "windowAdditions": 122308
+      }
     },
     {
       "login": "daniloc",
@@ -328,7 +333,12 @@
           "negativeEvidence": []
         }
       ],
-      "reviewedCount": 16
+      "reviewedCount": 16,
+      "unscoredSignals": {
+        "codeSurvivalRatio": 0.32,
+        "survivingLines": 3134,
+        "windowAdditions": 9806
+      }
     },
     {
       "login": "sortafreel",
@@ -450,7 +460,12 @@
           "negativeEvidence": []
         }
       ],
-      "reviewedCount": 82
+      "reviewedCount": 82,
+      "unscoredSignals": {
+        "codeSurvivalRatio": 0.853,
+        "survivingLines": 51289,
+        "windowAdditions": 60133
+      }
     },
     {
       "login": "webjunkie",
@@ -574,7 +589,12 @@
           "negativeEvidence": []
         }
       ],
-      "reviewedCount": 226
+      "reviewedCount": 226,
+      "unscoredSignals": {
+        "codeSurvivalRatio": 0.501,
+        "survivingLines": 110130,
+        "windowAdditions": 220008
+      }
     },
     {
       "login": "Gilbert09",
@@ -698,7 +718,12 @@
           "negativeEvidence": []
         }
       ],
-      "reviewedCount": 291
+      "reviewedCount": 291,
+      "unscoredSignals": {
+        "codeSurvivalRatio": 0.732,
+        "survivingLines": 879295,
+        "windowAdditions": 1200678
+      }
     }
   ],
   "nextConsidered": [

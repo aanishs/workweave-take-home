@@ -346,10 +346,25 @@ function main() {
       );
     }
     const thesis = tieNotes.get(`thesis:${rc.login}`) ?? "";
+    const survivalFile = existsSync("data/analysis/survival.json")
+      ? (JSON.parse(readFileSync("data/analysis/survival.json", "utf8")) as {
+          contributors: { login: string; survivingLines: number; windowAdditions: number; aggregateSurvival: number | null }[];
+        })
+      : null;
+    const surv = survivalFile?.contributors.find((s) => s.login === rc.login);
     return {
       login: rc.login,
       association: cand.association,
       rank: rc.rank,
+      ...(surv
+        ? {
+            unscoredSignals: {
+              codeSurvivalRatio: surv.aggregateSurvival,
+              survivingLines: surv.survivingLines,
+              windowAdditions: surv.windowAdditions,
+            },
+          }
+        : {}),
       ...(tieNote ? { tieNote } : {}),
       portfolioScore: rc.portfolioScore,
       computedLine: rc.computedLine,

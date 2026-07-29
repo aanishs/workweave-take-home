@@ -162,6 +162,15 @@ export const ContributorPortfolio = z
     contributions: z.array(RatedContribution).min(1).max(4),
     /** "reviewed N of the window's merged PRs" — context, never rank input. */
     reviewedCount: z.number().int().nonnegative(),
+    /** Unscored signals — viewable context, never rank inputs. Optional. */
+    unscoredSignals: z
+      .object({
+        /** share of this contributor's window-added lines still alive in HEAD (git blame) */
+        codeSurvivalRatio: z.number().min(0).max(1).nullable(),
+        survivingLines: z.number().int().nonnegative(),
+        windowAdditions: z.number().int().nonnegative(),
+      })
+      .optional(),
   })
   .superRefine((p, ctx) => {
     // Portfolio arithmetic: best + 0.5*second + 0.25*third over best-first order.
