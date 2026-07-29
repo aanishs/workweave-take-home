@@ -1,0 +1,192 @@
+import { useMemo } from "react";
+import { ResponsiveChord } from "@nivo/chord";
+import type { ImpactSnapshot } from "../lib/schemas";
+import { fmtInt } from "../lib/format";
+import { IconChevron, IconExternal, IconWarning } from "./icons";
+
+type ChurnGraph = NonNullable<ImpactSnapshot["churnGraph"]>;
+
+const prUrl = (n: number) => `https://github.com/PostHog/posthog/pull/${n}`;
+
+/** Brand-token palette handed to the chord arcs. */
+const ARC_COLORS = ["#ea5f3e", "#54251f", "#3f6428", "#7e746d", "#d8532f", "#b1d68c"];
+
+const CHORD_THEME = {
+  text: {
+    fontSize: 12,
+    fill: "#54251f",
+    fontFamily: "inherit",
+  },
+  tooltip: {
+    container: {
+      background: "#ffffff",
+      color: "#2a2a2a",
+      fontSize: 12,
+      borderRadius: 8,
+      boxShadow: "0 6px 20px rgba(84, 37, 31, 0.15)",
+      padding: "6px 10px",
+    },
+  },
+};
+
+interface CodeFlowPageProps {
+  graph: ChurnGraph;
+  fixture: boolean;
+}
+
+/**
+ * Code flow as its own page (hash route #code-flow), fully severed from the
+ * ranking. Neutral vocabulary only (superseded / built upon / evolved) — this
+ * is uninterpreted git-blame data about real people and feeds no score.
+ */
+export function CodeFlowPage({ graph, fixture }: CodeFlowPageProps) {
+  // The chord matrix is SYMMETRIC (total lines flowing between a pair) so an
+  // author's arc reflects total involvement — d3-chord sizes arcs by row sums,
+  // and a purely built-upon author would otherwise collapse to a sliver.
+  // Direction lives in `directed` and is phrased in the tooltip.
+  const { authors, matrix, edges, directed } = useMemo(() => {
+    const clean = graph.topEdges.filter((e) => Number.isSafeInteger(e.lines));
+    const authorSet = new Set<string>();
+    const directed = new Map<string, number>();
+    for (const e of clean) {
+      authorSet.add(e.byAuthor);
+      authorSet.add(e.ofAuthor);
+      const k = `${e.byAuthor}→${e.ofAuthor}`;
+      directed.set(k, (directed.get(k) ?? 0) + e.lines);
+    }
+    const authors = [...authorSet].sort();
+    const idx = new Map(authors.map((a, i) => [a, i]));
+    const matrix = authors.map(() => authors.map(() => 0));
+    for (const e of clean) {
+      const r = idx.get(e.byAuthor);
+      const c = idx.get(e.ofAuthor);
+      if (r !== undefined && c !== undefined && r !== c) {
+        matrix[r]![c] = (matrix[r]![c] ?? 0) + e.lines;
+        matrix[c]![r] = (matrix[c]![r] ?? 0) + e.lines;
+      }
+    }
+    const edges = [...clean].sort((a, b) => b.lines - a.lines);
+    return { authors, matrix, edges, directed };
+  }, [graph]);
+
+  return (
+    <div className="flow-page">
+      {fixture && (
+        <div className="fixture-banner" role="alert">
+          <IconWarning />
+          <span>
+            Fixture data — fabricated contributors for preview only, not real
+            analysis output
+          </span>
+        </div>
+      )}
+      <div className="flow-head">
+        <a className="flow-back" href="#">
+          <span className="flow-back-chevron">
+            <IconChevron />
+          </span>
+          Back to ranking
+        </a>
+        <div>
+          <h1>Code flow</h1>
+          <p className="framing">
+            How the window&rsquo;s code evolved — supersession only, not part of
+            any score
+          </p>
+        </div>
+      </div>
+
+      <div className="flow-self">
+        <span className="flow-self-num num">{fmtInt(graph.selfIterationLines)}</span>{" "}
+        lines superseded by their own authors — healthy iteration. The chord
+        below shows only cross-author flows.
+      </div>
+
+      {edges.length === 0 ? (
+        <p className="flow-empty">
+          No cross-author supersession edges were measured in this window.
+        </p>
+      ) : (
+        <div className="flow-grid">
+          <div className="flow-chord" aria-label="Chord diagram of cross-author code flow">
+            <ResponsiveChord
+              data={matrix}
+              keys={authors}
+              margin={{ top: 40, right: 70, bottom: 40, left: 70 }}
+              valueFormat=".0f"
+              padAngle={0.04}
+              innerRadiusRatio={0.9}
+              inactiveArcOpacity={0.3}
+              activeRibbonOpacity={0.85}
+              inactiveRibbonOpacity={0.12}
+              colors={ARC_COLORS}
+              labelOffset={14}
+              labelTextColor="#54251f"
+              theme={CHORD_THEME}
+              ribbonTooltip={({ ribbon }) => {
+                const a = String(ribbon.source.id);
+                const b = String(ribbon.target.id);
+                const ab = directed.get(`${a}→${b}`) ?? 0;
+                const ba = directed.get(`${b}→${a}`) ?? 0;
+                return (
+                  <div className="flow-tooltip">
+                    {ab > 0 && (
+                      <div>
+                        <strong>{a}</strong> built upon <strong>{fmtInt(ab)}</strong>{" "}
+                        lines of <strong>{b}</strong>
+                      </div>
+                    )}
+                    {ba > 0 && (
+                      <div>
+                        <strong>{b}</strong> built upon <strong>{fmtInt(ba)}</strong>{" "}
+                        lines of <strong>{a}</strong>
+                      </div>
+                    )}
+                  </div>
+                );
+              }}
+              arcTooltip={({ arc }) => (
+                <div className="flow-tooltip">
+                  <strong>{arc.id}</strong> — {fmtInt(arc.value)} lines flowed
+                  to or from their PRs
+                </div>
+              )}
+            />
+          </div>
+          <div className="flow-list">
+            <h2 className="section-label">Top flows</h2>
+            <ol>
+              {edges.slice(0, 8).map((e) => (
+                <li key={`${e.byPr}-${e.ofPr}`}>
+                  <strong>{e.byAuthor}</strong> built upon{" "}
+                  <span className="num">{fmtInt(e.lines)}</span> lines of{" "}
+                  <strong>{e.ofAuthor}</strong>&rsquo;s{" "}
+                  <a href={prUrl(e.ofPr)} target="_blank" rel="noopener noreferrer">
+                    PR #{e.ofPr} <IconExternal />
+                  </a>{" "}
+                  via{" "}
+                  <a href={prUrl(e.byPr)} target="_blank" rel="noopener noreferrer">
+                    PR #{e.byPr} <IconExternal />
+                  </a>
+                </li>
+              ))}
+            </ol>
+            <p className="flow-footnote">
+              Showing the top {Math.min(8, edges.length)} of{" "}
+              {fmtInt(graph.totalEdges)} measured supersession edges (the
+              snapshot ships the top {graph.topEdges.length} by lines).
+            </p>
+          </div>
+        </div>
+      )}
+
+      <p className="flow-disclaimer">
+        <strong>
+          Descriptive only — never a measure of contributor quality and never an
+          input to the ranking.
+        </strong>{" "}
+        {graph.disclaimer}
+      </p>
+    </div>
+  );
+}

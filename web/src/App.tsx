@@ -9,10 +9,10 @@ import { loadSnapshot, SnapshotError } from "./lib/loadSnapshot";
 import { Header } from "./components/Header";
 import { Rail } from "./components/Rail";
 import { EvidencePanel } from "./components/EvidencePanel";
-import { ChurnFlow } from "./components/ChurnFlow";
+import { CodeFlowPage } from "./components/CodeFlowPage";
 import { MethodologyDrawer } from "./components/MethodologyDrawer";
 import { PulseStrip } from "./components/PulseStrip";
-import { IconWarning } from "./components/icons";
+import { IconChevron, IconWarning } from "./components/icons";
 import "./styles.css";
 
 type LoadState =
@@ -24,6 +24,13 @@ export function App() {
   const [state, setState] = useState<LoadState>({ status: "loading" });
   const [selectedLogin, setSelectedLogin] = useState<string | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [route, setRoute] = useState(() => window.location.hash);
+
+  useEffect(() => {
+    const onHash = () => setRoute(window.location.hash);
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -66,6 +73,11 @@ export function App() {
   }
 
   const { snapshot } = state;
+
+  if (route === "#code-flow" && snapshot.churnGraph !== undefined) {
+    return <CodeFlowPage graph={snapshot.churnGraph} fixture={snapshot.fixture} />;
+  }
+
   const selected = byRank.find((c) => c.login === selectedLogin) ?? byRank[0];
   if (selected === undefined) {
     return (
@@ -96,7 +108,19 @@ export function App() {
         />
         <EvidencePanel key={selected.login} contributor={selected} />
       </div>
-      {snapshot.churnGraph !== undefined && <ChurnFlow graph={snapshot.churnGraph} />}
+      {snapshot.churnGraph !== undefined && (
+        <a className="flow-link" href="#code-flow">
+          <span className="flow-link-title">
+            Code flow — how the window&rsquo;s code evolved
+          </span>
+          <span className="flow-link-hint">
+            supersession map · not part of any score
+          </span>
+          <span className="flow-link-chevron">
+            <IconChevron />
+          </span>
+        </a>
+      )}
       {snapshot.pulse !== undefined && <PulseStrip pulse={snapshot.pulse} />}
       {drawerOpen && (
         <MethodologyDrawer snapshot={snapshot} onClose={() => setDrawerOpen(false)} />
