@@ -1,3 +1,4 @@
 [18:24] RECONCILED — pre-exclusion local 11680 vs search 11680 (query recorded), bots excluded 831 (9 accounts), ghosts 0, analyzed 10849
 [18:27] ADVERSE RECONCILED — P1:2 fixed:2 P2:4 deferred (identity-vs-search beyond spec/budget: uniqueness verified locally; UPDATED_AT-race accepted per plan §4.1; pretty-print declined for 37MB file; checksums cut per plan §4.3)
 [18:49] TRIAGED — 10849 PRs, 434 batches, worker means 1.98-2.20 (no drift); shortlist 10 (webjunkie 8.75 lead), 5 near-misses printed
+[18:51] ADVERSE TRIAGED — P1:2 fixed:2 (already enforced upstream; belt-and-suspenders asserts added in shortlistFrom) P2:4 fixed:2 (deterministic ordering) deferred:2 (login-casing split impossible with canonical API data; association-precedence display-only)

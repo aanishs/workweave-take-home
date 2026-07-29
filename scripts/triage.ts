@@ -165,6 +165,15 @@ function shortlistFrom(
   fallback: boolean
 ): void {
   const byNumber = new Map(prs.map((p) => [p.number, p]));
+  // One-to-one corpus validation (also guards disk re-entry via --reshortlist):
+  // every triage row maps to a corpus PR, no duplicates, full coverage.
+  if (new Set(triage.map((t) => t.prNumber)).size !== triage.length)
+    throw new Error("duplicate prNumber in triage results");
+  if (triage.length !== prs.length)
+    throw new Error(`coverage mismatch: ${triage.length} triage rows for ${prs.length} PRs`);
+  for (const t of triage)
+    if (!byNumber.has(t.prNumber))
+      throw new Error(`triage row for unknown PR #${t.prNumber}`);
   const agg = new Map<string, ContributorAgg>();
   for (const t of triage) {
     const pr = byNumber.get(t.prNumber);
@@ -182,7 +191,7 @@ function shortlistFrom(
   const candidates = [...agg.values()].map((c) => {
     const sigs = [...c.sigs].sort((a, b) => b - a);
     const top = [...c.prBySig]
-      .sort((a, b) => b.significance - a.significance)
+      .sort((a, b) => b.significance - a.significance || a.prNumber - b.prNumber)
       .slice(0, 6);
     return {
       login: c.login,
@@ -194,7 +203,9 @@ function shortlistFrom(
       topPrs: top,
     };
   });
-  candidates.sort(cmpCandidates);
+  // login comparator is display-order determinism ONLY — boundary tie inclusion
+  // below still tests cmpCandidates (score/c5/c4/c3), so it can't exclude ties.
+  candidates.sort((a, b) => cmpCandidates(a, b) || a.login.toLowerCase().localeCompare(b.login.toLowerCase()));
   const cutIdx = Math.min(9, candidates.length - 1);
   const boundary = candidates[cutIdx];
   if (!boundary) throw new Error("no candidates to shortlist");
@@ -211,7 +222,7 @@ function shortlistFrom(
       const pr = byNumber.get(t.prNumber);
       return pr?.author && !shortlisted.has(pr.author.login);
     })
-    .sort((a, b) => b.significance - a.significance)
+    .sort((a, b) => b.significance - a.significance || a.prNumber - b.prNumber)
     .slice(0, 5)
     .map((t) => {
       const pr = byNumber.get(t.prNumber);
@@ -267,6 +278,15 @@ async function main(): Promise<void> {
   const prs = z
     .array(NormalizedPR)
     .parse(JSON.parse(readFileSync("data/normalized/prs.json", "utf8")));
+  if (process.argv.includes("--reshortlist")) {
+    // Recompute shortlist from the committed triage.json (validated in
+    // shortlistFrom) without re-running the LLM pass.
+    const triage = z
+      .array(TriageResult)
+      .parse(JSON.parse(readFileSync("data/analysis/triage.json", "utf8")));
+    shortlistFrom(prs, triage, false);
+    return;
+  }
   const anchors = fallback ? ([] as Anchor[]) : loadAnchors();
   console.error(`[triage] ${prs.length} PRs, mode=${fallback ? "FALLBACK" : "llm"}`);
 
