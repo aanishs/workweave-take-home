@@ -196,6 +196,11 @@ async function main(): Promise<void> {
 
   const catalog = [...byNodeId.values()];
   const preExclusionLocal = catalog.length;
+  // Corruption guard: node-ID dedup must also yield unique PR numbers —
+  // a duplicate number with distinct node IDs means the walk raced badly.
+  if (new Set(catalog.map((p) => p.number)).size !== preExclusionLocal) {
+    throw new Error("duplicate PR numbers across distinct node IDs — corrupt catalog");
+  }
 
   // 2) reconcile BEFORE any exclusion (Search counts bots; so does this count)
   const searchQuery = `repo:PostHog/posthog is:pr is:merged merged:${window.cutoff}..${window.runStartedAt}`;
@@ -207,11 +212,28 @@ async function main(): Promise<void> {
     .object({ data: z.object({ search: z.object({ issueCount: z.number() }) }) })
     .parse(searchRaw).data.search.issueCount;
 
+  // GraphQL issueCount carries no incompleteness signal — cross-check via REST
+  // search, which exposes incomplete_results. An incomplete count cannot reconcile.
+  const { stdout: restOut } = await execFileP("gh", [
+    "api",
+    `search/issues?q=${encodeURIComponent(searchQuery)}&per_page=1`,
+    "--jq",
+    "{total_count, incomplete_results}",
+  ]);
+  const rest = z
+    .object({ total_count: z.number(), incomplete_results: z.boolean() })
+    .parse(JSON.parse(restOut));
+  const reconciliationCheckedAt = isoSeconds(new Date());
+  if (rest.incomplete_results) {
+    console.error("[fetch] REST search reports incomplete_results=true — count untrustworthy");
+    process.exit(2);
+  }
+
   mkdirSync("data/raw", { recursive: true });
   mkdirSync("data/normalized", { recursive: true });
   writeFileSync("data/raw/catalog.json", JSON.stringify(catalog));
 
-  const reconciled = preExclusionLocal === searchCount;
+  const reconciled = preExclusionLocal === searchCount && searchCount === rest.total_count;
   console.error(
     `[fetch] reconciliation: pre-exclusion local ${preExclusionLocal} vs search ${searchCount} — ${reconciled ? "MATCH" : "MISMATCH"}`
   );
@@ -279,6 +301,11 @@ async function main(): Promise<void> {
       analyzed: normalized.length,
       botPrsExcluded,
       ghostPrs: ghosts.length,
+    },
+    restCrossCheck: {
+      totalCount: rest.total_count,
+      incompleteResults: rest.incomplete_results,
+      reconciliationCheckedAt,
     },
     reconciled,
   };

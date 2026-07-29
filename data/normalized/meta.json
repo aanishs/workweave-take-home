@@ -14,5 +14,11 @@
     "botPrsExcluded": 831,
     "ghostPrs": 0
   },
-  "reconciled": true
+  "reconciled": true,
+  "restCrossCheck": {
+    "totalCount": 11680,
+    "incompleteResults": false,
+    "reconciliationCheckedAt": "2026-07-29T01:28:30Z"
+  },
+  "uniquePrNumbers": 11680
 }

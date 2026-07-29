@@ -1,1 +1,2 @@
 [18:24] RECONCILED — pre-exclusion local 11680 vs search 11680 (query recorded), bots excluded 831 (9 accounts), ghosts 0, analyzed 10849
+[18:29] ADVERSE RECONCILED — P1:2 fixed:2 P2:4 deferred (identity-vs-search beyond spec/budget: uniqueness verified locally; UPDATED_AT-race accepted per plan §4.1; pretty-print declined for 37MB file; checksums cut per plan §4.3)
