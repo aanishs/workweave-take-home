@@ -1,0 +1,36 @@
+# Submission — WorkWeave PostHog Impact Dashboard
+
+## Dashboard URL
+
+**PRODUCTION URL:** `___________________` ← final production alias after L5 real-data deploy
+
+## Timer
+
+- Timer started: `17:50` (local)
+- Timer stopped: `_____`
+- **Reported build time: `_____`**
+- Disclosure line (include verbatim): *Reported time covers the timed build. Before starting the timer I spent untimed time deciding what impact should mean and what I'd cut — the attached plan is that design output.*
+
+## Short description (fill blanks from real run)
+
+> I treated impact as an evidence-backed portfolio of consequential outcomes — consequence, reach, leverage, and risk reduction — not activity volume. Every merged PostHog PR from a frozen 90-day window (___ PRs) was individually LLM-assessed against anchored examples; the top ___ contributors were deep-rated on cited evidence by a single calibrated judge, and 5 published. Rankings decompose into per-dimension ratings — each with a one-line justification and a direct GitHub link, and the exact arithmetic shown per contributor; a separate verifier independently checked every claim against the evidence (___ verdicts, ___ flags adjudicated), and the methodology panel names the signals I considered and chose not to score. The dashboard is an immutable read-only snapshot — also the machine-readable contract a future agent/MCP surface would consume. The plan was adversarially red-teamed by a 14-agent workflow and an independent Codex review before the build, and every build milestone passed a scoped adversarial Codex gate during it. Reported time covers the timed build; the attached plan is the untimed design work that preceded it.
+
+## Upload slots (5 × 25 MB)
+
+1. `02-plan.md` — the red-teamed execution plan (design phase output)
+2. Session exports (Lead + Data tabs), zipped — **SECRET-SCAN FIRST**: `grep -E 'ghp_|gho_|github_pat_|sk-' <files>` must return nothing
+3. Session exports (Frontend tab + planning session), zipped — same scan
+4. Dashboard screenshot (final production URL, real data)
+5. Spare — status logs + git log timeline if useful: `git log --format='%h %ad %s' --date=format:'%H:%M'`
+
+## Pre-submit checklist (gate 5, from 02-plan.md §6)
+
+- [ ] Incognito: production URL loads, top 5 renders, NO fixture banner
+- [ ] Contributor click swaps panel; accordion expands
+- [ ] Methodology drawer opens; next-five table present
+- [ ] One evidence link clicks through to a real PostHog PR
+- [ ] Resize to 1280×700 — no horizontal scroll
+- [ ] Devtools network tab: same-origin requests only
+- [ ] Load comfortably under 10 s
+- [ ] Session exports secret-scanned
+- [ ] Timer stopped, time recorded
