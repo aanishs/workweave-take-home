@@ -2,7 +2,7 @@
 
 ## Dashboard URL
 
-**PRODUCTION URL:** `___________________` ← final production alias after L5 real-data deploy
+**PRODUCTION URL:** https://posthog-impact-aanishs-projects.vercel.app  (submit ONLY this URL — the bare posthog-impact.vercel.app belongs to another user)
 
 ## Timer
 
@@ -29,7 +29,7 @@ Derived from `status/*.log` + `git log --format='%h %ad %s' --date=format:'%H:%M
 
 One-line framing for the description: *Total includes ~16 min of GitHub API wall-clock fetching the full 11,680-PR corpus — fully overlapped with parallel build lanes (the dataset was 5.4× larger than planned; completeness was non-negotiable) — and ~45 min of per-milestone adversarial review gates; the decomposition is catalogued in the attached status logs and git timeline.*
 
-## Approach summary (10,000-char question — story draft, fill [BLANKS] from real run)
+## Approach summary (10,000-char question — FINAL, only [TIMER] pending)
 
 > **Defining impact.** The brief warns that lines, commits, and PR counts don't define impact — so the first decision was what does. I settled on *GitHub-observable impact*: an evidence-backed portfolio of a contributor's few most consequential changes, rated on four dimensions — consequence, reach, leverage, and risk reduction — where every rating carries a one-line justification and a clickable GitHub citation. Rank = best contribution + 0.5×second + 0.25×third, so forty mediocre PRs can never mechanically beat three consequential ones. The exact arithmetic renders per contributor on the dashboard ("Portfolio 4.31 = 2.75 (PR #…) + 0.5×2.25 + 0.25×1.75"), because a score nobody can decompose is the red flag the brief calls out.
 >

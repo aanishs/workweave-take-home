@@ -16,3 +16,4 @@
 [20:12] ADVERSE ADJUDICATION — 4 rounds: P1:6 fixed:6 (auditable adjudications, 2 rating overrides applied, theses softened, bounded framing); final verdict: no blocking findings, 2 nonblocking count notes (publish-time downgrade covers)
 [20:14] PUBLISHED — real snapshot 64KB fixture=false; top5 benjackwhite/daniloc/sortafreel/webjunkie/Gilbert09; verifier 300/300, 31 flags adjudicated (2 fixed via overrides), theses adjudicated
 [20:29] DEPLOYED — production https://posthog-impact-aanishs-projects.vercel.app @ SHA dee1d36; GATES 4/4: (1) reconciliation 11680=11680 + query in snapshot (2) schema+citations+URL sample passed at publish (3) 31/31 verifier flags adjudicated (4) dist secret-grep ZERO, 500K<1.5MB, snapshot 64K<300K, headers live, fixture:false. NOTE: bare posthog-impact.vercel.app is NOT ours — do not submit it
+[20:30] ADVERSE DEPLOYED — P1:0 APPROVED (submit only the -aanishs-projects URL)
