@@ -123,6 +123,8 @@ export function rankPortfolios(entries: readonly PortfolioEntry[]): RankResult[]
     };
   });
   prepared.sort((a, b) => {
+    // PRIMARY: portfolio score (the published formula). Tiebreak: best/second/third.
+    if (a.portfolio !== b.portfolio) return b.portfolio - a.portfolio;
     for (let i = 0; i < 3; i++) {
       if (a.triple[i] !== b.triple[i]) return b.triple[i]! - a.triple[i]!;
     }

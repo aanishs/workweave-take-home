@@ -124,6 +124,16 @@ describe("shortlist selection (provisional tiebreak + boundary ties)", () => {
 });
 
 describe("final ranking (portfolio tiebreak + residual ties)", () => {
+  it("REGRESSION (adverse P1): portfolio outranks a bigger best-contribution", () => {
+    // spiky best=3 but portfolio 3.0; steady best=2.9 but portfolio 5.08
+    const out = rankPortfolios([
+      { login: "spiky-single", scores: [3] },
+      { login: "steady-strong", scores: [2.9, 2.9, 2.9] },
+    ]);
+    expect(out.find((r) => r.login === "steady-strong")!.rank).toBe(1);
+    expect(out.find((r) => r.login === "spiky-single")!.rank).toBe(2);
+  });
+
   it("equal portfolio, better best-contribution wins", () => {
     // [3, 1, 1] -> 3.75 ; [2.5, 2, 1.5] -> 3.875 — need equal portfolios:
     // [3, 1.5, 1] = 4.0 ; [2.5, 2.5, 1] = 4.0 — equal, tiebreak by best (3 > 2.5)

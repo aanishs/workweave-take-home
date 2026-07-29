@@ -17,8 +17,25 @@ import {
   type ContributorPortfolio,
 } from "../web/src/lib/schemas.js";
 import { z } from "zod";
-import { DeepRatingsFile, RankedFile } from "./pipeline-schemas.js";
+import {
+  DeepRatingsFile,
+  RankedFile,
+  ShortlistFile,
+  VerifierReport,
+} from "./pipeline-schemas.js";
+import { contributionScore, portfolioScore, rankPortfolios } from "./score.js";
 import rubric from "../rubric.json" with { type: "json" };
+
+/** data/analysis/adjudications.json — human decisions on verifier flags. */
+const Adjudications = z.array(
+  z.object({
+    login: z.string(),
+    prNumber: z.number().int(),
+    dimension: z.string(),
+    decision: z.enum(["accepted", "struck", "fixed"]),
+    reason: z.string().min(1),
+  })
+);
 
 const read = (p: string): unknown => JSON.parse(readFileSync(p, "utf8"));
 
@@ -66,10 +83,128 @@ function main() {
   const errors: string[] = [];
   const warnings: string[] = [];
 
+  // ---- cross-file integrity (adverse P1 #4) ----
+  const shortlist = ShortlistFile.parse(read("data/analysis/shortlist.json"));
+  const shortlistSet = new Set(shortlist.candidates.map((c) => c.login));
+  const deepSet = new Set(deep.candidates.map((c) => c.login));
+  if (deepSet.size !== deep.candidates.length) {
+    errors.push("duplicate candidate login in deep-ratings.json");
+  }
+  for (const l of deepSet) {
+    if (!shortlistSet.has(l)) errors.push(`deep-rated ${l} is not in the shortlist`);
+  }
+  for (const l of shortlistSet) {
+    if (!deepSet.has(l)) errors.push(`shortlisted ${l} was never deep-rated`);
+  }
+  const allRatedPrs: number[] = [];
+  for (const cand of deep.candidates) {
+    const prSet = new Set(cand.ratings.map((r) => r.prNumber));
+    if (prSet.size !== cand.ratings.length) {
+      errors.push(`${cand.login}: duplicate rating for the same PR`);
+    }
+    const enriched = new Set(cand.contributions.map((c) => c.prNumber));
+    for (const r of cand.ratings) {
+      if (!enriched.has(r.prNumber)) {
+        errors.push(`${cand.login}: rating PR#${r.prNumber} has no enrichment record`);
+      }
+      allRatedPrs.push(r.prNumber);
+    }
+  }
+  if (new Set(allRatedPrs).size !== allRatedPrs.length) {
+    errors.push("a PR is rated under more than one candidate");
+  }
+
+  // ---- recompute ranking; ranked.json must MATCH (adverse P1 #2) ----
+  const recomputed = rankPortfolios(
+    deep.candidates.map((c) => ({
+      login: c.login,
+      scores: c.ratings.map((r) => contributionScore(r)),
+    }))
+  );
+  for (const rc of ranked.candidates) {
+    const re = recomputed.find((x) => x.login === rc.login);
+    if (!re) {
+      errors.push(`ranked.json has ${rc.login} but recomputation does not`);
+      continue;
+    }
+    if (re.rank !== rc.rank || Math.abs(re.portfolioScore - rc.portfolioScore) > 0.011) {
+      errors.push(
+        `ranked.json stale for ${rc.login}: file says rank ${rc.rank}/${rc.portfolioScore}, recomputed ${re.rank}/${re.portfolioScore} — re-run score.ts`
+      );
+    }
+  }
+
+  // ---- verifier report is a publication GATE (adverse P1 #3) ----
+  if (!existsSync("data/analysis/verifier-report.json")) {
+    errors.push("verifier-report.json missing — run the verifier before publishing");
+  } else {
+    const report = VerifierReport.parse(read("data/analysis/verifier-report.json"));
+    const expectedVerdicts = deep.candidates.reduce((a, c) => a + c.ratings.length, 0) * 4;
+    const verdictKeys = report.verdicts.map(
+      (v) => `${v.login}|${v.prNumber}|${v.dimension}`
+    );
+    if (new Set(verdictKeys).size !== verdictKeys.length) {
+      errors.push("verifier report contains duplicate verdicts");
+    }
+    if (verdictKeys.length !== expectedVerdicts) {
+      errors.push(
+        `verifier report has ${verdictKeys.length} verdicts, expected exactly ${expectedVerdicts}`
+      );
+    }
+    const flags = [
+      ...report.verdicts.filter((v) => !v.supported).map(
+        (v) => ({ login: v.login, prNumber: v.prNumber, dimension: v.dimension })
+      ),
+    ];
+    if (flags.length > 0) {
+      const adjudications = existsSync("data/analysis/adjudications.json")
+        ? Adjudications.parse(read("data/analysis/adjudications.json"))
+        : [];
+      for (const f of flags) {
+        const adj = adjudications.find(
+          (a) =>
+            a.login === f.login &&
+            a.prNumber === f.prNumber &&
+            a.dimension === f.dimension
+        );
+        if (!adj) {
+          errors.push(
+            `verifier flag not adjudicated: ${f.login} PR#${f.prNumber} ${f.dimension} — add to data/analysis/adjudications.json`
+          );
+        }
+      }
+    }
+    if (report.orderingFlags.length > 0) {
+      const adjudications = existsSync("data/analysis/adjudications.json")
+        ? Adjudications.parse(read("data/analysis/adjudications.json"))
+        : [];
+      const orderingAdj = adjudications.some((a) => a.dimension === "ordering");
+      if (!orderingAdj) {
+        errors.push(
+          `${report.orderingFlags.length} ordering flag(s) not adjudicated — add a dimension:"ordering" entry to adjudications.json`
+        );
+      }
+    }
+  }
+
   // ---- corpus + fact checks over every rating ----
+  // Corpus = fetched PRs only; evidence must be a /pull/N URL for an in-corpus
+  // PR (an /issues/N URL cannot be verified against the PR corpus — adverse P1 #7).
   const urlPr = (url: string): number | null => {
-    const m = /\/pull\/(\d+)/.exec(url) ?? /\/issues\/(\d+)/.exec(url);
+    const m = /^https:\/\/github\.com\/PostHog\/posthog\/pull\/(\d+)(?:[/#?].*)?$/.exec(url);
     return m ? Number(m[1]) : null;
+  };
+  /** Sliding-window quote match (adverse P1 #6): any normalized 12-char window
+   *  of the justification appearing in fetched text counts as a quote. */
+  const norm = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim();
+  const quoteMatch = (justification: string, text: string): boolean => {
+    const j = norm(justification);
+    const t = norm(text);
+    if (j.length < 12) return t.includes(j);
+    for (let i = 0; i + 12 <= j.length; i += 4) {
+      if (t.includes(j.slice(i, i + 12))) return true;
+    }
+    return false;
   };
   for (const cand of deep.candidates) {
     for (const rating of cand.ratings) {
@@ -78,17 +213,12 @@ function main() {
         const cited = urlPr(d.evidenceUrl);
         if (cited === null || !corpus.has(cited)) {
           errors.push(
-            `${cand.login} PR#${rating.prNumber} ${dim}: cited ${d.evidenceUrl} does not resolve inside the fetched corpus`
+            `${cand.login} PR#${rating.prNumber} ${dim}: evidence must be a corpus /pull/N URL; got ${d.evidenceUrl}`
           );
         }
         if (d.basis === "fact") {
           const text = cited !== null ? corpusText.get(cited) : undefined;
-          // quote-match: some ≥12-char span of the justification must appear in fetched text
-          const spans = d.justification.match(/.{12,}/g) ?? [];
-          const quoted =
-            text !== undefined &&
-            spans.some((s) => text.toLowerCase().includes(s.toLowerCase().trim()));
-          if (!quoted) {
+          if (text === undefined || !quoteMatch(d.justification, text)) {
             d.basis = "inference"; // AUTO-DOWNGRADE (deterministic honesty)
             warnings.push(
               `${cand.login} PR#${rating.prNumber} ${dim}: "fact" downgraded to inference (no quote match)`
@@ -104,10 +234,29 @@ function main() {
         );
       }
     }
+    // negativeEvidence citations obey the same corpus rule
+    for (const enr of cand.contributions) {
+      for (const ne of enr.negativeEvidence) {
+        const cited = urlPr(ne.url);
+        if (cited === null || !corpus.has(cited)) {
+          errors.push(
+            `${cand.login} PR#${enr.prNumber}: negativeEvidence ${ne.url} not a corpus /pull/N URL`
+          );
+        }
+      }
+    }
   }
 
   // ---- assemble top5 + nextConsidered from rank order ----
-  const byRank = [...ranked.candidates].sort((a, b) => a.rank - b.rank);
+  const byRank = [...ranked.candidates].sort(
+    (a, b) => a.rank - b.rank || a.login.localeCompare(b.login)
+  );
+  // A residual tie STRADDLING position 5 cannot be silently sliced (adverse P1 #5).
+  if (byRank.length > 5 && byRank[4]!.rank === byRank[5]!.rank) {
+    errors.push(
+      `residual tie straddles the publish boundary (rank ${byRank[4]!.rank}: ${byRank[4]!.login} vs ${byRank[5]!.login}) — human must adjudicate the tie before publishing`
+    );
+  }
   const top5Logins = byRank.slice(0, 5).map((c) => c.login);
   const top5: ContributorPortfolio[] = byRank.slice(0, 5).map((rc) => {
     const cand = deep.candidates.find((c) => c.login === rc.login)!;
@@ -227,15 +376,26 @@ function main() {
     .slice(0, 8);
   for (const url of sampleUrls) {
     const path = url.replace("https://github.com/", "repos/").replace("/pull/", "/pulls/");
-    try {
-      execFileSync("gh", ["api", path, "--jq", ".number"], { stdio: "pipe" });
-    } catch (e: unknown) {
-      const msg = String(e);
-      if (msg.includes("404") || msg.includes("410")) {
-        console.error(`PUBLISH BLOCKED — dead evidence URL: ${url}`);
-        process.exit(1);
+    let attempts = 0;
+    for (;;) {
+      attempts++;
+      try {
+        execFileSync("gh", ["api", path, "--jq", ".number"], { stdio: "pipe" });
+        break;
+      } catch (e: unknown) {
+        const msg = String(e);
+        if (msg.includes("404") || msg.includes("410")) {
+          console.error(`PUBLISH BLOCKED — dead evidence URL: ${url}`);
+          process.exit(1);
+        }
+        // 403/429 rate-limit: retry-after once, then warn (plan §6 semantics)
+        if ((msg.includes("403") || msg.includes("429")) && attempts < 2) {
+          execFileSync("sleep", ["3"]);
+          continue;
+        }
+        warnings.push(`URL check inconclusive (rate-limit/transient) for ${url}`);
+        break;
       }
-      warnings.push(`URL check inconclusive (rate-limit/transient) for ${url}`);
     }
   }
 

@@ -86,9 +86,15 @@ function check() {
     report.verdicts.map((v) => `${v.login}|${v.prNumber}|${v.dimension}`)
   );
   const missing = [...expected].filter((k) => !seen.has(k));
-  if (missing.length) {
-    console.error(`VERIFIER INCOMPLETE — ${missing.length} missing verdicts:`);
-    for (const m of missing.slice(0, 10)) console.error("  ✗ " + m);
+  const extras = report.verdicts
+    .map((v) => `${v.login}|${v.prNumber}|${v.dimension}`)
+    .filter((k) => !expected.has(k));
+  const dupes = report.verdicts.length !== seen.size;
+  if (missing.length || extras.length || dupes) {
+    console.error(
+      `VERIFIER INVALID — missing:${missing.length} extra:${extras.length} duplicates:${dupes}`
+    );
+    for (const m of [...missing, ...extras].slice(0, 10)) console.error("  ✗ " + m);
     process.exit(1);
   }
   const unsupported = report.verdicts.filter((v) => !v.supported);
