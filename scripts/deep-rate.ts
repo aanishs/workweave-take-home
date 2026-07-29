@@ -67,88 +67,68 @@ const WindowFile = z.object({ cutoff: z.string(), runStartedAt: z.string() });
 
 const PageInfo = z.object({ hasNextPage: z.boolean(), endCursor: z.string().nullable().optional() });
 
+const IssueRefNode = z.object({
+  number: z.number(),
+  title: z.string(),
+  url: z.string(),
+  labels: z.object({ pageInfo: PageInfo, nodes: z.array(z.object({ name: z.string() })) }),
+});
+const ReviewNode = z.object({
+  author: z.object({ login: z.string() }).nullable(),
+  state: z.string(),
+  body: z.string(),
+});
+const ThreadNode = z.object({
+  comments: z.object({
+    pageInfo: PageInfo,
+    totalCount: z.number(),
+    nodes: z.array(
+      z.object({ author: z.object({ login: z.string() }).nullable(), body: z.string() })
+    ),
+  }),
+});
+const CommitNode = z.object({
+  commit: z.object({
+    additions: z.number(),
+    deletions: z.number(),
+    message: z.string(),
+    statusCheckRollup: z.object({ state: z.string() }).nullable(),
+  }),
+});
+const TimelineItemNode = z
+  .object({
+    source: z
+      .union([
+        z.object({
+          __typename: z.literal("PullRequest"),
+          number: z.number(),
+          title: z.string(),
+          url: z.string(),
+          merged: z.boolean(),
+        }),
+        z.object({
+          __typename: z.literal("Issue"),
+          number: z.number(),
+          title: z.string(),
+          url: z.string(),
+        }),
+        z.object({}).passthrough(),
+      ])
+      .optional(),
+  })
+  .passthrough();
+
 const EnrichNode = z.object({
   number: z.number(),
   files: z.object({
     pageInfo: PageInfo,
     nodes: z.array(z.object({ path: z.string(), additions: z.number(), deletions: z.number() })),
   }),
-  closingIssuesReferences: z.object({
-    pageInfo: PageInfo,
-    nodes: z.array(
-      z.object({
-        number: z.number(),
-        title: z.string(),
-        url: z.string(),
-        labels: z.object({ pageInfo: PageInfo, nodes: z.array(z.object({ name: z.string() })) }),
-      })
-    ),
-  }),
-  reviews: z.object({
-    pageInfo: PageInfo,
-    totalCount: z.number(),
-    nodes: z.array(
-      z.object({
-        author: z.object({ login: z.string() }).nullable(),
-        state: z.string(),
-        body: z.string(),
-      })
-    ),
-  }),
-  reviewThreads: z.object({
-    pageInfo: PageInfo,
-    totalCount: z.number(),
-    nodes: z.array(
-      z.object({
-        comments: z.object({
-          pageInfo: PageInfo,
-          totalCount: z.number(),
-          nodes: z.array(
-            z.object({ author: z.object({ login: z.string() }).nullable(), body: z.string() })
-          ),
-        }),
-      })
-    ),
-  }),
-  commits: z.object({
-    pageInfo: PageInfo,
-    totalCount: z.number(),
-    nodes: z.array(
-      z.object({
-        commit: z.object({
-          additions: z.number(),
-          deletions: z.number(),
-          message: z.string(),
-          statusCheckRollup: z.object({ state: z.string() }).nullable(),
-        }),
-      })
-    ),
-  }),
-  timelineItems: z.object({
-    pageInfo: PageInfo,
-    nodes: z.array(
-      z.object({
-        source: z
-          .union([
-            z.object({
-              __typename: z.literal("PullRequest"),
-              number: z.number(),
-              title: z.string(),
-              url: z.string(),
-              merged: z.boolean(),
-            }),
-            z.object({
-              __typename: z.literal("Issue"),
-              number: z.number(),
-              title: z.string(),
-              url: z.string(),
-            }),
-            z.object({}).passthrough(),
-          ])
-          .optional(),
-      }).passthrough()
-    ),
-  }),
+  closingIssuesReferences: z.object({ pageInfo: PageInfo, nodes: z.array(IssueRefNode) }),
+  reviews: z.object({ pageInfo: PageInfo, totalCount: z.number(), nodes: z.array(ReviewNode) }),
+  reviewThreads: z.object({ pageInfo: PageInfo, totalCount: z.number(), nodes: z.array(ThreadNode) }),
+  commits: z.object({ pageInfo: PageInfo, totalCount: z.number(), nodes: z.array(CommitNode) }),
+  timelineItems: z.object({ pageInfo: PageInfo, nodes: z.array(TimelineItemNode) }),
 });
 
 const ENRICH_QUERY = `
@@ -157,14 +137,65 @@ query($number: Int!, $filesCursor: String) {
     pullRequest(number: $number) {
       number
       files(first: 100, after: $filesCursor) { pageInfo { hasNextPage endCursor } nodes { path additions deletions } }
-      closingIssuesReferences(first: 20) { pageInfo { hasNextPage } nodes { number title url labels(first: 20) { pageInfo { hasNextPage } nodes { name } } } }
-      reviews(first: 50) { pageInfo { hasNextPage } totalCount nodes { author { login } state body } }
-      reviewThreads(first: 50) { pageInfo { hasNextPage } totalCount nodes { comments(first: 10) { pageInfo { hasNextPage } totalCount nodes { author { login } body } } } }
-      commits(first: 100) { pageInfo { hasNextPage } totalCount nodes { commit { additions deletions message statusCheckRollup { state } } } }
-      timelineItems(itemTypes: [CROSS_REFERENCED_EVENT], first: 50) { pageInfo { hasNextPage } nodes { ... on CrossReferencedEvent { source { __typename ... on PullRequest { number title url merged } ... on Issue { number title url } } } } }
+      closingIssuesReferences(first: 20) { pageInfo { hasNextPage endCursor } nodes { number title url labels(first: 50) { pageInfo { hasNextPage } nodes { name } } } }
+      reviews(first: 50) { pageInfo { hasNextPage endCursor } totalCount nodes { author { login } state body } }
+      reviewThreads(first: 50) { pageInfo { hasNextPage endCursor } totalCount nodes { comments(first: 10) { pageInfo { hasNextPage } totalCount nodes { author { login } body } } } }
+      commits(first: 100) { pageInfo { hasNextPage endCursor } totalCount nodes { commit { additions deletions message statusCheckRollup { state } } } }
+      timelineItems(itemTypes: [CROSS_REFERENCED_EVENT], first: 50) { pageInfo { hasNextPage endCursor } nodes { ... on CrossReferencedEvent { source { __typename ... on PullRequest { number title url merged } ... on Issue { number title url } } } } }
     }
   }
 }`;
+
+/**
+ * Per-connection continuation queries — every connection either completes on
+ * page one or paginates to completion here. No silent truncation (§4.1).
+ */
+const MORE_QUERY: Record<string, string> = {
+  closingIssuesReferences: `query($number: Int!, $cursor: String) { repository(owner: "PostHog", name: "posthog") { pullRequest(number: $number) { closingIssuesReferences(first: 20, after: $cursor) { pageInfo { hasNextPage endCursor } nodes { number title url labels(first: 50) { pageInfo { hasNextPage } nodes { name } } } } } } }`,
+  reviews: `query($number: Int!, $cursor: String) { repository(owner: "PostHog", name: "posthog") { pullRequest(number: $number) { reviews(first: 50, after: $cursor) { pageInfo { hasNextPage endCursor } nodes { author { login } state body } } } } }`,
+  reviewThreads: `query($number: Int!, $cursor: String) { repository(owner: "PostHog", name: "posthog") { pullRequest(number: $number) { reviewThreads(first: 50, after: $cursor) { pageInfo { hasNextPage endCursor } nodes { comments(first: 10) { pageInfo { hasNextPage } totalCount nodes { author { login } body } } } } } } }`,
+  commits: `query($number: Int!, $cursor: String) { repository(owner: "PostHog", name: "posthog") { pullRequest(number: $number) { commits(first: 100, after: $cursor) { pageInfo { hasNextPage endCursor } nodes { commit { additions deletions message statusCheckRollup { state } } } } } } }`,
+  timelineItems: `query($number: Int!, $cursor: String) { repository(owner: "PostHog", name: "posthog") { pullRequest(number: $number) { timelineItems(itemTypes: [CROSS_REFERENCED_EVENT], first: 50, after: $cursor) { pageInfo { hasNextPage endCursor } nodes { ... on CrossReferencedEvent { source { __typename ... on PullRequest { number title url merged } ... on Issue { number title url } } } } } } } }`,
+};
+
+/** Drain a connection to completion: first page from the main query, then MORE_QUERY pages. */
+async function drainConnection<T>(
+  prNumber: number,
+  field: keyof typeof MORE_QUERY & string,
+  first: { pageInfo: { hasNextPage: boolean; endCursor?: string | null | undefined }; nodes: T[] },
+  nodeSchema: z.ZodType<T>
+): Promise<T[]> {
+  const all = [...first.nodes];
+  let hasNext = first.pageInfo.hasNextPage;
+  let cursor = first.pageInfo.endCursor ?? null;
+  while (hasNext) {
+    if (cursor === null)
+      throw new Error(`PR #${prNumber}: ${field} hasNextPage but null cursor`);
+    const raw = await ghGraphql(MORE_QUERY[field]!, { number: prNumber, cursor });
+    const conn = z
+      .object({
+        data: z.object({
+          repository: z.object({
+            pullRequest: z.object({
+              [field]: z.object({
+                pageInfo: PageInfo,
+                nodes: z.array(z.unknown()),
+              }),
+            }),
+          }),
+        }),
+      })
+      .parse(raw).data.repository.pullRequest[field] as {
+      pageInfo: { hasNextPage: boolean; endCursor?: string | null };
+      nodes: unknown[];
+    };
+    all.push(...conn.nodes.map((n) => nodeSchema.parse(n)));
+    hasNext = conn.pageInfo.hasNextPage;
+    cursor = conn.pageInfo.endCursor ?? null;
+    console.error(`[enrich] PR #${prNumber}: paginated ${field} (+${conn.nodes.length})`);
+  }
+  return all;
+}
 
 function assertNoTruncation(prNumber: number, name: string, pi: { hasNextPage: boolean }): void {
   if (pi.hasNextPage)
@@ -189,24 +220,25 @@ async function enrichPr(prNumber: number): Promise<Record<string, unknown>> {
     filesCursor = node.files.pageInfo.endCursor ?? null;
     if (filesCursor === null) throw new Error(`PR #${prNumber}: files hasNextPage but null cursor`);
   }
-  assertNoTruncation(prNumber, "closingIssuesReferences", node.closingIssuesReferences.pageInfo);
-  for (const iss of node.closingIssuesReferences.nodes)
+  // Drain every connection to completion — pagination, not truncation (§4.1).
+  const linkedIssueNodes = await drainConnection(prNumber, "closingIssuesReferences", node.closingIssuesReferences, IssueRefNode);
+  for (const iss of linkedIssueNodes)
     assertNoTruncation(prNumber, `issue #${iss.number} labels`, iss.labels.pageInfo);
-  assertNoTruncation(prNumber, "reviews", node.reviews.pageInfo);
-  assertNoTruncation(prNumber, "reviewThreads", node.reviewThreads.pageInfo);
-  assertNoTruncation(prNumber, "commits", node.commits.pageInfo);
-  assertNoTruncation(prNumber, "timelineItems", node.timelineItems.pageInfo);
+  const reviewNodes = await drainConnection(prNumber, "reviews", node.reviews, ReviewNode);
+  const threadNodes = await drainConnection(prNumber, "reviewThreads", node.reviewThreads, ThreadNode);
+  const commitNodes = await drainConnection(prNumber, "commits", node.commits, CommitNode);
+  const timelineNodes = await drainConnection(prNumber, "timelineItems", node.timelineItems, TimelineItemNode);
   // review-thread comments: totalCount is complete; excerpts are capped at 10 —
   // recorded as excerpts, so no silent truncation of a claimed-complete list.
 
   // iteration intensity IN CODE, zero-denominator guard (net-zero -> null/"n/a")
-  const sumCommitAdds = node.commits.nodes.reduce((a, c) => a + c.commit.additions, 0);
+  const sumCommitAdds = commitNodes.reduce((a, c) => a + c.commit.additions, 0);
   const netAdditions = files.reduce((a, f) => a + f.additions, 0);
   const iterationIntensity =
     netAdditions === 0 ? null : Number((sumCommitAdds / netAdditions).toFixed(2));
 
   // explicit revert / follow-up references (deterministic surface; judge weighs)
-  const crossRefs = node.timelineItems.nodes
+  const crossRefs = timelineNodes
     .map((t) => t.source)
     .filter(
       (s): s is { __typename: "PullRequest"; number: number; title: string; url: string; merged: boolean } =>
@@ -220,24 +252,24 @@ async function enrichPr(prNumber: number): Promise<Record<string, unknown>> {
     )
     .map((s) => ({ url: s.url, note: `explicitly references PR #${prNumber}: "${clip(s.title, 100)}"` }));
 
-  const lastCommit = node.commits.nodes[node.commits.nodes.length - 1];
+  const lastCommit = commitNodes[commitNodes.length - 1];
   return {
     prNumber,
     files: files.map((f) => f.path),
     fileStats: { count: files.length, additions: netAdditions, deletions: files.reduce((a, f) => a + f.deletions, 0) },
-    linkedIssues: node.closingIssuesReferences.nodes.map((i) => ({
+    linkedIssues: linkedIssueNodes.map((i) => ({
       number: i.number,
       title: i.title,
       url: i.url,
       labels: i.labels.nodes.map((l) => l.name),
     })),
-    reviews: node.reviews.nodes.map((r) => ({
+    reviews: reviewNodes.map((r) => ({
       author: r.author?.login ?? "(ghost)",
       state: r.state,
       excerpt: clip(r.body, 300),
     })),
     reviewThreadCount: node.reviewThreads.totalCount,
-    reviewThreadExcerpts: node.reviewThreads.nodes
+    reviewThreadExcerpts: threadNodes
       .slice(0, 10)
       .map((t) => t.comments.nodes.map((c) => `${c.author?.login ?? "?"}: ${clip(c.body, 200)}`)),
     checkState: lastCommit?.commit.statusCheckRollup?.state ?? "UNKNOWN",
