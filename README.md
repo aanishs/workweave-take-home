@@ -5,6 +5,8 @@ conclusion clickable back to its GitHub evidence?
 
 **Live dashboard:** https://posthog-impact-aanishs-projects.vercel.app · **Assignment:** WorkWeave take-home
 
+**Result:** top 5 = benjackwhite · daniloc · sortafreel · webjunkie · Gilbert09, from 11,680 merged PRs (reconciled exactly), 10,849 individually triaged, 25 deep-rated, 300 cross-model verification verdicts. Build time: 2 h 55 min, fully decomposed in `submission.md`.
+
 ![Dashboard — evidence-cited top 5 with per-dimension ratings, score math, and repo pulse](docs/img/dashboard-2.jpg)
 
 ![Code flow — how the window's code evolved (supersession map; descriptive only, never a score input)](docs/img/dashboard-1.jpg)

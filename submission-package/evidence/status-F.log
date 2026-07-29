@@ -1,0 +1,15 @@
+[18:12] UI READY — F1 dashboard renders fixture cleanly at 1280×700 and 1440×900; no console errors, no overflow; accordion/drawer/swap verified
+[18:13] ADVERSE UI READY — P1:5 fixed:0 (all out-of-lane: scripts/publish.ts adjudication/verifier checks, relayed to L) P2:2 deferred (drawer focus trap; next-five rank labels)
+[19:17] POLISH DONE — evidence-pill dedup (1 shown/3 hidden vs fixture), pulse ticker strip (motion-gated), drawer close aria-label, long-string hardening OK, both viewports clean
+[19:20] ADVERSE POLISH DONE — P1:2 fixed:1 declined:1 (dedup rule is the human's explicit spec) P2:3 fixed:2 declined:1 (smallestPr not in schema)
+[19:33] CHURN VIZ READY — SVG arc diagram (collapsed section below main), disclaimer visible, self-iteration hero stat, min-lines/top-N/self-scale controls, keyboard-focusable arcs, 1280×700 collapsed budget intact
+[19:36] ADVERSE CHURN VIZ READY — P1:2 fixed:2 (fixed framing sentence + safe-integer/finite guards) P2:3 fixed:3 (hover reset, duplicate-edge aggregation + arc offset, dense-mode label cap)
+[19:46] CHURN VIZ READY (v2) — rebuilt as @nivo/chord page at #code-flow (back link, top-flows list, zero controls); old arc section removed; dashboard budget intact; bundle 146KB gz (gate <1.5MB OK)
+[19:49] ADVERSE CHURN VIZ READY v2 — P1:2 fixed:2 (self-edge/positivity filter, duplicate-pair aggregation) P2:5 fixed:4 declined:1 (narrow-screen chord — phone out of scope per DESIGN.md §5/§14)
+[20:03] SUBJECT VIEW READY — code-flow author focus: pill row + prev/next cycle, two-column built-upon/superseded view with bars + PR links; All authors keeps chord; both viewports clean
+[20:06] ADVERSE SUBJECT VIEW READY — P1:3 fixed:2 declined:1 ('healthy iteration' framing is the human's non-negotiable spec) P2:4 fixed:3 deferred:1 (roving-tabindex pill nav at 40+ authors)
+[20:14] GRAPH VIEW READY — chord replaced with react-force-graph-2d canvas node/edge graph (zoom/pan/drag, directional arrows, zoom-to-fit, node-click focuses subject); selector scales to dropdown >12 authors; bundle DOWN to 131KB gz; @nivo/chord removed
+[20:19] ADVERSE GRAPH VIEW READY — P1:3 fixed:3 (arrow relPos, decorative canvas + hidden full edge list, honest labeling) P2:5 fixed:4 declined:1 (blank-canvas case unreachable: page-level empty state guards it)
+[20:23] FROZEN — real top5 renders cleanly both viewports; dist 500K (gate 1.5MB), snapshot 64KB; no banner; competition ranks in drawer (6,6,8,9x4…); intensity capped 50+ w/ exact title (646.33 verified); churn+pulse real; console clean; network same-origin only
+[20:26] ADVERSE FROZEN — P1:2 fixed:2 (boundary-tie rank seeding from published top5 rank; integer score keys for tie equality) P2:1 fixed:1 (empty nextConsidered omits section); ranks re-verified on real data
+[20:40] POLISH unscored-signals — code-survival context chip (plain text, tooltip, never a meter), Score math prefix, iteration-intensity explainer titles; both viewports clean, dist 500K

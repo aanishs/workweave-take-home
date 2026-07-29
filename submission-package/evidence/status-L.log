@@ -1,0 +1,19 @@
+[17:57] CONTRACTS READY — schemas, rubric, fixture (validates), web shell, 5 tests green, both typechecks pass
+[18:04] ADVERSE CONTRACTS READY — P1:10 fixed:10 P2:5 deferred (publisher-scope: corpus check, ordering; declined: counterfactual reject-vs-strip per plan §2.3)
+[18:09] LEAD TOOLING READY — score.ts (24 tests green), publish.ts gates, verify.ts anti-circular harness, vercel.json
+[18:12] ADVERSE LEAD TOOLING READY — P1:8 fixed:8 P2:2 fixed:1 deferred:1 (two-pass verifier isolation declined per §6 single-pass design)
+[18:17] PREVIEW DEPLOYED — https://web-1b5gggba0-aanishs-projects.vercel.app (fixture, banner active, headers verified, protection disabled, project renamed posthog-impact). DEVIATION NOTED: CLI v58 put deploy on production target; mitigated — gate 5 hard-fails on fixture banner, real data replaces at L5
+[18:18] ADVERSE PREVIEW DEPLOYED — P1:0 P2:4 fixed:4 (checklist hardening)
+[18:33] SKILL WRAPPER DONE — skills/github-impact-ingest/SKILL.md documents invariants, steps, tunables, re-run semantics
+[18:37] ADVERSE SKILL WRAPPER — P1:2 fixed:2 P2:2 fixed:2
+[18:42] QA DRY-RUN (gate-5 preview) — PASS: swap/accordion/drawer/Escape/both viewports/0 console errors; findings relayed to F
+[19:03] L4 PREP DONE — contract adapters (28 tests), verifier workflow script staged (13-agent panel + ordering check, evidence-first protocol)
+[19:08] PULSE DATA READY — real corpus stats computed; snapshot field optional; UI strip remains stretch
+[19:20] L4-L5 DRESS REHEARSAL PASS — full chain on synthetic data: all gates fire correctly, happy path publishes; 2 bugs fixed (error-order, signals fallback)
+[19:21] SURVIVAL L1 RUNNING — map done (11,441 commits↔PRs), repo-wide blame in background; graph mode ready
+[19:34] SUBMISSION PACKET DRAFTED — README, 10k-char approach story ([BLANKS] pending real results), 5-slot upload plan
+[19:47] SURVIVAL BLAME DONE — 10,739 window PRs have surviving code in HEAD across 197 contributors; graph pass launched
+[20:12] ADVERSE ADJUDICATION — 4 rounds: P1:6 fixed:6 (auditable adjudications, 2 rating overrides applied, theses softened, bounded framing); final verdict: no blocking findings, 2 nonblocking count notes (publish-time downgrade covers)
+[20:14] PUBLISHED — real snapshot 64KB fixture=false; top5 benjackwhite/daniloc/sortafreel/webjunkie/Gilbert09; verifier 300/300, 31 flags adjudicated (2 fixed via overrides), theses adjudicated
+[20:29] DEPLOYED — production https://posthog-impact-aanishs-projects.vercel.app @ SHA dee1d36; GATES 4/4: (1) reconciliation 11680=11680 + query in snapshot (2) schema+citations+URL sample passed at publish (3) 31/31 verifier flags adjudicated (4) dist secret-grep ZERO, 500K<1.5MB, snapshot 64K<300K, headers live, fixture:false. NOTE: bare posthog-impact.vercel.app is NOT ours — do not submit it
+[20:30] ADVERSE DEPLOYED — P1:0 APPROVED (submit only the -aanishs-projects URL)

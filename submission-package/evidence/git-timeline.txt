@@ -1,0 +1,73 @@
+d298ec8 20:40:47 WIP(F): micro-patch — unscored-signals survival chip, score-math prefix, iteration-intensity explainer
+c861296 20:40:28 docs: README screenshots (dashboard + code flow) and live URL
+9b0a309 20:38:38 WIP(L): per-contributor unscored signals (code survival) joined into snapshot
+bdd6d2f 20:30:35 WIP(L): adverse DEPLOYED approved; production URL into submission
+93a6fcd 20:29:59 WIP(L): DEPLOYED + GATES 4/4 — production live at posthog-impact-aanishs-projects.vercel.app
+dee1d36 20:26:43 WIP(F): adverse-gate fixes on FROZEN — boundary-tie rank seeding, two-decimal integer tie keys, empty next-considered guard
+ae04a37 20:23:53 WIP(F): F2 real-data bind — competition-numbered shared ranks in drawer, iteration-intensity display cap with exact title, adjudication-note styling
+c545dcd 20:21:01 WIP(L): submission.md filled with real timings, funnel, verifier numbers, top-5 narrative
+d8d322a 20:19:25 WIP(F): adverse-gate fixes — arrow placement, a11y edge list + decorative canvas, refit on resize/data, reactive reduced-motion, top-8 label cap
+22800c5 20:16:54 WIP(L): republish — churn graph filtered to human-attributable edges (25,526 of 27,332), bot regeneration thrash excluded from published view
+d4f9926 20:14:41 WIP(L): status
+c5da5c5 20:14:41 WIP(L): PUBLISHED — real snapshot (top5: benjackwhite, daniloc, sortafreel, webjunkie, Gilbert09); adjudication (4 codex rounds, 2 rating overrides), fetched-data citation gate, fact downgrades applied
+5a9a17e 20:14:21 WIP(F): GRAPH VIEW READY — force-directed node/edge graph via react-force-graph-2d; node click focuses subject; author selector scales to select dropdown; drop @nivo/chord
+5af0442 20:06:34 WIP(F): adverse-gate fixes — stale-subject effect, live-region announcements, view labels, role=group, key hardening, overflow wrapping
+d86fc1d 20:03:05 WIP(F): subject focus on code-flow page — cycle one author at a time, two-column flow view; chord stays as All-authors overview
+75e4bf3 19:49:18 WIP(F): adverse-gate fixes v2 — edge sanitation + pair dedup, disclaimer above chord, two-way-volume note, role=img labeling, hash normalization
+4520b80 19:47:12 WIP(L): survival blame results + graph launch
+6358719 19:46:07 WIP(F): code flow v2 — @nivo/chord diagram on its own #code-flow page, symmetric pair matrix with directional tooltips, top-flows list, no filter controls; replaces hand-rolled arc section
+7be9096 19:45:29 WIP(D): adverse fixes for DEEP-RATED — per-PR evidence allowlist, authorship + coverage asserts; vdekrijger re-rated, all 75 ratings revalidated
+974f076 19:41:05 WIP(D): DEEP-RATED — 25 candidates x 3 contributions via per-candidate Codex judge, fixed rubric
+ef09106 19:37:52 WIP(D): fix codex judge transport — prompt via stdin, argv prompt + piped stdin hangs codex
+6e26efb 19:36:48 WIP(F): adverse-gate fixes — hard-coded framing sentence, numeric safety guards, hover reset on filter change, duplicate-edge aggregation, dense-label cap
+51a015d 19:34:21 WIP(L): status
+4b8941e 19:34:21 WIP(L): README + approach-summary story draft + final upload packet plan
+45bca7a 19:33:59 WIP(F): CHURN VIZ READY — code-flow arc diagram section (neutral vocabulary, severed from ranking, client-side filters, zero deps)
+bd2be77 19:26:47 WIP(L): churn-publish transform (raw graph -> capped published shape) + publish embed
+7713676 19:25:30 WIP(F): motion pass — panel rise-in on selection swap, drawer slide+backdrop fade, rail hover lift, button press feedback; all gated behind prefers-reduced-motion
+32eab47 19:24:50 WIP(L): churnGraph optional snapshot field (neutral vocab, capped edges, disclaimer required) + fixture sample
+38d5452 19:21:51 WIP(L): status
+8a916b5 19:21:51 WIP(L): survival.ts Layer 1 — commit-PR map (11,441 mapped), repo-wide HEAD blame survival, who-overwrites-whom graph; deterministic only
+6846dcf 19:20:51 WIP(F): adverse-gate fixes — ticker focus/touch pause, plain-text ticker duplicate, static-mode ellipsis on track
+1118e8a 19:20:22 WIP(L): status
+609c8f7 19:20:22 WIP(L): rehearsal-caught fixes — error report before assembly, tolerant signals fallback
+9f6bbb7 19:17:09 WIP(F): POLISH DONE — evidence-pill dedup, repo pulse ticker strip, drawer close aria-label, F2 long-string hardening
+a3b2da8 19:13:48 docs: two-layer code-survival design (deterministic blame + LLM overwrite classification) — post-submission
+5ddcf76 19:11:52 WIP(L): fixture exercises evidence-pill dedup (one dimension cites a different PR)
+c8adf99 19:11:21 WIP(F): DESIGN.md conformance — semantic tokens, 12px radius system, SVG icon family, focus trap + focus-visible, reduced motion, skeleton/error states, responsive fallbacks, quieter inference markers
+fda4e93 19:09:08 WIP(D): Pass B enrichment complete — 25 candidates x top-3
+a55d0f4 19:08:41 WIP(L): status
+8977cee 19:08:41 WIP(L): repo pulse — deterministic repo-level trivia (optional snapshot field, real data computed, fixture sample)
+b8e7924 19:07:10 WIP(D): harden gh retry policy after transient 502 aborted enrichment
+2a63666 19:05:38 WIP(D): timings line
+ce0f2d8 19:05:19 WIP(D): D3 rework — 25-candidate pooled enrichment, per-candidate Codex judge with fixed rubric
+1a55328 19:03:17 WIP(L): status
+e16af68 19:03:00 WIP(D): adjudicated shortlist expansion to 25 (top-20 + near-miss adds, boundary-tie check PASS)
+9349045 19:02:35 WIP(L): contract adapters — canonicalize D's on-disk shapes (bare-array triage, shortlist field names), judge string open for codex
+7986ee9 18:57:53 WIP(D): Pass B enrichment for provisional top-6 (deterministic, pre-proceed)
+b2a26f5 18:54:38 WIP(D): paginate all Pass B connections instead of hard-failing on hot PRs (>50 reviews)
+3a7c2ad 18:53:48 WIP(F): polish — WorkWeave palette (cream/espresso/vermillion), card layout, rating dots, pill badges, score card, drawer focus restore
+e368d0c 18:51:44 WIP(D): adverse fixes for TRIAGED — shortlistFrom corpus assertions, deterministic secondary ordering, --reshortlist mode
+58bfb65 18:49:34 WIP(D): TRIAGED — full-coverage anchored triage of 10849 PRs, shortlist + near-misses
+4b5dfec 18:42:43 WIP(L): gate-5 dry-run on fixture preview — pass
+22048d0 18:37:33 WIP(L): status
+b8b112b 18:37:33 WIP(L): SKILL.md adverse fixes — dual shortlist paths, three named populations, nested pagination-to-exhaustion, named blocklist
+a03925d 18:33:44 WIP(L): status
+b71ea5a 18:33:44 WIP(L): github-impact-ingest SKILL.md — reusable ingestion skill wrapper (§9 deliverable)
+a497a0a 18:27:46 WIP(D): timestamp fix in status log
+3656485 18:27:27 WIP(D): adverse fixes for RECONCILED — PR-number uniqueness guard + REST incomplete_results cross-check
+80f6ce5 18:24:40 WIP(D): RECONCILED — 11680 pre-exclusion PRs match search exactly; 10849 normalized, 831 bot PRs excluded, 0 ghosts
+aea12ca 18:21:05 WIP(L): time-breakdown cataloguing in submission template
+62d843b 18:18:11 WIP(L): adverse on preview deploy — checklist hardening
+7ada6c6 18:17:03 WIP(L): PREVIEW DEPLOYED + submission template
+e54bd36 18:13:57 WIP(F): ADVERSE UI READY outcome line
+321f7ec 18:12:59 WIP(L): status
+070f482 18:12:59 WIP(L): adverse fixes on LEAD TOOLING — portfolio-first ranking (P1 regression test), publish recompute+assert, verifier as hard gate + adjudications.json, cross-file integrity, boundary-tie block, sliding-window quote match, pulls-only corpus, 403/429 retry, verdict dupe/extra rejection
+56a6cae 18:12:10 WIP(F): UI READY — one-page dashboard vs fixture (rail, accordion evidence panel, methodology drawer, fixture banner)
+319390c 18:09:45 WIP(L): status
+3aa68d8 18:09:45 WIP(L): LEAD TOOLING READY — score engine + 24 tests, publish gates (corpus/fact/counterfactual/URL), verifier harness, security headers
+e75fb33 18:04:18 WIP(L): adverse log
+36a5de4 18:04:18 WIP(L): adverse round 2 — rubric-weighted score check, rank-order + residual-tie enforcement, fail-closed clobber guard
+f0a41c1 18:01:57 WIP(L): CONTRACTS READY adverse fixes — computed scores, identity+arithmetic refinements, clobber guard
+5062c6e 17:57:56 WIP(L): CONTRACTS READY
+461570a 17:46:41 Plan freeze: red-teamed execution plan, runbook, tab prompts, coordination protocol

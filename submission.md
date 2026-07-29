@@ -7,8 +7,8 @@
 ## Timer
 
 - Timer started: `17:50` (local)
-- Timer stopped: `_____`
-- **Reported build time: `_____`** (reported straight — no subtractions)
+- Timer stopped: `20:45` (local)
+- **Reported build time: `2 h 55 min` (17:50 → 20:45)** (reported straight — no subtractions)
 - Disclosure line (include verbatim): *Reported time covers the timed build. Before starting the timer I spent untimed time deciding what impact should mean and what I'd cut — the attached plan is that design output.*
 
 ### Time breakdown (catalogued, not subtracted)
@@ -24,12 +24,12 @@ Derived from `status/*.log` + `git log --format='%h %ad %s' --date=format:'%H:%M
 | Enrich + Codex deep-rate 25×3 (D3, 18:57–19:40) | 43 min | GitHub API + LLM (incl. one transport-bug relaunch: codex argv/stdin hang) |
 | Verify (14-agent workflow), adjudicate (4 adverse rounds), publish (L4–L5, 19:40–20:16) | 36 min | LLM + adjudication — 300/300 verdicts, 31 flags, 2 rating overrides |
 | Preview deploy + fixture QA + submission prep + dress rehearsal (L3, overlapped throughout) | overlapped | build |
-| UI real-data bind + production deploy + gate 5 (F2, L5-deploy) | `___` min | build |
+| UI real-data bind, production deploys, final polish passes (F2, L5-deploy, 20:16–20:45) | 29 min | build |
 | Adversarial Codex gates across all tabs (12+ gate runs) | ~45 min summed, heavily overlapped | deliberate quality overhead |
 
 One-line framing for the description: *Total includes ~16 min of GitHub API wall-clock fetching the full 11,680-PR corpus — fully overlapped with parallel build lanes (the dataset was 5.4× larger than planned; completeness was non-negotiable) — and ~45 min of per-milestone adversarial review gates; the decomposition is catalogued in the attached status logs and git timeline.*
 
-## Approach summary (10,000-char question — FINAL, only [TIMER] pending)
+## Approach summary (10,000-char question — FINAL)
 
 > **Defining impact.** The brief warns that lines, commits, and PR counts don't define impact — so the first decision was what does. I settled on *GitHub-observable impact*: an evidence-backed portfolio of a contributor's few most consequential changes, rated on four dimensions — consequence, reach, leverage, and risk reduction — where every rating carries a one-line justification and a clickable GitHub citation. Rank = best contribution + 0.5×second + 0.25×third, so forty mediocre PRs can never mechanically beat three consequential ones. The exact arithmetic renders per contributor on the dashboard ("Portfolio 4.31 = 2.75 (PR #…) + 0.5×2.25 + 0.25×1.75"), because a score nobody can decompose is the red flag the brief calls out.
 >
@@ -43,7 +43,7 @@ One-line framing for the description: *Total includes ~16 min of GitHub API wall
 >
 > **Result.** Top 5: benjackwhite, daniloc, sortafreel, webjunkie, Gilbert09 — and #2 exists in the ranking only because the human near-miss gate expanded the deep-rated pool; the deep pass also demoted the provisional (volume-flavored) #1 to #4 on evidence. The dashboard is a static, versioned, machine-readable snapshot — no backend, no secrets, read-only by architecture, loads in ~1s. Ranks 6–25 are published for comparison; the methodology drawer shows the live rubric, the funnel (11,680 fetched → 10,849 triaged → 25 deep-rated → 75 ratings → 5 published), exclusions per bot account, and the signals I deliberately did *not* score (churn, code survival, review stewardship, AI attribution, streaks) with reasons. Beyond scope but already built: a deterministic code-survival engine (git-blame line attribution over the window, who-superseded-whom graph) as the designed next layer, and the snapshot contract doubles as the API a future MCP/agent surface would consume.
 >
-> **Time.** Total: [TIMER — fill at stop]. The breakdown is catalogued (status logs + git timeline attached): ~16 min GitHub-bound fetch (fully overlapped with parallel build lanes), 20 min triage of all 10,849 PRs, 43 min enrichment + deep rating, 36 min verification-and-adjudication, and ~45 min of per-milestone adversarial Codex gates — deliberate quality overhead I'd spend again: those gates caught a ranking-formula bug, a production-clobber path, and one miscited evidence URL before any of them could ship.
+> **Time.** Total: 2 h 55 min (timer 17:50–20:45). The breakdown is catalogued (status logs + git timeline attached): ~16 min GitHub-bound fetch (fully overlapped with parallel build lanes), 20 min triage of all 10,849 PRs, 43 min enrichment + deep rating, 36 min verification-and-adjudication, and ~45 min of per-milestone adversarial Codex gates — deliberate quality overhead I'd spend again: those gates caught a ranking-formula bug, a production-clobber path, and one miscited evidence URL before any of them could ship.
 
 ## Upload slots (5 × 25 MB) — final packet
 
