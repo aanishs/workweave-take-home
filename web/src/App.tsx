@@ -9,6 +9,7 @@ import { loadSnapshot, SnapshotError } from "./lib/loadSnapshot";
 import { Header } from "./components/Header";
 import { Rail } from "./components/Rail";
 import { EvidencePanel } from "./components/EvidencePanel";
+import { ChurnFlow } from "./components/ChurnFlow";
 import { MethodologyDrawer } from "./components/MethodologyDrawer";
 import { PulseStrip } from "./components/PulseStrip";
 import { IconWarning } from "./components/icons";
@@ -95,6 +96,7 @@ export function App() {
         />
         <EvidencePanel key={selected.login} contributor={selected} />
       </div>
+      {snapshot.churnGraph !== undefined && <ChurnFlow graph={snapshot.churnGraph} />}
       {snapshot.pulse !== undefined && <PulseStrip pulse={snapshot.pulse} />}
       {drawerOpen && (
         <MethodologyDrawer snapshot={snapshot} onClose={() => setDrawerOpen(false)} />
