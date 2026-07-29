@@ -4,16 +4,17 @@
  * web/public/data/. Fixture builds carry fixture:true and an unmissable banner;
  * they deploy to PREVIEW URLs only, never production.
  */
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { ImpactSnapshot, type ContributorPortfolio } from "../web/src/lib/schemas.js";
 
 const T = (s: string) => `${s}T12:00:00Z`;
 const pr = (n: number) => `https://github.com/PostHog/posthog/pull/${n}`;
+const round2 = (x: number) => Math.round(x * 100) / 100;
 
+/** contributionScore is COMPUTED from ratings — never asserted (adverse P1 fix). */
 function contribution(
   n: number,
   title: string,
-  score: number,
   ratings: [number, number, number, number],
   counterfactual?: string
 ) {
@@ -23,6 +24,7 @@ function contribution(
     evidenceUrl: pr(n),
     basis: "inference" as const,
   });
+  const score = round2((ratings[0] + ratings[1] + ratings[2] + ratings[3]) / 4);
   return {
     prNumber: n,
     title: `[FIXTURE] ${title}`,
@@ -46,32 +48,36 @@ function contribution(
 function contributor(
   login: string,
   association: "MEMBER" | "CONTRIBUTOR",
+  rank: number,
   thesis: string,
-  scores: [number, number, number],
+  ratingSets: [number, number, number, number][],
   prBase: number
 ): ContributorPortfolio {
-  const portfolio = +(scores[0] + 0.5 * scores[1] + 0.25 * scores[2]).toFixed(2);
+  const contributions = [
+    contribution(prBase, "Rework query engine caching layer", ratingSets[0]!, "query latency would remain 3x higher on large workspaces"),
+    contribution(prBase + 1, "Fix session replay ingestion race", ratingSets[1]!),
+    contribution(prBase + 2, "Add feature-flag local evaluation", ratingSets[2]!),
+  ].sort((a, b) => b.contributionScore - a.contributionScore);
+  const [s0, s1, s2] = contributions.map((c) => c.contributionScore);
+  const portfolio = round2((s0 ?? 0) + 0.5 * (s1 ?? 0) + 0.25 * (s2 ?? 0));
   return {
     login,
     association,
+    rank,
     portfolioScore: portfolio,
-    computedLine: `Portfolio ${portfolio} = ${scores[0]} (PR #${prBase}) + 0.5×${scores[1]} + 0.25×${scores[2]}`,
+    computedLine: `Portfolio ${portfolio} = ${s0} (PR #${contributions[0]!.prNumber}) + 0.5×${s1} + 0.25×${s2}`,
     impactThesis: `[FIXTURE] ${thesis}`,
-    contributions: [
-      contribution(prBase, "Rework query engine caching layer", scores[0], [3, 3, 2, 2], "query latency would remain 3x higher on large workspaces"),
-      contribution(prBase + 1, "Fix session replay ingestion race", scores[1], [2, 2, 2, 3]),
-      contribution(prBase + 2, "Add feature-flag local evaluation", scores[2], [2, 2, 2, 1]),
-    ],
+    contributions,
     reviewedCount: 23,
   };
 }
 
 const top5 = [
-  contributor("fixture-ada", "MEMBER", "Rebuilt the query caching layer that every insight depends on", [2.75, 2.25, 1.75], 30001),
-  contributor("fixture-grace", "MEMBER", "Closed the top reliability gaps in session replay ingestion", [2.5, 2.25, 1.75], 30011),
-  contributor("fixture-alan", "CONTRIBUTOR", "Shipped local feature-flag evaluation used by every SDK", [2.5, 2.0, 1.5], 30021),
-  contributor("fixture-edsger", "MEMBER", "Simplified the most volatile area of the pipeline codebase", [2.25, 2.0, 1.5], 30031),
-  contributor("fixture-barbara", "MEMBER", "Landed the abstraction that unblocked three product teams", [2.25, 1.75, 1.5], 30041),
+  contributor("fixture-ada", "MEMBER", 1, "Rebuilt the query caching layer that every insight depends on", [[3, 3, 3, 2], [3, 2, 2, 2], [2, 2, 2, 1]], 30001),
+  contributor("fixture-grace", "MEMBER", 2, "Closed the top reliability gaps in session replay ingestion", [[3, 3, 2, 2], [2, 2, 2, 3], [2, 2, 2, 1]], 30011),
+  contributor("fixture-alan", "CONTRIBUTOR", 3, "Shipped local feature-flag evaluation used by every SDK", [[3, 2, 3, 1], [2, 2, 2, 2], [2, 1, 2, 1]], 30021),
+  contributor("fixture-edsger", "MEMBER", 4, "Simplified the most volatile area of the pipeline codebase", [[2, 3, 2, 2], [2, 2, 2, 2], [2, 1, 1, 2]], 30031),
+  contributor("fixture-barbara", "MEMBER", 5, "Landed the abstraction that unblocked three product teams", [[2, 2, 3, 2], [2, 2, 1, 2], [1, 2, 2, 1]], 30041),
 ];
 
 const snapshot = {
@@ -87,7 +93,8 @@ const snapshot = {
     botPrsExcluded: 210,
     ghostPrs: 10,
     triaged: 1780,
-    deepRated: 10,
+    /** Unit: CONTRIBUTIONS deep-rated (10 candidates x 4 = 40; adverse P1 fix). */
+    deepRated: 40,
   },
   reconciliationQuery:
     "repo:PostHog/posthog is:pr is:merged merged:2026-04-29T12:00:00Z..2026-07-28T12:00:00Z",
@@ -123,6 +130,22 @@ const snapshot = {
   methodologyNote:
     "GitHub-observable impact, not total performance. Every merged PR in the frozen 90-day window was individually triaged against anchored examples; the top 10 contributors were deep-rated on cited evidence by a single judge; 5 published. Association is not employment.",
 };
+
+// CLOBBER GUARD (adverse P1 fix): never overwrite REAL published data with fixture.
+for (const p of ["data/published/impact.snapshot.json", "web/public/data/impact.snapshot.json"]) {
+  if (existsSync(p)) {
+    const existing: unknown = JSON.parse(readFileSync(p, "utf8"));
+    if (
+      typeof existing === "object" &&
+      existing !== null &&
+      (existing as { fixture?: unknown }).fixture === false
+    ) {
+      throw new Error(
+        `REFUSING to overwrite ${p}: it contains REAL (non-fixture) published data.`
+      );
+    }
+  }
+}
 
 const parsed = ImpactSnapshot.parse(snapshot);
 mkdirSync("data/published", { recursive: true });

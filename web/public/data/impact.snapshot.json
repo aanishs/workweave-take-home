@@ -14,7 +14,7 @@
     "botPrsExcluded": 210,
     "ghostPrs": 10,
     "triaged": 1780,
-    "deepRated": 10
+    "deepRated": 40
   },
   "reconciliationQuery": "repo:PostHog/posthog is:pr is:merged merged:2026-04-29T12:00:00Z..2026-07-28T12:00:00Z",
   "usedFallbackShortlist": false,
@@ -50,6 +50,7 @@
     {
       "login": "fixture-ada",
       "association": "MEMBER",
+      "rank": 1,
       "portfolioScore": 4.31,
       "computedLine": "Portfolio 4.31 = 2.75 (PR #30001) + 0.5×2.25 + 0.25×1.75",
       "impactThesis": "[FIXTURE] Rebuilt the query caching layer that every insight depends on",
@@ -75,7 +76,7 @@
               "basis": "inference"
             },
             "leverage": {
-              "rating": 2,
+              "rating": 3,
               "justification": "[FIXTURE] reusable foundation",
               "evidenceUrl": "https://github.com/PostHog/posthog/pull/30001",
               "basis": "inference"
@@ -101,7 +102,7 @@
           "deepRating": {
             "prNumber": 30002,
             "consequence": {
-              "rating": 2,
+              "rating": 3,
               "justification": "[FIXTURE] plausible user-facing outcome",
               "evidenceUrl": "https://github.com/PostHog/posthog/pull/30002",
               "basis": "inference"
@@ -119,7 +120,7 @@
               "basis": "inference"
             },
             "riskReductionQuality": {
-              "rating": 3,
+              "rating": 2,
               "justification": "[FIXTURE] reliability improvement",
               "evidenceUrl": "https://github.com/PostHog/posthog/pull/30002",
               "basis": "inference"
@@ -172,6 +173,7 @@
     {
       "login": "fixture-grace",
       "association": "MEMBER",
+      "rank": 2,
       "portfolioScore": 4.06,
       "computedLine": "Portfolio 4.06 = 2.5 (PR #30011) + 0.5×2.25 + 0.25×1.75",
       "impactThesis": "[FIXTURE] Closed the top reliability gaps in session replay ingestion",
@@ -294,8 +296,9 @@
     {
       "login": "fixture-alan",
       "association": "CONTRIBUTOR",
-      "portfolioScore": 3.88,
-      "computedLine": "Portfolio 3.88 = 2.5 (PR #30021) + 0.5×2 + 0.25×1.5",
+      "rank": 3,
+      "portfolioScore": 3.63,
+      "computedLine": "Portfolio 3.63 = 2.25 (PR #30021) + 0.5×2 + 0.25×1.5",
       "impactThesis": "[FIXTURE] Shipped local feature-flag evaluation used by every SDK",
       "contributions": [
         {
@@ -303,7 +306,7 @@
           "title": "[FIXTURE] Rework query engine caching layer",
           "url": "https://github.com/PostHog/posthog/pull/30021",
           "mergedAt": "2026-06-15T12:00:00Z",
-          "contributionScore": 2.5,
+          "contributionScore": 2.25,
           "deepRating": {
             "prNumber": 30021,
             "consequence": {
@@ -313,19 +316,19 @@
               "basis": "inference"
             },
             "reach": {
-              "rating": 3,
+              "rating": 2,
               "justification": "[FIXTURE] subsystem-level reach",
               "evidenceUrl": "https://github.com/PostHog/posthog/pull/30021",
               "basis": "inference"
             },
             "leverage": {
-              "rating": 2,
+              "rating": 3,
               "justification": "[FIXTURE] reusable foundation",
               "evidenceUrl": "https://github.com/PostHog/posthog/pull/30021",
               "basis": "inference"
             },
             "riskReductionQuality": {
-              "rating": 2,
+              "rating": 1,
               "justification": "[FIXTURE] reliability improvement",
               "evidenceUrl": "https://github.com/PostHog/posthog/pull/30021",
               "basis": "inference"
@@ -363,7 +366,7 @@
               "basis": "inference"
             },
             "riskReductionQuality": {
-              "rating": 3,
+              "rating": 2,
               "justification": "[FIXTURE] reliability improvement",
               "evidenceUrl": "https://github.com/PostHog/posthog/pull/30022",
               "basis": "inference"
@@ -388,7 +391,7 @@
               "basis": "inference"
             },
             "reach": {
-              "rating": 2,
+              "rating": 1,
               "justification": "[FIXTURE] subsystem-level reach",
               "evidenceUrl": "https://github.com/PostHog/posthog/pull/30023",
               "basis": "inference"
@@ -416,6 +419,7 @@
     {
       "login": "fixture-edsger",
       "association": "MEMBER",
+      "rank": 4,
       "portfolioScore": 3.63,
       "computedLine": "Portfolio 3.63 = 2.25 (PR #30031) + 0.5×2 + 0.25×1.5",
       "impactThesis": "[FIXTURE] Simplified the most volatile area of the pipeline codebase",
@@ -429,7 +433,7 @@
           "deepRating": {
             "prNumber": 30031,
             "consequence": {
-              "rating": 3,
+              "rating": 2,
               "justification": "[FIXTURE] plausible user-facing outcome",
               "evidenceUrl": "https://github.com/PostHog/posthog/pull/30031",
               "basis": "inference"
@@ -485,7 +489,7 @@
               "basis": "inference"
             },
             "riskReductionQuality": {
-              "rating": 3,
+              "rating": 2,
               "justification": "[FIXTURE] reliability improvement",
               "evidenceUrl": "https://github.com/PostHog/posthog/pull/30032",
               "basis": "inference"
@@ -510,19 +514,19 @@
               "basis": "inference"
             },
             "reach": {
-              "rating": 2,
+              "rating": 1,
               "justification": "[FIXTURE] subsystem-level reach",
               "evidenceUrl": "https://github.com/PostHog/posthog/pull/30033",
               "basis": "inference"
             },
             "leverage": {
-              "rating": 2,
+              "rating": 1,
               "justification": "[FIXTURE] reusable foundation",
               "evidenceUrl": "https://github.com/PostHog/posthog/pull/30033",
               "basis": "inference"
             },
             "riskReductionQuality": {
-              "rating": 1,
+              "rating": 2,
               "justification": "[FIXTURE] reliability improvement",
               "evidenceUrl": "https://github.com/PostHog/posthog/pull/30033",
               "basis": "inference"
@@ -538,6 +542,7 @@
     {
       "login": "fixture-barbara",
       "association": "MEMBER",
+      "rank": 5,
       "portfolioScore": 3.5,
       "computedLine": "Portfolio 3.5 = 2.25 (PR #30041) + 0.5×1.75 + 0.25×1.5",
       "impactThesis": "[FIXTURE] Landed the abstraction that unblocked three product teams",
@@ -551,19 +556,19 @@
           "deepRating": {
             "prNumber": 30041,
             "consequence": {
-              "rating": 3,
+              "rating": 2,
               "justification": "[FIXTURE] plausible user-facing outcome",
               "evidenceUrl": "https://github.com/PostHog/posthog/pull/30041",
               "basis": "inference"
             },
             "reach": {
-              "rating": 3,
+              "rating": 2,
               "justification": "[FIXTURE] subsystem-level reach",
               "evidenceUrl": "https://github.com/PostHog/posthog/pull/30041",
               "basis": "inference"
             },
             "leverage": {
-              "rating": 2,
+              "rating": 3,
               "justification": "[FIXTURE] reusable foundation",
               "evidenceUrl": "https://github.com/PostHog/posthog/pull/30041",
               "basis": "inference"
@@ -601,13 +606,13 @@
               "basis": "inference"
             },
             "leverage": {
-              "rating": 2,
+              "rating": 1,
               "justification": "[FIXTURE] reusable foundation",
               "evidenceUrl": "https://github.com/PostHog/posthog/pull/30042",
               "basis": "inference"
             },
             "riskReductionQuality": {
-              "rating": 3,
+              "rating": 2,
               "justification": "[FIXTURE] reliability improvement",
               "evidenceUrl": "https://github.com/PostHog/posthog/pull/30042",
               "basis": "inference"
@@ -626,7 +631,7 @@
           "deepRating": {
             "prNumber": 30043,
             "consequence": {
-              "rating": 2,
+              "rating": 1,
               "justification": "[FIXTURE] plausible user-facing outcome",
               "evidenceUrl": "https://github.com/PostHog/posthog/pull/30043",
               "basis": "inference"
