@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ResponsiveChord } from "@nivo/chord";
 import type { ImpactSnapshot } from "../lib/schemas";
 import { fmtInt } from "../lib/format";
@@ -82,9 +82,13 @@ export function CodeFlowPage({ graph, fixture }: CodeFlowPageProps) {
     return { authors, matrix, edges, directed };
   }, [graph]);
 
-  // A subject that fell out of the filtered author set degrades to overview.
+  // A subject that fell out of the filtered author set degrades to overview,
+  // and the stale state is cleared so it cannot resurrect on a later graph.
   const activeSubject =
     subject !== null && authors.includes(subject) ? subject : null;
+  useEffect(() => {
+    if (subject !== null && !authors.includes(subject)) setSubject(null);
+  }, [subject, authors]);
 
   return (
     <div className="flow-page">
@@ -242,17 +246,20 @@ function SubjectBar({ authors, subject, onSelect }: SubjectBarProps) {
   };
   return (
     <div className="subject-bar">
+      <span className="visually-hidden" role="status" aria-live="polite">
+        {subject === null ? "Showing all authors" : `Focused on ${subject}`}
+      </span>
       <button
         type="button"
         className="subject-cycle"
-        aria-label="Previous author"
+        aria-label="Previous view"
         onClick={() => cycle(-1)}
       >
         <span className="subject-cycle-prev">
           <IconChevron />
         </span>
       </button>
-      <div className="subject-pills" aria-label="Focus on one author">
+      <div className="subject-pills" role="group" aria-label="Focus on one author">
         <button
           type="button"
           className="subject-pill"
@@ -276,7 +283,7 @@ function SubjectBar({ authors, subject, onSelect }: SubjectBarProps) {
       <button
         type="button"
         className="subject-cycle"
-        aria-label="Next author"
+        aria-label="Next view"
         onClick={() => cycle(1)}
       >
         <IconChevron />
@@ -342,7 +349,7 @@ function FlowColumn({
       ) : (
         <ul className="subject-rows">
           {rows.map((r) => (
-            <li key={`${r.byPr}-${r.ofPr}`}>
+            <li key={`${r.other}-${r.byPr}-${r.ofPr}`}>
               <div className="subject-row-top">
                 <strong>{r.other}</strong>
                 <span className="num">{fmtInt(r.lines)} lines</span>

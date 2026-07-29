@@ -7,3 +7,4 @@
 [19:46] CHURN VIZ READY (v2) — rebuilt as @nivo/chord page at #code-flow (back link, top-flows list, zero controls); old arc section removed; dashboard budget intact; bundle 146KB gz (gate <1.5MB OK)
 [19:49] ADVERSE CHURN VIZ READY v2 — P1:2 fixed:2 (self-edge/positivity filter, duplicate-pair aggregation) P2:5 fixed:4 declined:1 (narrow-screen chord — phone out of scope per DESIGN.md §5/§14)
 [20:03] SUBJECT VIEW READY — code-flow author focus: pill row + prev/next cycle, two-column built-upon/superseded view with bars + PR links; All authors keeps chord; both viewports clean
+[20:06] ADVERSE SUBJECT VIEW READY — P1:3 fixed:2 declined:1 ('healthy iteration' framing is the human's non-negotiable spec) P2:4 fixed:3 deferred:1 (roving-tabindex pill nav at 40+ authors)
