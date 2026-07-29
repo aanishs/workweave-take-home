@@ -36,14 +36,21 @@ export function ChurnFlow({ graph }: { graph: ChurnGraph }) {
     [graph]
   );
 
-  const edges = useMemo(
-    () =>
-      [...graph.topEdges]
-        .filter((e) => e.lines >= minLines)
-        .sort((a, b) => b.lines - a.lines)
-        .slice(0, topN),
-    [graph, minLines, topN]
-  );
+  // Aggregate duplicate (byPr, ofPr) pairs and drop unsafe numeric values so
+  // arithmetic downstream can never go non-finite or collide React keys.
+  const edges = useMemo(() => {
+    const agg = new Map<string, Edge>();
+    for (const e of graph.topEdges) {
+      if (!Number.isSafeInteger(e.lines)) continue;
+      const k = `${e.byPr}->${e.ofPr}`;
+      const prev = agg.get(k);
+      agg.set(k, prev ? { ...prev, lines: prev.lines + e.lines } : e);
+    }
+    return [...agg.values()]
+      .filter((e) => e.lines >= minLines)
+      .sort((a, b) => b.lines - a.lines)
+      .slice(0, topN);
+  }, [graph, minLines, topN]);
 
   return (
     <section className="churn" aria-label="Code flow">
@@ -66,7 +73,13 @@ export function ChurnFlow({ graph }: { graph: ChurnGraph }) {
       </button>
       {open && (
         <div id="churn-body" className="churn-body">
-          <p className="churn-disclaimer">{graph.disclaimer}</p>
+          <p className="churn-disclaimer">
+            <strong>
+              Descriptive only — never a measure of contributor quality and
+              never an input to the ranking.
+            </strong>{" "}
+            {graph.disclaimer}
+          </p>
 
           <div className="churn-self">
             <span className="churn-self-num num">
@@ -83,7 +96,10 @@ export function ChurnFlow({ graph }: { graph: ChurnGraph }) {
                 min={1}
                 max={sliderMax}
                 value={minLines}
-                onChange={(e) => setMinLines(Number(e.target.value))}
+                onChange={(e) => {
+                  setMinLines(Number(e.target.value));
+                  setHovered(null);
+                }}
               />
               <span className="num">{minLines}</span>
             </label>
@@ -91,7 +107,10 @@ export function ChurnFlow({ graph }: { graph: ChurnGraph }) {
               Top
               <select
                 value={topN}
-                onChange={(e) => setTopN(Number(e.target.value))}
+                onChange={(e) => {
+                  setTopN(Number(e.target.value));
+                  setHovered(null);
+                }}
               >
                 {TOP_N_OPTIONS.map((n) => (
                   <option key={n} value={n}>
@@ -148,6 +167,10 @@ function ScaleBars({
   crossLines: number;
 }) {
   const max = Math.max(selfLines, crossLines, 1);
+  const pct = (v: number) => {
+    const r = (v / max) * 100;
+    return Number.isFinite(r) ? Math.max(0, Math.min(100, r)) : 0;
+  };
   return (
     <div className="churn-bars">
       <div className="churn-bar-row">
@@ -155,7 +178,7 @@ function ScaleBars({
         <div className="churn-bar-track">
           <div
             className="churn-bar churn-bar-self"
-            style={{ width: `${(selfLines / max) * 100}%` }}
+            style={{ width: `${pct(selfLines)}%` }}
           />
         </div>
         <span className="num churn-bar-num">{fmtInt(selfLines)}</span>
@@ -165,7 +188,7 @@ function ScaleBars({
         <div className="churn-bar-track">
           <div
             className="churn-bar churn-bar-cross"
-            style={{ width: `${(crossLines / max) * 100}%` }}
+            style={{ width: `${pct(crossLines)}%` }}
           />
         </div>
         <span className="num churn-bar-num">{fmtInt(crossLines)}</span>
@@ -225,7 +248,11 @@ function ArcDiagram({ edges, hovered, onHover }: ArcDiagramProps) {
       {edges.map((e, i) => {
         const x1 = xOf.get(e.byAuthor) ?? W / 2;
         const x2 = xOf.get(e.ofAuthor) ?? W / 2;
-        const h = Math.min(104, Math.max(26, Math.abs(x2 - x1) * 0.3));
+        // (i % 3) offset separates parallel arcs between the same author pair.
+        const h = Math.min(
+          104,
+          Math.max(26, Math.abs(x2 - x1) * 0.3) + (i % 3) * 7
+        );
         const dimmed = hovered !== null && hovered !== i;
         return (
           <path
@@ -242,8 +269,11 @@ function ArcDiagram({ edges, hovered, onHover }: ArcDiagramProps) {
           />
         );
       })}
-      {authors.map((a) => {
+      {authors.map((a, i) => {
         const x = xOf.get(a.login) ?? W / 2;
+        // Dense modes: text labels only for the most-involved authors; every
+        // node keeps its login via <title> and the arcs' accessible names.
+        const labeled = authors.length <= 12 || i < 12;
         return (
           <g key={a.login}>
             <circle
@@ -251,10 +281,14 @@ function ArcDiagram({ edges, hovered, onHover }: ArcDiagramProps) {
               cy={BASELINE}
               r={rOf.get(a.login) ?? 6}
               className="churn-node"
-            />
-            <text x={x} y={LABEL_Y} textAnchor="middle" className="churn-node-label">
-              {a.login}
-            </text>
+            >
+              <title>{a.login}</title>
+            </circle>
+            {labeled && (
+              <text x={x} y={LABEL_Y} textAnchor="middle" className="churn-node-label">
+                {a.login}
+              </text>
+            )}
           </g>
         );
       })}

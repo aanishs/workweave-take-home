@@ -3,3 +3,4 @@
 [19:17] POLISH DONE — evidence-pill dedup (1 shown/3 hidden vs fixture), pulse ticker strip (motion-gated), drawer close aria-label, long-string hardening OK, both viewports clean
 [19:20] ADVERSE POLISH DONE — P1:2 fixed:1 declined:1 (dedup rule is the human's explicit spec) P2:3 fixed:2 declined:1 (smallestPr not in schema)
 [19:33] CHURN VIZ READY — SVG arc diagram (collapsed section below main), disclaimer visible, self-iteration hero stat, min-lines/top-N/self-scale controls, keyboard-focusable arcs, 1280×700 collapsed budget intact
+[19:36] ADVERSE CHURN VIZ READY — P1:2 fixed:2 (fixed framing sentence + safe-integer/finite guards) P2:3 fixed:3 (hover reset, duplicate-edge aggregation + arc offset, dense-mode label cap)
