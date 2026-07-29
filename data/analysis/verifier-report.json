@@ -1,0 +1,2391 @@
+{
+ "verdicts": [
+  {
+   "login": "webjunkie",
+   "prNumber": 52408,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Fail-closed TeamScopeError vs silent unscoped rows is documented in body; 3 for tenant-isolation risk is defensible."
+  },
+  {
+   "login": "webjunkie",
+   "prNumber": 52408,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Framework spans models plus DRF integration per body; 3 is at the high end (opt-in, ~35 models) but within range. 57-file claim not in provided evidence."
+  },
+  {
+   "login": "webjunkie",
+   "prNumber": 52408,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Context manager, decorator, managers, abstract base documented; Semgrep/coverage checks not in excerpt but rating 3 defensible as reusable framework."
+  },
+  {
+   "login": "webjunkie",
+   "prNumber": 52408,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "Fail-closed default and explicit escape hatches documented; 'successful checks, an approval' unverifiable (PR carries 'waiting' label) but 3 within range."
+  },
+  {
+   "login": "webjunkie",
+   "prNumber": 68872,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Consolidating three ownership sources and four hand-rolled parsers documented; 2 matches my view."
+  },
+  {
+   "login": "webjunkie",
+   "prNumber": 68872,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Four named consumers documented verbatim in body; 74-file count not in provided evidence but rating 3 defensible."
+  },
+  {
+   "login": "webjunkie",
+   "prNumber": 68872,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Canonical distributed format plus standalone posthog-owners package usable by other repos is documented; 3 supported."
+  },
+  {
+   "login": "webjunkie",
+   "prNumber": 68872,
+   "dimension": "riskReductionQuality",
+   "supported": false,
+   "note": "Justification hinges on 'recorded check state is FAILURE' labeled fact, yet the evidence entry documents no check state and negativeEvidence is empty; the claim is unverifiable, and the body's lint/validation work would support ~2 on my read."
+  },
+  {
+   "login": "webjunkie",
+   "prNumber": 70407,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "New hosted product capability documented, no adoption/outcomes shown; 2 matches my view."
+  },
+  {
+   "login": "webjunkie",
+   "prNumber": 70407,
+   "dimension": "reach",
+   "supported": true,
+   "note": "'Stays off posthog/posthog, launches on other repos' documented verbatim; 2 appropriate. 112-file count not in provided evidence."
+  },
+  {
+   "login": "webjunkie",
+   "prNumber": 70407,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "GitHub App webhook, Temporal workflow, policy.yml, shared sandbox template all documented as multi-repo infrastructure; 3 defensible."
+  },
+  {
+   "login": "webjunkie",
+   "prNumber": 70407,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "HMAC-isolated webhook, dedup, trusted default-branch policy, sandbox execution documented; 'successful checks' unverifiable but 2 within range."
+  },
+  {
+   "login": "Gilbert09",
+   "prNumber": 72023,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "SSRF host-pinning, secret redaction, and retry classification across ~130 sources documented; 3 at high end but defensible for security/reliability breadth."
+  },
+  {
+   "login": "Gilbert09",
+   "prNumber": 72023,
+   "dimension": "reach",
+   "supported": true,
+   "note": "~130 sources quoted verbatim; confined to data-warehouse area; 2 matches my view."
+  },
+  {
+   "login": "Gilbert09",
+   "prNumber": 72023,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "'Additive and opt-in' framework capabilities quoted from body; shared rest_source infrastructure; 3 supported."
+  },
+  {
+   "login": "Gilbert09",
+   "prNumber": 72023,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "15 reviews, retained per-source test suites, SSRF/redaction guardrails documented; 'successful checks' unverifiable and iterationIntensity 1.02 on a big-bang squash gives mild pause, but 3 within range."
+  },
+  {
+   "login": "Gilbert09",
+   "prNumber": 73588,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Reproduced delta-rs #4614 deadlock, OOM on large tables, validated ~4x memory spike all documented; 3 supported."
+  },
+  {
+   "login": "Gilbert09",
+   "prNumber": 73588,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Replaces merge execution for the warehouse-sync incremental path only; 2 matches evidence and my view."
+  },
+  {
+   "login": "Gilbert09",
+   "prNumber": 73588,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "'Adds rust/deltalite, a library crate' quoted verbatim, with core/python split and workspace membership documented; 3 supported."
+  },
+  {
+   "login": "Gilbert09",
+   "prNumber": 73588,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "39 Rust unit tests, 24 reviews, deadlock-impossible-by-construction pin, atomic commit with idempotency tags documented; 'successful checks' unverifiable but 3 well supported otherwise."
+  },
+  {
+   "login": "Gilbert09",
+   "prNumber": 55946,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "MySQL-only reference implementation, six sources unchanged, documented verbatim; 1 matches my view (1-2)."
+  },
+  {
+   "login": "Gilbert09",
+   "prNumber": 55946,
+   "dimension": "reach",
+   "supported": true,
+   "note": "'Collapses that for MySQL' and 'other six SQL sources are unchanged' quoted verbatim; 1 correct."
+  },
+  {
+   "login": "Gilbert09",
+   "prNumber": 55946,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "'Driver contract every SQL source implements' quoted from body with follow-ups stated; 3 is forward-looking (only 1 of 7 migrated) but within range of my 2-3."
+  },
+  {
+   "login": "Gilbert09",
+   "prNumber": 55946,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "Real-MySQL testcontainers CI coverage documented; 'successful checks, approval with only minor comments' unverifiable in evidence; 3 within range of my 2-3."
+  },
+  {
+   "login": "andrewm4894",
+   "prNumber": 57757,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Rating 2 matches evidence: large new scout runtime, but explicitly not enabled for any team at merge; justification acknowledges this."
+  },
+  {
+   "login": "andrewm4894",
+   "prNumber": 57757,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Body documents span across Temporal, scopes, OAuth, tool surfaces; 2 defensible as subsystem span though user reach is zero until enrollment."
+  },
+  {
+   "login": "andrewm4894",
+   "prNumber": 57757,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "3/7 stack position and harness that later PRs build on support 3; cited evidenceUrl (issue #57939) is not in my evidence record but PR body alone suffices."
+  },
+  {
+   "login": "andrewm4894",
+   "prNumber": 57757,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "Sandbox-only write scope and wildcard-token guard documented in body; 78 reviews, low iteration intensity; 3 within range of my 2-3."
+  },
+  {
+   "login": "andrewm4894",
+   "prNumber": 54588,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "2 matches: meaningful new capability, explicitly only the data layer of a 5-PR stack."
+  },
+  {
+   "login": "andrewm4894",
+   "prNumber": 54588,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Body documents model, API, taxonomy, generated clients, plugin-server reload hook; 2 defensible for a single product area plus supporting subsystems."
+  },
+  {
+   "login": "andrewm4894",
+   "prNumber": 54588,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Foundation-of-stack role and Redis hot-reload primitive documented; 3 slightly generous vs my 2-3 but within range."
+  },
+  {
+   "login": "andrewm4894",
+   "prNumber": 54588,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "Empty negativeEvidence and 28 reviews consistent with 2; iterationIntensity 31 shows some friction but rating is moderate."
+  },
+  {
+   "login": "andrewm4894",
+   "prNumber": 54589,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "2 matches: workflow makes the tagger feature operational; properly hedged as inference."
+  },
+  {
+   "login": "andrewm4894",
+   "prNumber": 54589,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Body documents workflow, quota emails, worker registration within LLM Analytics; 2 at the generous edge but defensible."
+  },
+  {
+   "login": "andrewm4894",
+   "prNumber": 54589,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "2 matches: reusable within the feature but specialized, as justification itself states."
+  },
+  {
+   "login": "andrewm4894",
+   "prNumber": 54589,
+   "dimension": "riskReductionQuality",
+   "supported": false,
+   "note": "Justification hinges on an explicit 'checks: FAILURE' claim, but the evidence record for this PR contains no checks field at all; the load-bearing fact is absent from the cited evidence (rating 1 itself is within range of my ~2)."
+  },
+  {
+   "login": "jose-sequeira",
+   "prNumber": 72823,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Body states merge storms are a recurring source of ingestion lag; 2 matches my view, correctly labeled inference given flag-off state."
+  },
+  {
+   "login": "jose-sequeira",
+   "prNumber": 72823,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Subsystem span (pipeline, person stores, cohorts, FF overrides) is documented in body and supports 2; the '38-file' figure is not in the evidence record."
+  },
+  {
+   "login": "jose-sequeira",
+   "prNumber": 72823,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Prescan hook and batched repository primitives are documented verbatim; 3 vs my 2 is within range, though future-reuse is speculative."
+  },
+  {
+   "login": "jose-sequeira",
+   "prNumber": 72823,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "Default-off flag, team allowlist, deterministic lock ordering, and rollback pre-check are documented and independently support 3; the checks-SUCCESS claim is not in the evidence record."
+  },
+  {
+   "login": "jose-sequeira",
+   "prNumber": 58802,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Silent offset-advance data loss is documented in the body; 3 vs my 2-3 is defensible, correctly hedged as inference (observed failure was in dev)."
+  },
+  {
+   "login": "jose-sequeira",
+   "prNumber": 58802,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Cross-service coordination (Rust consumer, Node workers, transport) is documented and supports 2; the 'nine-file' figure is not in the evidence record."
+  },
+  {
+   "login": "jose-sequeira",
+   "prNumber": 58802,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Shared INGESTION_WORKER_CONCURRENT_BATCHES contract across both services is documented in body; 2 matches my view."
+  },
+  {
+   "login": "jose-sequeira",
+   "prNumber": 58802,
+   "dimension": "riskReductionQuality",
+   "supported": false,
+   "note": "Justification leads with checks 'SUCCESS' and an 'LGTM' approving review, neither of which appears in the evidence record (reviewCount:2, no review text, no checks field); documented design guardrails alone would support ~2, so 3 rests on unverified claims."
+  },
+  {
+   "login": "jose-sequeira",
+   "prNumber": 60223,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "2 matches: correctness fix preventing cross-batch cache eviction under concurrency, documented in body."
+  },
+  {
+   "login": "jose-sequeira",
+   "prNumber": 60223,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Person/group store and event-processing span is documented and supports 2; the '47-file' figure and 'AI ingestion subpipelines' claim are not in the evidence record."
+  },
+  {
+   "login": "jose-sequeira",
+   "prNumber": 60223,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "The flush/releaseBatch/shutdown lifecycle is quoted from the body; 3 vs my ~2 is at the generous edge but within range since it enables concurrentBatches>1 that other work depends on."
+  },
+  {
+   "login": "jose-sequeira",
+   "prNumber": 60223,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "Rating 2 matches my view; friction is corroborated by iterationIntensity 249.7, though the '15 review threads' and 'CHANGES_REQUESTED' specifics are not in the evidence record (reviewCount:8)."
+  },
+  {
+   "login": "matheus-vb",
+   "prNumber": 61317,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Justification honestly hedges (no rollout outcome documented); rating 2 matches the described scaling-ceiling removals."
+  },
+  {
+   "login": "matheus-vb",
+   "prNumber": 61317,
+   "dimension": "reach",
+   "supported": false,
+   "note": "Rating 3 is based on code breadth (186 files, not documented in provided evidence), but the PR is an MVP explicitly pre-full-rollout; deployed reach is plausibly 1-2, and file-span is not user/system reach."
+  },
+  {
+   "login": "matheus-vb",
+   "prNumber": 61317,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Stream-native cohort architecture as foundational infra is supported by the PR body; 3 is at the top of but within defensible range."
+  },
+  {
+   "login": "matheus-vb",
+   "prNumber": 61317,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "Rating 2 is defensible (heavy review, iterationIntensity 30.82), though 'checks SUCCESS' and '68 threads' are not in the provided evidence entry."
+  },
+  {
+   "login": "matheus-vb",
+   "prNumber": 58460,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Backend v1 surface with lifecycle actions is documented; rating 2 with frontend-still-scaffolded caveat matches my view."
+  },
+  {
+   "login": "matheus-vb",
+   "prNumber": 58460,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Rating 2 is one above my read (new backend-only product, no users yet), within defensible range; justification again leans on file count not in the evidence."
+  },
+  {
+   "login": "matheus-vb",
+   "prNumber": 58460,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Domain/adapter foundation for a new product supports 2-3; 3 is defensible."
+  },
+  {
+   "login": "matheus-vb",
+   "prNumber": 58460,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "Encrypted PAT, append-only audit log, and DB-level uniqueness constraint are documented in the body; 3 is defensible, though 'checks SUCCESS'/'23 threads' are not in the evidence."
+  },
+  {
+   "login": "matheus-vb",
+   "prNumber": 58882,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Root-caused writer/reader cache mismatch with 92% S3 fall-through documented; rating 2 with no-post-merge-result caveat is right."
+  },
+  {
+   "login": "matheus-vb",
+   "prNumber": 58882,
+   "dimension": "reach",
+   "supported": true,
+   "note": "/flags config-serving path affects all flag-evaluation clients; 3 matches my independent view."
+  },
+  {
+   "login": "matheus-vb",
+   "prNumber": 58882,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Targeted one-path repair plus backfill command; 1 matches my view."
+  },
+  {
+   "login": "matheus-vb",
+   "prNumber": 58882,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "3 is one above my read (2) but defensible given documented dev/test fallback preservation; 'checks SUCCESS' and 'tests added' are not in the provided evidence excerpt."
+  },
+  {
+   "login": "yasen-posthog",
+   "prNumber": 67329,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Fail-closed enforcement across every sibling write path is documented; 3 for an authorization control matches my view."
+  },
+  {
+   "login": "yasen-posthog",
+   "prNumber": 67329,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Scoped to approvals + feature-flag mutation paths, not platform-wide; 2 matches."
+  },
+  {
+   "login": "yasen-posthog",
+   "prNumber": 67329,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Validated-change gating and bypass-matrix suite are a reusable pattern; 2 matches."
+  },
+  {
+   "login": "yasen-posthog",
+   "prNumber": 67329,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "~60 tests incl. parameterized bypass matrix are documented in the body; 3 is defensible despite 50 reviews / iterationIntensity 34.4 indicating a rough landing."
+  },
+  {
+   "login": "yasen-posthog",
+   "prNumber": 56037,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Closing INTERNAL-scope AC bypasses incl. project-wide saved-query destruction is documented; 3 defensible."
+  },
+  {
+   "login": "yasen-posthog",
+   "prNumber": 56037,
+   "dimension": "reach",
+   "supported": true,
+   "note": "One broad product subsystem, gated to Advanced Permissions customers; 2 matches."
+  },
+  {
+   "login": "yasen-posthog",
+   "prNumber": 56037,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "warehouse_objects as inherited RBAC resource is a foundation; 3 is one above my 2 but within range."
+  },
+  {
+   "login": "yasen-posthog",
+   "prNumber": 56037,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "Parameterized access matrix and regression tests documented in body; 3 defensible; correctly labeled inference."
+  },
+  {
+   "login": "yasen-posthog",
+   "prNumber": 57364,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Actionable diagnostics replacing support-ticket-only debugging is documented; 2 matches."
+  },
+  {
+   "login": "yasen-posthog",
+   "prNumber": 57364,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Managed-proxy customers plus UI/Max/MCP surfaces; 2 matches my view of a modest customer subset."
+  },
+  {
+   "login": "yasen-posthog",
+   "prNumber": 57364,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Typed endpoint reused across three surfaces is documented; 2 matches."
+  },
+  {
+   "login": "yasen-posthog",
+   "prNumber": 57364,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "2 with an explicit no-observed-outcome caveat is right; iterationIntensity 83.59 (very high churn) further supports not going higher."
+  },
+  {
+   "login": "mayteio",
+   "prNumber": 72913,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Plaintext API keys/auth headers in actions JSON, drafts, revisions, activity logs is a real security exposure; encryption fix rated 3 is at the high end but defensible (my view 2.5)."
+  },
+  {
+   "login": "mayteio",
+   "prNumber": 72913,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Body documents write/read paths across API, worker decrypt, drafts, revisions, activity-log diffs; 2 matches my view."
+  },
+  {
+   "login": "mayteio",
+   "prNumber": 72913,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Mirroring the existing HogFunction.encrypted_inputs pattern is documented; 2 is appropriate \u2014 pattern reuse, not new abstraction."
+  },
+  {
+   "login": "mayteio",
+   "prNumber": 72913,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "Tests, spoof-to-wipe fix, stacked migration sequencing, 23 reviews, empty negativeEvidence support 3; 'passed checks' itself is not in the cited evidence."
+  },
+  {
+   "login": "mayteio",
+   "prNumber": 60388,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Full workflow lifecycle via MCP is a meaningful new capability; 2 matches my view."
+  },
+  {
+   "login": "mayteio",
+   "prNumber": 60388,
+   "dimension": "reach",
+   "supported": true,
+   "note": "tools.yaml, serializer help_text hardening, generated tool schemas documented; 2 defensible for an agent-facing surface."
+  },
+  {
+   "login": "mayteio",
+   "prNumber": 60388,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "3 is a notch above my 2, but corroborated: PR #61001 explicitly builds on this base, so foundation claim held up."
+  },
+  {
+   "login": "mayteio",
+   "prNumber": 60388,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "Guardrails (no one-shot active creation, destructive-flagged tools, no hard delete) are documented; 3 vs my 2 (no tests visible in excerpt) \u2014 within range."
+  },
+  {
+   "login": "mayteio",
+   "prNumber": 61001,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Batch broadcast + blast-radius guardrails is a real capability with real safety stakes; 2 matches my view."
+  },
+  {
+   "login": "mayteio",
+   "prNumber": 61001,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Batch jobs, schedules, MCP handlers documented; 'cohorts/generated APIs' is a mild stretch beyond excerpt but rating 2 is fine."
+  },
+  {
+   "login": "mayteio",
+   "prNumber": 61001,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Composing existing REST into reusable MCP primitives is documented; 2 matches my view."
+  },
+  {
+   "login": "mayteio",
+   "prNumber": 61001,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "Server-side recompute of affected count, over-cap rejection, frontend-only safeguards moved server-side \u2014 documented; 3 defensible (my 2.5)."
+  },
+  {
+   "login": "benjackwhite",
+   "prNumber": 64997,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Replacing unverified-email authz bridging with principal-bound credentials is major authz hardening; 3 matches my view."
+  },
+  {
+   "login": "benjackwhite",
+   "prNumber": 64997,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Acting across native tools and MCP for Slack/JWT/PostHog principals supports 3, though the '173 files' figure is not in the cited evidence."
+  },
+  {
+   "login": "benjackwhite",
+   "prNumber": 64997,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Two pluggable axes, generic Oauth2AuthProvider, IdentityProvider abstraction documented; 3 matches my view."
+  },
+  {
+   "login": "benjackwhite",
+   "prNumber": 64997,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "Fernet encryption, single-use PKCE state, killing the email-match bridge are documented and support 3; 'successful checks' and 'security-review activity' are not in the cited evidence."
+  },
+  {
+   "login": "benjackwhite",
+   "prNumber": 50936,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "New metrics ingestion capability is plausible from body; 2 matches my view for scaffolding-stage work."
+  },
+  {
+   "login": "benjackwhite",
+   "prNumber": 50936,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Components touched (capture, Kafka topics, ClickHouse, HogQL) are documented; 2 is at the top of my 1-2 range for a not-yet-shipped subsystem."
+  },
+  {
+   "login": "benjackwhite",
+   "prNumber": 50936,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "3 vs my 2.5 \u2014 'scaffolding' title documented, but foundation-for-future-work value is an inference, not fact; rating within range."
+  },
+  {
+   "login": "benjackwhite",
+   "prNumber": 50936,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "1 matches my view: 'built and run locally', 'waiting' label, casual rate limiting; 'failed checks' claim is not in the cited evidence but the direction holds."
+  },
+  {
+   "login": "benjackwhite",
+   "prNumber": 57142,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Three validated rebalance races (H1-H3) in the shared consumer, fixed by design change rather than patching \u2014 3 matches my view."
+  },
+  {
+   "login": "benjackwhite",
+   "prNumber": 57142,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Rating 3 defensible for shared Kafka consumer infra, but the specific service list (CDP, error tracking, cohorts, etc.) is not in the cited evidence \u2014 only 'per-service env var' implies multi-service."
+  },
+  {
+   "login": "benjackwhite",
+   "prNumber": 57142,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Factory, per-service flag, untouched v1, shared prom-client metrics all documented; 3 matches my view."
+  },
+  {
+   "login": "benjackwhite",
+   "prNumber": 57142,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "Flagged rollout with v1 untouched and dashboard continuity is documented and supports 3; 'integration tests' and 'approving review' are not in the cited evidence."
+  },
+  {
+   "login": "sortafreel",
+   "prNumber": 64651,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Multi-pass review + separate validation agent is documented in the body; a major new review capability is a fair inference; 3 within range."
+  },
+  {
+   "login": "sortafreel",
+   "prNumber": 64651,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Label-triggered review on any PR is documented; 3 slightly generous given staff-alpha framing, but within range."
+  },
+  {
+   "login": "sortafreel",
+   "prNumber": 64651,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Per-user customization/perspectives quoted from evidence; extensibility inference is reasonable; 3 defensible."
+  },
+  {
+   "login": "sortafreel",
+   "prNumber": 64651,
+   "dimension": "riskReductionQuality",
+   "supported": false,
+   "note": "Justification leans on 'checks: SUCCESS' and '65 review threads', neither present in evidence; only reviewCount 94 and the validation-agent design are documented, which supports ~2, not a fact-based 3."
+  },
+  {
+   "login": "sortafreel",
+   "prNumber": 56241,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Rate-limit bottleneck and cache fix documented; 2 as inference is fair."
+  },
+  {
+   "login": "sortafreel",
+   "prNumber": 56241,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Subsystem-level reach (integration models, HogQL exposure) consistent with the body; 2 matches my view."
+  },
+  {
+   "login": "sortafreel",
+   "prNumber": 56241,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "HogQL system-table exposure is quoted verbatim; 3 is generous for an internal agent cache but within one of my 2."
+  },
+  {
+   "login": "sortafreel",
+   "prNumber": 56241,
+   "dimension": "riskReductionQuality",
+   "supported": false,
+   "note": "'checks: SUCCESS' and 'dedicated helper and system-table tests' are not in the evidence (test section is truncated); only orphan-row eviction is documented \u2014 a fact-based 3 is not established."
+  },
+  {
+   "login": "sortafreel",
+   "prNumber": 57655,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Documented problem/fix supports 2 as inference; note the unaddressed 'stale' label, mild negative signal about landing."
+  },
+  {
+   "login": "sortafreel",
+   "prNumber": 57655,
+   "dimension": "reach",
+   "supported": true,
+   "note": "'Shared module' used by Slack bot and Signals is quoted from evidence; 2 fits."
+  },
+  {
+   "login": "sortafreel",
+   "prNumber": 57655,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "'Also used by Signals' reuse is documented; 2 fits."
+  },
+  {
+   "login": "sortafreel",
+   "prNumber": 57655,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "Rating 2 is carried by documented eval script and reviewCount 22, and the justification concedes no observed outcome; but cited 'checks: SUCCESS'/30 threads are not in evidence (see label issue)."
+  },
+  {
+   "login": "mariusandra",
+   "prNumber": 61108,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Plausible inference from the documented design; 2 is right for a proof-of-concept whose shipped effect is undemonstrated."
+  },
+  {
+   "login": "mariusandra",
+   "prNumber": 61108,
+   "dimension": "reach",
+   "supported": true,
+   "note": "HogQL-wide typing breadth is documented and justifies 3; the cited '134 files' figure is not in evidence (see label issue)."
+  },
+  {
+   "login": "mariusandra",
+   "prNumber": 61108,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Type-system foundation feeding optimizer inputs is explicitly described in the body; 3 matches my view."
+  },
+  {
+   "login": "mariusandra",
+   "prNumber": 61108,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "Rating 2 is defensible from documented iterationIntensity 33.54 and 22 reviews; cited checks/threads/changes-requested are not in evidence (see label issue)."
+  },
+  {
+   "login": "mariusandra",
+   "prNumber": 61781,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "New markdown notebook engine documented; 2 as inference is fair."
+  },
+  {
+   "login": "mariusandra",
+   "prNumber": 61781,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Notebook product-area reach is documented and 2 fits; the '117-file' figure is not in evidence (see label issue)."
+  },
+  {
+   "login": "mariusandra",
+   "prNumber": 61781,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Markdown-as-source-of-truth and component-tag bridge to the existing node ecosystem are documented; 3 within range of my 2-3."
+  },
+  {
+   "login": "mariusandra",
+   "prNumber": 61781,
+   "dimension": "riskReductionQuality",
+   "supported": false,
+   "note": "None of the cited facts (checks succeeded, two approvals, tests in file sample, flag gating, 'research preview' approval comment) appear in the evidence entry; the rating cannot be verified as fact-based."
+  },
+  {
+   "login": "mariusandra",
+   "prNumber": 63257,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Preventing silent conversion data loss is documented as the problem; 3 is a notch above my 2 for a v2-subsystem parity fix but within range."
+  },
+  {
+   "login": "mariusandra",
+   "prNumber": 63257,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Markdown-notebook subsystem scope is documented; 2 fits."
+  },
+  {
+   "login": "mariusandra",
+   "prNumber": 63257,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Ref grammar, downgrade path, and conflict-diff machinery are documented reusable capabilities; 2 as inference is fair."
+  },
+  {
+   "login": "mariusandra",
+   "prNumber": 63257,
+   "dimension": "riskReductionQuality",
+   "supported": false,
+   "note": "Cited checks/approval/test-file coverage are absent from the evidence (reviewCount 3, no CI or test data); only the problem statement is documented, so a fact-based 3 is unsupported \u2014 ~2 at most."
+  },
+  {
+   "login": "tomasfarias",
+   "prNumber": 69690,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Role-based auth for S3/Redshift batch exports is documented in the PR body; rating 2 matches my independent view (2-3)."
+  },
+  {
+   "login": "tomasfarias",
+   "prNumber": 69690,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Body confirms integrations model, two destinations, and validation refactor; 2 is defensible for a batch-exports-subsystem change."
+  },
+  {
+   "login": "tomasfarias",
+   "prNumber": 69690,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Double-hop role mechanism intended for reuse (Redshift integration 'yet') is in the body; 2 is in range. Cited evidenceUrl (issue #37558) is not in the evidence set."
+  },
+  {
+   "login": "tomasfarias",
+   "prNumber": 69690,
+   "dimension": "riskReductionQuality",
+   "supported": false,
+   "note": "Justification claims passed checks plus model/API/Redshift/activity tests; evidence contains no check data and the body says only 'a couple of tests' requiring a playground AWS account. Rating 2 is at the top of my 1-2 range."
+  },
+  {
+   "login": "tomasfarias",
+   "prNumber": 56776,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "New FileDownload destination and BatchExportFileDownload model are documented; 2 matches my view."
+  },
+  {
+   "login": "tomasfarias",
+   "prNumber": 56776,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Model, regional buckets, and destination logic are in the body; Temporal/migrations are reasonable inference for batch exports; 2 within my 1-2 range."
+  },
+  {
+   "login": "tomasfarias",
+   "prNumber": 56776,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Storage abstraction and a model designed for the follow-up API are explicit in the body; 2 is defensible."
+  },
+  {
+   "login": "tomasfarias",
+   "prNumber": 56776,
+   "dimension": "riskReductionQuality",
+   "supported": false,
+   "note": "'Checks succeeded and dedicated activity and workflow tests landed' is not in the cited evidence \u2014 no check state or test data exists in the record; iterationIntensity 87.52 is also unaddressed."
+  },
+  {
+   "login": "tomasfarias",
+   "prNumber": 58110,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Three on-demand endpoints making the destination usable are documented; 2 matches my view."
+  },
+  {
+   "login": "tomasfarias",
+   "prNumber": 58110,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Single API module plus OpenAPI surface; 2 is slightly generous but within my 1-2 range."
+  },
+  {
+   "login": "tomasfarias",
+   "prNumber": 58110,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Separate typed module and OpenAPI typing are explicit in the body; 2 is defensible."
+  },
+  {
+   "login": "tomasfarias",
+   "prNumber": 58110,
+   "dimension": "riskReductionQuality",
+   "supported": false,
+   "note": "'Passed checks and includes dedicated API tests' is not supported: evidence has no check state and the body excerpt mentions no tests. Rating 2 itself is in range; the justification is not evidenced."
+  },
+  {
+   "login": "daniloc",
+   "prNumber": 69107,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "IDOR scoping, fail-closed defaults, and bounds are documented in the body; 3 is at the top of my 2-3 range but defensible for security-class hardening."
+  },
+  {
+   "login": "daniloc",
+   "prNumber": 69107,
+   "dimension": "reach",
+   "supported": true,
+   "note": "'Platform half' quote is in the body and platform-wide invariants plausibly reach all agent-platform surfaces; 3 in range. The '109 files' figure appears nowhere in the evidence (see label issue)."
+  },
+  {
+   "login": "daniloc",
+   "prNumber": 69107,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Single-source vocabularies, compile-error requirement, and CI freshness test are all stated in the body; 3 defensible \u2014 but these are author self-claims, not verified artifacts (see label issue)."
+  },
+  {
+   "login": "daniloc",
+   "prNumber": 69107,
+   "dimension": "riskReductionQuality",
+   "supported": false,
+   "note": "Justification cites successful checks and approval \u2014 neither is in the evidence. The body itself says 'Automated only... no manual UI testing was done' and there are only 5 review events; 3 (highest) overstates my 1-2 view."
+  },
+  {
+   "login": "daniloc",
+   "prNumber": 61292,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Preventing one poisoned spec from aborting the fleet-wide cron sweep, plus fixing the Django/zod mirror, is documented; 3 within my 2-3 range."
+  },
+  {
+   "login": "daniloc",
+   "prNumber": 61292,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Quotes are accurate to the body and 3 is in range, but 'fleet-wide' is the author's own framing of an agent-platform-only subsystem (see label issue)."
+  },
+  {
+   "login": "daniloc",
+   "prNumber": 61292,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "safeRowToRev pattern across bulk reads and schema synchronization are documented; 2 matches my view."
+  },
+  {
+   "login": "daniloc",
+   "prNumber": 61292,
+   "dimension": "riskReductionQuality",
+   "supported": false,
+   "note": "The load-bearing claim 'recorded check state is FAILURE' does not exist in the provided evidence (no check fields at all). Rating 1 is conservative and within range, but the justification is built on an unevidenced fact."
+  },
+  {
+   "login": "daniloc",
+   "prNumber": 64385,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Marketplace distribution, zip import/export, and auto-minted setup are documented; 2 matches my view."
+  },
+  {
+   "login": "daniloc",
+   "prNumber": 64385,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Skills product area plus two external harness integrations are in the body; 2 is defensible."
+  },
+  {
+   "login": "daniloc",
+   "prNumber": 64385,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "The 'spec-compliant representation for any consumer' quote is in the body; 3 vs my 2 is off by 1, in range \u2014 though the claim is author-stated (see label issue)."
+  },
+  {
+   "login": "daniloc",
+   "prNumber": 64385,
+   "dimension": "riskReductionQuality",
+   "supported": false,
+   "note": "Only the 24-review count and skill-scoped keys are evidenced; 'successful checks', 'final approval', 'packaging tests', and 'zip-bomb defenses' appear nowhere in the cited record. 3 overstates my ~2 view."
+  },
+  {
+   "login": "charlesvien",
+   "prNumber": 70604,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Major new automation capability (loops backend) documented in PR body; 3 defensible."
+  },
+  {
+   "login": "charlesvien",
+   "prNumber": 70604,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Models, triggers, endpoints, MCP surface documented in body; subsystem-level 2 fits."
+  },
+  {
+   "login": "charlesvien",
+   "prNumber": 70604,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Shared fire_loop() and extensible trigger model documented; foundation claim reasonable, 3 within range."
+  },
+  {
+   "login": "charlesvien",
+   "prNumber": 70604,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "Dedup, rate caps, advisory lock, overlap policy all quoted from body; 40 reviews in evidence. 'Successful checks' not in evidence but core claim documented."
+  },
+  {
+   "login": "charlesvien",
+   "prNumber": 62067,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Decoupling long-lived streams from web tier is a meaningful reliability change; 2 fits."
+  },
+  {
+   "login": "charlesvien",
+   "prNumber": 62067,
+   "dimension": "reach",
+   "supported": true,
+   "note": "New standalone service plus Django cutover wiring documented; 2 defensible (deployment/security-CI details are extrapolation but basis is inference)."
+  },
+  {
+   "login": "charlesvien",
+   "prNumber": 62067,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "'Deploy and scale on its own cadence' is quoted from body; 3 slightly generous vs my 2 but within range."
+  },
+  {
+   "login": "charlesvien",
+   "prNumber": 62067,
+   "dimension": "riskReductionQuality",
+   "supported": false,
+   "note": "Rating 3 is arguably in range (hardening + reversible cutover in body), but justification rests on 'successful checks, dedicated CI/CD and security workflows, approving supply-chain security review' \u2014 none present in the cited evidence record."
+  },
+  {
+   "login": "charlesvien",
+   "prNumber": 73069,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Server-side skill persistence for loop fires is a clear incremental capability; 2 fits."
+  },
+  {
+   "login": "charlesvien",
+   "prNumber": 73069,
+   "dimension": "reach",
+   "supported": true,
+   "note": "API, storage model, fire path, serializer documented; 2 fits (Temporal/frontend-contract specifics not in excerpt, but basis is inference)."
+  },
+  {
+   "login": "charlesvien",
+   "prNumber": 73069,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Reusable bundle storage/seeding scoped to Loops; 2 matches my view."
+  },
+  {
+   "login": "charlesvien",
+   "prNumber": 73069,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "base64/sha256 verification, caps, owner gating, fail-safe fire, 119 tests all documented in body; 3 defensible. 'Checks succeeded' portion not in evidence."
+  },
+  {
+   "login": "rorylshanks",
+   "prNumber": 63448,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "70-80% benchmark savings claimed in body; PR is validation groundwork so 3 is generous (my view 2) but within one point and hedged as inference."
+  },
+  {
+   "login": "rorylshanks",
+   "prNumber": 63448,
+   "dimension": "reach",
+   "supported": true,
+   "note": "3 vs my 2 (gated by test-new-events-schema label, not production-wide yet) \u2014 within range; '186 files' is not in the evidence record."
+  },
+  {
+   "login": "rorylshanks",
+   "prNumber": 63448,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "HogQL + lifecycle support for native JSON is genuinely foundational for events-schema evolution; 3 fits."
+  },
+  {
+   "login": "rorylshanks",
+   "prNumber": 63448,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "'Validate safely against real workloads' and 15 reviews are in evidence; 3 vs my 2 (iterationIntensity 42 suggests heavy churn) \u2014 within range."
+  },
+  {
+   "login": "rorylshanks",
+   "prNumber": 58762,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Revert (PR #59378) correctly caps this at 1; matches my view (0-1)."
+  },
+  {
+   "login": "rorylshanks",
+   "prNumber": 58762,
+   "dimension": "reach",
+   "supported": true,
+   "note": "'For all teams' is in the title; shared ClickHouse query platform blast radius supports 3 even though the change was later reverted."
+  },
+  {
+   "login": "rorylshanks",
+   "prNumber": 58762,
+   "dimension": "leverage",
+   "supported": false,
+   "note": "The entire change was reverted per PR #59378, so no durable reusable pattern remains; leverage is 0-1, rating 2 is off by 2 from my view and the cited evidence (the revert PR) undercuts rather than supports the claim."
+  },
+  {
+   "login": "rorylshanks",
+   "prNumber": 58762,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "Explicit revert in negativeEvidence directly documents the 0."
+  },
+  {
+   "login": "rorylshanks",
+   "prNumber": 59404,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Narrow analyzer-compat fix with no documented breadth or outcome; 1 fits."
+  },
+  {
+   "login": "rorylshanks",
+   "prNumber": 59404,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Single-component retention fix; 1 fits, though the 'four changed files' claim is not in the evidence record."
+  },
+  {
+   "login": "rorylshanks",
+   "prNumber": 59404,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Targeted correction, nothing reusable; 0 matches my view."
+  },
+  {
+   "login": "rorylshanks",
+   "prNumber": 59404,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "Conservative 1 is defensible (empty testing section in body), but the cited FAILURE checks status and two approvals are not in the evidence record."
+  },
+  {
+   "login": "pauldambra",
+   "prNumber": 57179,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Multi-GB OOM crashes and 70-90% empirical leak reduction are documented in the PR body; 3 is defensible."
+  },
+  {
+   "login": "pauldambra",
+   "prNumber": 57179,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Loading indicators (spinners/skeletons) span every scene; app-wide reach is plausible from the evidence."
+  },
+  {
+   "login": "pauldambra",
+   "prNumber": 57179,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Shared reusable hook applied at two layers; 2 matches my view."
+  },
+  {
+   "login": "pauldambra",
+   "prNumber": 57179,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "Heap-retainer walk and 250-navigation forced-GC simulation are documented; 3 vs my 2 is within range, though the 'stamphog' label tempers the 10-review signal."
+  },
+  {
+   "login": "pauldambra",
+   "prNumber": 57357,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "740 ms avg over ~104k calls/day, 7.3% of writer read time documented via pganalyze; 2 fits."
+  },
+  {
+   "login": "pauldambra",
+   "prNumber": 57357,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Hot home-view query across prod-us teams; 2 fits."
+  },
+  {
+   "login": "pauldambra",
+   "prNumber": 57357,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Targeted single-shape index; 1 matches my view."
+  },
+  {
+   "login": "pauldambra",
+   "prNumber": 57357,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "AddIndexConcurrently with atomic=False and migration dry-run checks are documented; 3 vs my 2 is within range, though 'human approval' is not visible in the evidence."
+  },
+  {
+   "login": "pauldambra",
+   "prNumber": 57372,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Cost-bounding cap and upgrade boundary documented; 2 fits."
+  },
+  {
+   "login": "pauldambra",
+   "prNumber": 57372,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Backend validation plus tier resolution across the subscriptions area; 2 defensible."
+  },
+  {
+   "login": "pauldambra",
+   "prNumber": 57372,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Borderline: resource_limits/registry.py is documented and framed as swappable to billing-driven limits later; 3 vs my 2 is within range."
+  },
+  {
+   "login": "pauldambra",
+   "prNumber": 57372,
+   "dimension": "riskReductionQuality",
+   "supported": false,
+   "note": "Justification rests on 'check state is FAILURE and 22 review threads' \u2014 neither appears in the cited evidence (which shows 33 reviews, no check status, empty negativeEvidence); the rating may be right but the stated basis is not supported."
+  },
+  {
+   "login": "vdekrijger",
+   "prNumber": 53837,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Dead-layer removal plus restored test coverage documented; 2 is at the high end of my 1-2 but defensible."
+  },
+  {
+   "login": "vdekrijger",
+   "prNumber": 53837,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Spans the alerts subsystem (orchestration, migration, retention, tests); 2 defensible for subsystem-wide internal reach."
+  },
+  {
+   "login": "vdekrijger",
+   "prNumber": 53837,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Primarily removal/consolidation; 1 matches my view."
+  },
+  {
+   "login": "vdekrijger",
+   "prNumber": 53837,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "Two-phase SeparateDatabaseAndState removal with stacked #59177 is documented and genuinely rollout-safe; 2 matches my view. Basis labeling issue noted separately."
+  },
+  {
+   "login": "vdekrijger",
+   "prNumber": 56727,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Three documented forever-retry failure modes eliminated with owner notification; 2 fits."
+  },
+  {
+   "login": "vdekrijger",
+   "prNumber": 56727,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Subscriptions product area with SLO-signal cleanup; 2 is at the high end but defensible."
+  },
+  {
+   "login": "vdekrijger",
+   "prNumber": 56727,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Explicitly mirrors the alert auto-disable pattern (#48710) with permanent-vs-transient discrimination; 2 defensible."
+  },
+  {
+   "login": "vdekrijger",
+   "prNumber": 56727,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "Screenshot-backed testing and deferred follow-up documented; 2 fits, though the 157x iteration intensity (heavy churn) goes unaddressed. Basis labeling issue noted separately."
+  },
+  {
+   "login": "vdekrijger",
+   "prNumber": 59624,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Freemium capability with capped enforcement documented; 2 fits."
+  },
+  {
+   "login": "vdekrijger",
+   "prNumber": 59624,
+   "dimension": "reach",
+   "supported": true,
+   "note": "All free-tier orgs plus API/UI/billing surface; 2 fits."
+  },
+  {
+   "login": "vdekrijger",
+   "prNumber": 59624,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Shared lockstep constant with alerts is documented but modest reuse; 2 is at the high end of my 1-2, within range."
+  },
+  {
+   "login": "vdekrijger",
+   "prNumber": 59624,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "Backend hard limit, documented fail-open rationale, and named backend/frontend/e2e test files support 2; 214x iteration intensity unmentioned. Basis labeling issue noted separately."
+  },
+  {
+   "login": "robbie-c",
+   "prNumber": 58748,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Rating 2 matches evidence: preserves valid assignment programs while removing unbounded lookahead; correctly labeled inference."
+  },
+  {
+   "login": "robbie-c",
+   "prNumber": 58748,
+   "dimension": "reach",
+   "supported": true,
+   "note": "HogQL parsing-subsystem scope is defensible at 2, though the HogVM-tests span claim is not visible in the excerpt; labeled inference, acceptable."
+  },
+  {
+   "login": "robbie-c",
+   "prNumber": 58748,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Simpler grammar foundation for later parser work is a fair inference; 2 is in range."
+  },
+  {
+   "login": "robbie-c",
+   "prNumber": 58748,
+   "dimension": "riskReductionQuality",
+   "supported": false,
+   "note": "Justification rests entirely on 'checks: SUCCESS' and 'approving review after three review threads' \u2014 neither appears in the cited evidence (only reviewCount 4, empty negativeEvidence)."
+  },
+  {
+   "login": "robbie-c",
+   "prNumber": 58857,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "3 is at the top of my range (~2.5) but defensible: documented production examples of silently-altered programs are incident-class."
+  },
+  {
+   "login": "robbie-c",
+   "prNumber": 58857,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Rating 2 fits parsing-subsystem reach; the C++/Python/WASM artifact list is not in the excerpt but is a plausible inference from grammar-file changes."
+  },
+  {
+   "login": "robbie-c",
+   "prNumber": 58857,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Catch-all token as a fail-closed invariant for future unrecognized characters is directly supported by the excerpt."
+  },
+  {
+   "login": "robbie-c",
+   "prNumber": 58857,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "3 is in range: footgun removal plus unicode-whitespace edge handling documented; the 'checks: SUCCESS'/approval portion is not in the evidence but is not load-bearing."
+  },
+  {
+   "login": "robbie-c",
+   "prNumber": 58949,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "2 correctly discounts shadow-mode status (C++ still serves all production ASTs), matching my view."
+  },
+  {
+   "login": "robbie-c",
+   "prNumber": 58949,
+   "dimension": "reach",
+   "supported": true,
+   "note": "New crate, parser registration, CI wheel builds documented in excerpt; 2 in range."
+  },
+  {
+   "login": "robbie-c",
+   "prNumber": 58949,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Basis 'fact' is correct: the 'step toward a faster, memory-safe parser' quote and shadow/sampling mechanisms are verbatim in the evidence; 3 defensible for platform infra."
+  },
+  {
+   "login": "robbie-c",
+   "prNumber": 58949,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "3 in range: shadow comparison with divergence-raising is documented and is genuinely strong rollout guardrailing; checks/approvals claim undocumented but secondary."
+  },
+  {
+   "login": "sampennington",
+   "prNumber": 59812,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "2 matches: flag-gated feature parity closing the last common Chart.js display type; correctly inference."
+  },
+  {
+   "login": "sampennington",
+   "prNumber": 59812,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Rating 2 in range and the 'common display type' quote is documented, but the '25 chart-library and interaction files' count is not in the evidence \u2014 see label issue."
+  },
+  {
+   "login": "sampennington",
+   "prNumber": 59812,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "3 slightly above my ~2.5 but within range: RadialChart base and prepared SQL-viz/DataVisualization follow-ups are documented verbatim."
+  },
+  {
+   "login": "sampennington",
+   "prNumber": 59812,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "2 in range; staged pure-refactor commit and 29 new tests documented, but checks/approval/'21 review threads'/needs-changes claims are not in the evidence \u2014 see label issue."
+  },
+  {
+   "login": "sampennington",
+   "prNumber": 59880,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "1 matches my view; 'isn't user-visible' and 'not used anywhere yet' quotes are documented."
+  },
+  {
+   "login": "sampennington",
+   "prNumber": 59880,
+   "dimension": "reach",
+   "supported": true,
+   "note": "1 correct; library-primitive-only scope with no Trends/flag/persons-modal wiring is documented; basis fact is accurate."
+  },
+  {
+   "login": "sampennington",
+   "prNumber": 59880,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "2 in range; layering-conventions reuse is documented in the excerpt."
+  },
+  {
+   "login": "sampennington",
+   "prNumber": 59880,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "2 is at the generous edge of my ~1.5 (evidence documents Storybook snapshots only) but within range; the 'geometry/component/cursor hit-testing tests' and '32 review threads' claims are undocumented \u2014 see label issue."
+  },
+  {
+   "login": "sampennington",
+   "prNumber": 60130,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "2 in range; the flag-coverage gap for stickiness bar is documented in the excerpt."
+  },
+  {
+   "login": "sampennington",
+   "prNumber": 60130,
+   "dimension": "reach",
+   "supported": true,
+   "note": "2 is at the top of my ~1.5 (stickiness bar is a narrow, still-flag-gated surface) but within range; 'line, area, and bar' quote documented."
+  },
+  {
+   "login": "sampennington",
+   "prNumber": 60130,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "1 matches: reuse of line-port transforms/handlers documented; delivered capability is one chart branch."
+  },
+  {
+   "login": "sampennington",
+   "prNumber": 60130,
+   "dimension": "riskReductionQuality",
+   "supported": false,
+   "note": "Justification rests wholly on checks succeeding, dedicated tests landing, and 'two pre-merge fixes' \u2014 none appear in the cited evidence excerpt, which truncates before any test section."
+  },
+  {
+   "login": "lricoy",
+   "prNumber": 59075,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "PR body documents 14.7k runs/24h and highest ClickHouse cost; a 2 for accelerating it is within range of my own view (2)."
+  },
+  {
+   "login": "lricoy",
+   "prNumber": 59075,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Subsystem-level reach (ClickHouse schema, migration, HogQL, query runner) is supported by the body; 2 matches my view. Minor: 'web-analytics UI' is not in the excerpt."
+  },
+  {
+   "login": "lricoy",
+   "prNumber": 59075,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "3 is one above my view (2) since the lazy_computation framework pre-existed and this PR wires into it, but follow-on PRs 59665/59713 demonstrably built on this table/enum pattern \u2014 defensible."
+  },
+  {
+   "login": "lricoy",
+   "prNumber": 59075,
+   "dimension": "riskReductionQuality",
+   "supported": false,
+   "note": "Justification hinges on 'checks: FAILURE', which appears nowhere in the provided evidence (negativeEvidence is empty; no check data present). The evidence I can see (gated rollout, deliberately small blast radius) points to 2, not 1."
+  },
+  {
+   "login": "lricoy",
+   "prNumber": 59665,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Body documents PATHS tile as next highest-impact unaccelerated query; 2 matches my view."
+  },
+  {
+   "login": "lricoy",
+   "prNumber": 59665,
+   "dimension": "reach",
+   "supported": true,
+   "note": "New ClickHouse table, runner short-circuit, shared eligibility module support subsystem reach; 2 matches my view. 'Cache warming' and 'frontend integration' are not in the excerpt but not load-bearing."
+  },
+  {
+   "login": "lricoy",
+   "prNumber": 59665,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Shared eligibility gate extraction is documented in the body and was reused by PR 59713; 2 matches my view."
+  },
+  {
+   "login": "lricoy",
+   "prNumber": 59665,
+   "dimension": "riskReductionQuality",
+   "supported": false,
+   "note": "'Gates denied for migrations, size and complexity' and 'substantive concerns' appear nowhere in the provided evidence (negativeEvidence empty, 12 reviews, no gate data). Evidence I can see (silent fallback to existing paths, other tabs untouched) reads as 2, not 1."
+  },
+  {
+   "login": "lricoy",
+   "prNumber": 59713,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Body documents recurring expensive events+sessions join on every page load for common breakdowns; 2 matches my view."
+  },
+  {
+   "login": "lricoy",
+   "prNumber": 59713,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Shared eligibility module, ClickHouse table, runner changes, HogQL support subsystem reach; 2 matches my view."
+  },
+  {
+   "login": "lricoy",
+   "prNumber": 59713,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Shared module, LazyPrecomputeRunner Protocol, and discriminator-column table are documented in the body; 2 matches my view."
+  },
+  {
+   "login": "lricoy",
+   "prNumber": 59713,
+   "dimension": "riskReductionQuality",
+   "supported": false,
+   "note": "Rating 2 matches my view, but the justification's cited facts ('checks: SUCCESS', 'two approvals including ClickHouse review') are absent from the provided evidence, which contains no check or approval data \u2014 only reviewCount 7."
+  },
+  {
+   "login": "danielcarletti",
+   "prNumber": 57698,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Body documents multi-schema warehouse parity and per-column selection enabling PII exclusion; 2 matches my view."
+  },
+  {
+   "login": "danielcarletti",
+   "prNumber": 57698,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Product-area reach across ingestion, schema discovery, and access-method validation is supported by the body; 2 matches my view. The '48-file' figure is not verifiable from the provided evidence but is not load-bearing."
+  },
+  {
+   "login": "danielcarletti",
+   "prNumber": 57698,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "3 is one above my view (2); the land-once design for computed columns/masking is the author's stated intent in the body, and PR 60155's shared primitives partially corroborate it \u2014 defensible."
+  },
+  {
+   "login": "danielcarletti",
+   "prNumber": 57698,
+   "dimension": "riskReductionQuality",
+   "supported": false,
+   "note": "The quoted CHANGES_REQUESTED review ('lack of incrementalfield param will be breaking incremental syncs') appears nowhere in the provided evidence (negativeEvidence empty, no review-state data). Evidence I can see (legacy fallback, rename-before-sync ordering) reads as 2, not 1."
+  },
+  {
+   "login": "danielcarletti",
+   "prNumber": 58162,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Body documents every CDC streaming job stuck at Running plus an empty log panel \u2014 a real user-visible reliability failure; 2 matches my view."
+  },
+  {
+   "login": "danielcarletti",
+   "prNumber": 58162,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Body documents CDC workflows, queue consumer mismatch, log_entries plumbing, setup SQL, and flag-gating fixes; 2 is defensible though CDC's actual user base may be narrow."
+  },
+  {
+   "login": "danielcarletti",
+   "prNumber": 58162,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "1 matches my view \u2014 targeted bug fixes and UX cleanup, little reusable infrastructure."
+  },
+  {
+   "login": "danielcarletti",
+   "prNumber": 58162,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "3 is one above my view (2): removal of four documented failure modes supports it, but the cited 'dedicated CDC queue and logger tests' and 'checks SUCCESS' are not in the provided evidence, and the 'stale' label cuts slightly against top marks. Within defensible range."
+  },
+  {
+   "login": "danielcarletti",
+   "prNumber": 60155,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Body documents SELECT * cost, PII leakage into HogQL, and blob-column exclusion across five drivers; 2 matches my view."
+  },
+  {
+   "login": "danielcarletti",
+   "prNumber": 60155,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Five SQL drivers plus warehouse-mode UI are documented in the body; 2 matches my view."
+  },
+  {
+   "login": "danielcarletti",
+   "prNumber": 60155,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "2 matches my view; the justification correctly discounts that this PR mainly adopts PR1's shared projection primitives."
+  },
+  {
+   "login": "danielcarletti",
+   "prNumber": 60155,
+   "dimension": "riskReductionQuality",
+   "supported": false,
+   "note": "Rating 2 is within my range, but the cited facts ('checks SUCCESS', 'APPROVED review', 'source-specific test files for four of five drivers') are absent from the provided evidence, which has no check/review-state/file data \u2014 only reviewCount 6."
+  },
+  {
+   "login": "ReeceJones",
+   "prNumber": 54795,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "PR body documents HogQL enforcement blocking None-access reads of sensitive/PII properties; 3 within range of my 2.5-3 view."
+  },
+  {
+   "login": "ReeceJones",
+   "prNumber": 54795,
+   "dimension": "reach",
+   "supported": true,
+   "note": "44 changed files verified on GitHub; breadth across shared HogQL paths makes 3 defensible even though the feature is opt-in per project."
+  },
+  {
+   "login": "ReeceJones",
+   "prNumber": 54795,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "New PropertyAccessControl model + helpers documented in body; follow-ups #54796/#54797 demonstrably build on it, so 3 holds."
+  },
+  {
+   "login": "ReeceJones",
+   "prNumber": 54795,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "Tests documented; 2 CHANGES_REQUESTED reviews verified; 2 matches my view given the review friction (iterationIntensity 4.15)."
+  },
+  {
+   "login": "ReeceJones",
+   "prNumber": 54796,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Genuine authorization bypass (restricted values recoverable from raw properties JSON) documented; 3 vs my 2.5 \u2014 within range."
+  },
+  {
+   "login": "ReeceJones",
+   "prNumber": 54796,
+   "dimension": "reach",
+   "supported": true,
+   "note": "6 changed files verified; scoped to the HogQL SQL-query return path; 2 is right."
+  },
+  {
+   "login": "ReeceJones",
+   "prNumber": 54796,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Narrow strip-properties extension of the existing foundation; 1 matches."
+  },
+  {
+   "login": "ReeceJones",
+   "prNumber": 54796,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "1 FAILURE check and 1 CHANGES_REQUESTED verified on the merged PR; 1 is harsh (it merged with 2 approvals) but within 1 of my view."
+  },
+  {
+   "login": "ReeceJones",
+   "prNumber": 54797,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "API leak of restricted properties documented, but this is incremental cleanup of the stack; 3 is generous vs my 2 \u2014 off by 1, still defensible."
+  },
+  {
+   "login": "ReeceJones",
+   "prNumber": 54797,
+   "dimension": "reach",
+   "supported": true,
+   "note": "12 files across events view, filters, events/persons APIs; 2 matches."
+  },
+  {
+   "login": "ReeceJones",
+   "prNumber": 54797,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Applies shared property_access_control logic across multiple surfaces; 2 is fair."
+  },
+  {
+   "login": "ReeceJones",
+   "prNumber": 54797,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "Tests documented in body, merged with approval; 2 matches."
+  },
+  {
+   "login": "rafaeelaudibert",
+   "prNumber": 57752,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Real new DB-performance signal source but niche audience (pganalyze users); 2 within range of my 1.5-2."
+  },
+  {
+   "login": "rafaeelaudibert",
+   "prNumber": 57752,
+   "dimension": "reach",
+   "supported": true,
+   "note": "39 files spanning warehouse ingestion, signal emission, and Inbox UI documented; product-area reach at 2 is fair though user reach is narrow."
+  },
+  {
+   "login": "rafaeelaudibert",
+   "prNumber": 57752,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Reusable warehouse source pattern plus the emit_signals_from_warehouse management command documented; 2 holds."
+  },
+  {
+   "login": "rafaeelaudibert",
+   "prNumber": 57752,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "Merged with 1 approval verified; tests claimed in evidence; 2 is reasonable."
+  },
+  {
+   "login": "rafaeelaudibert",
+   "prNumber": 59126,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Adoption-nudge surface, not core functionality; 2 is at the top of my 1.5-2 range but defensible given the breadth of surfaces."
+  },
+  {
+   "login": "rafaeelaudibert",
+   "prNumber": 59126,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Globally mounted logic across flags, experiments, dashboards, SQL, etc. (80 files verified); 2 matches."
+  },
+  {
+   "login": "rafaeelaudibert",
+   "prNumber": 59126,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Shared tryShowMCPHint helper, cooldown, and opt-out documented as an extensible pattern; 2 holds."
+  },
+  {
+   "login": "rafaeelaudibert",
+   "prNumber": 59126,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "1 within range of my 2 (it merged, approved), but the cited FAILURE check state is not confirmed \u2014 current PR shows CANCELLED + all SUCCESS; see label issue."
+  },
+  {
+   "login": "rafaeelaudibert",
+   "prNumber": 59128,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Scope downgrade, TTL cap, refresh suppression, and revocation-on-logout documented; closes a real token-outliving-session exposure; 3 matches my view."
+  },
+  {
+   "login": "rafaeelaudibert",
+   "prNumber": 59128,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Enforcement in shared OAuth/token-model paths is documented, but the affected population (tokens minted during staff impersonation) is narrow; 3 vs my 2 \u2014 off by 1, generous but defensible."
+  },
+  {
+   "login": "rafaeelaudibert",
+   "prNumber": 59128,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "impersonated_by tagging on three token models is a reusable attribution primitive; 2 matches."
+  },
+  {
+   "login": "rafaeelaudibert",
+   "prNumber": 59128,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "2 approvals and all-green checks verified on GitHub; end-to-end test claim consistent; 3 is defensible."
+  },
+  {
+   "login": "z0br0wn",
+   "prNumber": 56831,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "PR body documents a write-loss/misrouting window during partition handoff that the new protocol closes; incident-class data-integrity rating 3 is within my own 2-3 view."
+  },
+  {
+   "login": "z0br0wn",
+   "prNumber": 56831,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Body describes coordinator, routers, old/new owner pods across the PersonHog handoff path; subsystem-level reach 2 matches my view."
+  },
+  {
+   "login": "z0br0wn",
+   "prNumber": 56831,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Body explicitly reserves the Warming window for a follow-up cache pre-population change; foundational state machine supports leverage 3 (my view 2-3)."
+  },
+  {
+   "login": "z0br0wn",
+   "prNumber": 56831,
+   "dimension": "riskReductionQuality",
+   "supported": false,
+   "note": "Justification rests on 'successful checks, two approvals, integration and k3s tests' \u2014 none of these appear in the provided evidence (only reviewCount=7). Rating 3 vs my evidence-based 2; the load-bearing facts are unverified."
+  },
+  {
+   "login": "z0br0wn",
+   "prNumber": 68716,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Body supports removing a serialization round-trip and enabling compression; rating 2 is at the generous end since no leader-path client exists in production yet, but within defensible range of my 1-2."
+  },
+  {
+   "login": "z0br0wn",
+   "prNumber": 68716,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Cross-client/proto span is plausible from the body; realized reach is limited (no production callers yet), so 2 is generous but within 1 of my view."
+  },
+  {
+   "login": "z0br0wn",
+   "prNumber": 68716,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Shared murmur2 in personhog-common and the headers-as-v1-contract are documented in the body; 2 matches my view."
+  },
+  {
+   "login": "z0br0wn",
+   "prNumber": 68716,
+   "dimension": "riskReductionQuality",
+   "supported": false,
+   "note": "The cited checks state 'FAILURE' is nowhere in the provided evidence, and negativeEvidence is empty \u2014 the sole basis for the low rating is unverifiable and partially contradicted. My evidence-based view (fail-closed validation, 7 reviews) is ~2."
+  },
+  {
+   "login": "z0br0wn",
+   "prNumber": 69029,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Body documents concrete correctness holes (dead pod serving writes mid-handoff, permanent cold-pod wedge, stale-ack quorum); 3 matches my view."
+  },
+  {
+   "login": "z0br0wn",
+   "prNumber": 69029,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Coordinator, routers, leader pods, etcd coordination all described in the body; subsystem reach 2 matches my view."
+  },
+  {
+   "login": "z0br0wn",
+   "prNumber": 69029,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Derive-state-from-durable-store is the stated root-cause fix and a reusable coordination model; 3 within my 2-3 range."
+  },
+  {
+   "login": "z0br0wn",
+   "prNumber": 69029,
+   "dimension": "riskReductionQuality",
+   "supported": false,
+   "note": "'Successful checks, two approvals, dedicated protocol_hardening tests' are not in the provided evidence (only reviewCount=5). Rating 3 vs my evidence-based 2; the fact basis is undocumented."
+  },
+  {
+   "login": "meikelmosby",
+   "prNumber": 54418,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Decoupling for independent throttling is documented in the body; default-off rollout means no realized behavior change yet, so 2 is right."
+  },
+  {
+   "login": "meikelmosby",
+   "prNumber": 54418,
+   "dimension": "reach",
+   "supported": true,
+   "note": "CDP/workflows subsystem reach is supported by the body and rating 2 matches my view, though the '26 files' figure is not in the provided evidence (see label issue)."
+  },
+  {
+   "login": "meikelmosby",
+   "prNumber": 54418,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "New queue kind, worker, origin-queue routing, and stated future execution-budget use are documented; 3 within my 2-3 range."
+  },
+  {
+   "login": "meikelmosby",
+   "prNumber": 54418,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "Feature-flagged gradual rollout with default-off is documented in the body and reviewCount=12 shows heavy review; rating 2 matches my view. Checks-succeeded claim itself is undocumented (label issue)."
+  },
+  {
+   "login": "meikelmosby",
+   "prNumber": 55728,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Customer-facing recovery from dedup bug #52776, replaying from the blocked action, is documented; 2 matches my view."
+  },
+  {
+   "login": "meikelmosby",
+   "prNumber": 55728,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Python+Node API plus feature-flagged UI cross-stack span is supported by the body; 2 matches my view ('16 files' figure undocumented \u2014 label issue)."
+  },
+  {
+   "login": "meikelmosby",
+   "prNumber": 55728,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Reusable blocked_runs/replay endpoints with replay-marker exclusion are documented; 2 matches my view."
+  },
+  {
+   "login": "meikelmosby",
+   "prNumber": 55728,
+   "dimension": "riskReductionQuality",
+   "supported": true,
+   "note": "Rating 2 is defensible (feature flag, replay-from-blocked-action design); but the checks-succeeded/no-approval claims are undocumented and sit oddly against reviewCount=11 (label issue)."
+  },
+  {
+   "login": "meikelmosby",
+   "prNumber": 57512,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Body documents a production incident (100% Redis EngineCPUUtilization, 72.8M evalsha calls) and ~60% op reduction; 3 matches my view."
+  },
+  {
+   "login": "meikelmosby",
+   "prNumber": 57512,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Small code footprint but body states the path is the dominant Redis CPU consumer across all CDP consumers; 2 matches my view (file count and CDP-wide dominance are author assertions \u2014 label issue)."
+  },
+  {
+   "login": "meikelmosby",
+   "prNumber": 57512,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Narrow targeted optimization, not reusable infrastructure; 1 matches my view."
+  },
+  {
+   "login": "meikelmosby",
+   "prNumber": 57512,
+   "dimension": "riskReductionQuality",
+   "supported": false,
+   "note": "'Focused tests, passed checks, human approval' are not in the provided evidence \u2014 only reviewCount=1 is documented, which is thin validation for a hot-path Lua-to-hget rewrite. Rating 3 vs my evidence-based 2; the fact basis is undocumented."
+  },
+  {
+   "login": "abhischekt",
+   "prNumber": 46846,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Evidence documents stale-write clobbering of billing fields and plan misapplication with a linked Zendesk ticket; rating 3 is defensible."
+  },
+  {
+   "login": "abhischekt",
+   "prNumber": 46846,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Body confirms the cron loads and iterates every organization; subsystem-wide reach 2 matches my view."
+  },
+  {
+   "login": "abhischekt",
+   "prNumber": 46846,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "'Two targeted changes' is quoted verbatim from the body; rating 1 for a focused fix is right."
+  },
+  {
+   "login": "abhischekt",
+   "prNumber": 46846,
+   "dimension": "riskReductionQuality",
+   "supported": false,
+   "note": "Justification cites 'successful checks' and 'dedicated quota-limiting tests' \u2014 neither appears in the evidence; only reviewCount 11 supports the iteration claim. Rating 3 rests partly on unverifiable facts (my view: 2)."
+  },
+  {
+   "login": "abhischekt",
+   "prNumber": 66974,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Body documents that GTM automations 'go dark' without the sync and that this restores it; rating 2 fits."
+  },
+  {
+   "login": "abhischekt",
+   "prNumber": 66974,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Justification conflates system breadth with reach, but a daily workflow spanning all orgs' Salesforce accounts makes 2 defensible (my view 1-2)."
+  },
+  {
+   "login": "abhischekt",
+   "prNumber": 66974,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Reuse of shared Salesforce enrichment plumbing is quoted verbatim from the body; extending a shared subsystem supports 2."
+  },
+  {
+   "login": "abhischekt",
+   "prNumber": 66974,
+   "dimension": "riskReductionQuality",
+   "supported": false,
+   "note": "'Successful checks' and 'extensive workflow and cache tests' are not in the evidence; only SKIP overlap, paging, and non-blocking indexes are documented \u2014 those alone support 2, not clearly 3."
+  },
+  {
+   "login": "abhischekt",
+   "prNumber": 59023,
+   "dimension": "consequence",
+   "supported": true,
+   "note": "Body documents the signing goal and a Hex security finding; 3 is at the high end of my view (2) but within range."
+  },
+  {
+   "login": "abhischekt",
+   "prNumber": 59023,
+   "dimension": "reach",
+   "supported": true,
+   "note": "Evidence confirms the change is confined to one billing webhook-forwarding flow; 1 matches (file-count detail is not in evidence but is immaterial)."
+  },
+  {
+   "login": "abhischekt",
+   "prNumber": 59023,
+   "dimension": "leverage",
+   "supported": true,
+   "note": "Single forwarding path with a potentially reusable mechanism; 1 matches my view."
+  },
+  {
+   "login": "abhischekt",
+   "prNumber": 59023,
+   "dimension": "riskReductionQuality",
+   "supported": false,
+   "note": "'Successful checks', 'dedicated billing-manager tests', and 'two approvals' appear nowhere in the evidence (only reviewCount 4); rating 3 is not supported by the cited record (my view: 2)."
+  }
+ ],
+ "labelIssues": [
+  {
+   "where": "webjunkie PR#52408 reach",
+   "issue": "Basis 'fact' but the 57-file span and 'routing and background tasks' scope are not documented in the provided evidence (only models and DRF integration appear in the body excerpt); the claim is plausible, not documented."
+  },
+  {
+   "where": "webjunkie PR#68872 reach",
+   "issue": "Basis 'fact' but the 74-file count is not documented in the provided evidence; only the four named consumers are verbatim in the body."
+  },
+  {
+   "where": "webjunkie PR#68872 riskReductionQuality",
+   "issue": "Basis 'fact' but the asserted FAILURE check state appears nowhere in the evidence entry and negativeEvidence is empty; the load-bearing claim behind the rating-1 is undocumented."
+  },
+  {
+   "where": "webjunkie PR#70407 reach",
+   "issue": "Basis 'fact' but the 112-file count is not documented in the provided evidence; only the off-posthog/posthog scoping is verbatim."
+  },
+  {
+   "where": "Gilbert09 PR#72023 riskReductionQuality",
+   "issue": "Basis 'fact' but 'successful checks' is not documented in the evidence entry; reviews/tests/guardrails are documented, the check state is not."
+  },
+  {
+   "where": "Gilbert09 PR#73588 riskReductionQuality",
+   "issue": "Basis 'fact' but 'successful checks' is not documented in the evidence entry; tests and review count are documented, the check state is not."
+  },
+  {
+   "where": "Gilbert09 PR#55946 riskReductionQuality",
+   "issue": "Basis 'fact' but 'successful checks' and 'approval with only minor comments' are not documented in the evidence entry; only the testcontainers coverage is."
+  },
+  {
+   "where": "andrewm4894 PR#54589 riskReductionQuality",
+   "issue": "Labeled basis 'fact' on an explicit 'checks: FAILURE' claim, but the evidence record contains no checks field for this PR \u2014 the fact is undocumented in the cited evidence."
+  },
+  {
+   "where": "jose-sequeira PR#72823 reach",
+   "issue": "Labeled 'fact' citing a '38-file change', but no file count appears in the evidence record; only the body's subsystem description is documented."
+  },
+  {
+   "where": "jose-sequeira PR#72823 leverage",
+   "issue": "Labeled 'fact', but the claim that the primitives 'can support further grouped ingestion optimizations' is forward-looking inference; only the primitives' existence is documented."
+  },
+  {
+   "where": "jose-sequeira PR#72823 riskReductionQuality",
+   "issue": "Labeled 'fact' citing checks 'SUCCESS', but no checks status exists in the evidence record; only the flag/allowlist/lock-ordering guardrails are documented."
+  },
+  {
+   "where": "jose-sequeira PR#58802 reach",
+   "issue": "Labeled 'fact' citing a 'nine-file change', but no file count appears in the evidence record."
+  },
+  {
+   "where": "jose-sequeira PR#58802 riskReductionQuality",
+   "issue": "Labeled 'fact' citing checks 'SUCCESS' and an 'LGTM' approving review; neither checks status nor review text exists in the evidence record (only reviewCount:2)."
+  },
+  {
+   "where": "jose-sequeira PR#60223 reach",
+   "issue": "Labeled 'fact' citing a '47-file change' spanning 'AI ingestion subpipelines'; neither the file count nor that subsystem claim appears in the evidence record."
+  },
+  {
+   "where": "jose-sequeira PR#60223 riskReductionQuality",
+   "issue": "Labeled 'fact' citing '15 review threads' and a 'CHANGES_REQUESTED' review; evidence shows reviewCount:8 with no review states \u2014 the cited specifics are undocumented (checks 'SUCCESS' likewise absent)."
+  },
+  {
+   "where": "matheus-vb PR#61317 riskReductionQuality",
+   "issue": "Labeled basis 'fact' but 'checks were SUCCESS', '68 review threads', and 'blocking item followed by approval' are not documented in the provided evidence entry (only reviewCount 15 is); the claims are plausible, not documented."
+  },
+  {
+   "where": "matheus-vb PR#58460 riskReductionQuality",
+   "issue": "Labeled basis 'fact' but 'checks were SUCCESS' and '23 threads' are not in the provided evidence; only reviewCount 17 and the body-described safeguards are documented."
+  },
+  {
+   "where": "matheus-vb PR#58882 riskReductionQuality",
+   "issue": "Labeled basis 'fact' but 'checks were SUCCESS', 'an approving review was recorded', and 'dedicated tests were added' appear nowhere in the provided evidence entry (bodyExcerpt truncates before any test section)."
+  },
+  {
+   "where": "mayteio PR#72913 riskReductionQuality",
+   "issue": "Labeled fact, but 'passed checks' is not documented in the cited evidence (no check-status data present); only tests, review count, and empty negativeEvidence are documented."
+  },
+  {
+   "where": "mayteio PR#60388 riskReductionQuality",
+   "issue": "Labeled fact, but 'checks succeeded' is not documented in the cited evidence; guardrails and reviewCount 12 are, check status is not."
+  },
+  {
+   "where": "mayteio PR#61001 riskReductionQuality",
+   "issue": "Labeled fact, but 'passed checks' is not documented in the cited evidence; the safeguards-moved-server-side claim is documented, check status is not."
+  },
+  {
+   "where": "benjackwhite PR#64997 reach",
+   "issue": "Labeled fact, but the '173 files' figure appears nowhere in the cited evidence; multi-surface reach is plausible from the body but the specific number is undocumented."
+  },
+  {
+   "where": "benjackwhite PR#64997 riskReductionQuality",
+   "issue": "Labeled fact, but 'successful checks' and 'security-review activity' are not documented in the cited evidence; encrypted storage, PKCE, and the removed email bridge are."
+  },
+  {
+   "where": "benjackwhite PR#50936 leverage",
+   "issue": "Labeled fact, but 'supplies foundations for subsequent metrics work' is a forward-looking inference; only the word 'scaffolding' and the components built are documented."
+  },
+  {
+   "where": "benjackwhite PR#50936 riskReductionQuality",
+   "issue": "Labeled fact, but 'failed checks' is not documented in the cited evidence; the 'waiting' label and 'built and run locally' testing are."
+  },
+  {
+   "where": "benjackwhite PR#57142 reach",
+   "issue": "Labeled fact, but the list of consuming services (CDP, ingestion, error tracking, evaluation scheduling, cohorts, job queues) is not in the cited evidence; only a per-service flag and shared metrics are documented."
+  },
+  {
+   "where": "benjackwhite PR#57142 riskReductionQuality",
+   "issue": "Labeled fact, but 'explicit integration tests' and 'an approving review' are not documented in the cited evidence; the reversible flag and untouched v1 are."
+  },
+  {
+   "where": "sortafreel PR#64651 riskReductionQuality",
+   "issue": "Basis 'fact' but 'checks: SUCCESS' and '65 review threads' are not in the evidence entry; only reviewCount 94 is documented."
+  },
+  {
+   "where": "sortafreel PR#64651 leverage",
+   "issue": "Basis 'fact' but 'foundation that can support future review policies' is a forward-looking inference; only the customization feature itself is documented."
+  },
+  {
+   "where": "sortafreel PR#56241 riskReductionQuality",
+   "issue": "Basis 'fact' but 'checks: SUCCESS' and the dedicated helper/system-table tests are not documented in the evidence (test section truncated)."
+  },
+  {
+   "where": "sortafreel PR#57655 riskReductionQuality",
+   "issue": "Basis 'fact' but 'checks: SUCCESS' and '30 review threads' are not in the evidence; only reviewCount 22 and the eval script are documented."
+  },
+  {
+   "where": "mariusandra PR#61108 reach",
+   "issue": "Basis 'fact' but the '134 files' span (and cohorts/trends/funnels coverage) is not in the evidence entry; HogQL breadth is only plausible from the body."
+  },
+  {
+   "where": "mariusandra PR#61108 riskReductionQuality",
+   "issue": "Basis 'fact' but checks status, 25 threads, and 'repeated changes requests' are not in the evidence; only reviewCount and iterationIntensity are documented."
+  },
+  {
+   "where": "mariusandra PR#61781 reach",
+   "issue": "Basis 'fact' but the '117-file change' figure and HogAI notebook creation are not in the evidence entry."
+  },
+  {
+   "where": "mariusandra PR#61781 riskReductionQuality",
+   "issue": "Basis 'fact' but checks, approvals, tests in file sample, flag gating, and the 'research preview' approval comment are all absent from the evidence."
+  },
+  {
+   "where": "mariusandra PR#63257 riskReductionQuality",
+   "issue": "Basis 'fact' but checks success, approval, and test-file coverage are not in the evidence entry; only the stated intent to fix silent data loss is documented."
+  },
+  {
+   "where": "daniloc PR#69107 reach",
+   "issue": "Labeled basis 'fact' but the '109 files' claim is absent from the evidence and the platform-wide reach rests on the PR author's own description \u2014 plausible, not documented."
+  },
+  {
+   "where": "daniloc PR#69107 leverage",
+   "issue": "Labeled basis 'fact' but the single-source/CI-enforcement mechanisms are only the author's self-description in the PR body; no diff, CI, or artifact evidence documents them."
+  },
+  {
+   "where": "daniloc PR#69107 riskReductionQuality",
+   "issue": "Labeled basis 'fact' but 'successful checks' and 'approval' appear nowhere in the evidence record (which has no check or approval fields)."
+  },
+  {
+   "where": "daniloc PR#61292 reach",
+   "issue": "Labeled basis 'fact' but 'fleet-wide' / 'every agent's cron' are quotes of the author's own problem statement \u2014 plausible impact claim, not documented reach."
+  },
+  {
+   "where": "daniloc PR#61292 riskReductionQuality",
+   "issue": "Labeled basis 'fact' but the cited check state 'FAILURE' does not exist anywhere in the provided evidence."
+  },
+  {
+   "where": "daniloc PR#64385 leverage",
+   "issue": "Labeled basis 'fact' but the 'spec-compliant representation for any consumer' goal is the author's stated intent in the body, not a documented outcome."
+  },
+  {
+   "where": "daniloc PR#64385 riskReductionQuality",
+   "issue": "Labeled basis 'fact' but checks, final approval, packaging tests, and 'zip-bomb defenses' are not present in the cited evidence; only the review count (24) is documented."
+  },
+  {
+   "where": "charlesvien PR#62067 riskReductionQuality",
+   "issue": "Basis 'fact' but the justification's claims (successful checks, dedicated CI/CD and security workflows, approving supply-chain security review) are not documented anywhere in the provided evidence record \u2014 only plausible."
+  },
+  {
+   "where": "charlesvien PR#70604 riskReductionQuality",
+   "issue": "Basis 'fact' partially undocumented: dedup/rate-caps/lock are quoted from the PR body, but 'successful checks' does not appear in the evidence record."
+  },
+  {
+   "where": "charlesvien PR#73069 riskReductionQuality",
+   "issue": "Basis 'fact' partially undocumented: validation/caps/tests are in the PR body, but 'checks succeeded' is not in the evidence record."
+  },
+  {
+   "where": "rorylshanks PR#59404 reach",
+   "issue": "Basis 'fact' but the 'four changed files' count is not present in the provided evidence record \u2014 only plausible."
+  },
+  {
+   "where": "rorylshanks PR#59404 riskReductionQuality",
+   "issue": "Basis 'fact' but the checks status 'FAILURE' and two reviewer approvals are not present in the provided evidence record (only reviewCount 3) \u2014 only plausible."
+  },
+  {
+   "where": "vdekrijger PR#53837 riskReductionQuality",
+   "issue": "Basis 'fact' but the justification's 'checks were SUCCESS' and 'a human approved it' are not documented in the cited evidence (no check state or approval data present); only the two-phase migration design is documented."
+  },
+  {
+   "where": "vdekrijger PR#56727 riskReductionQuality",
+   "issue": "Basis 'fact' but 'checks were SUCCESS' is not documented anywhere in the cited evidence; the tests/screenshots are author-claimed PR-body text, making the claim plausible rather than documented."
+  },
+  {
+   "where": "vdekrijger PR#59624 riskReductionQuality",
+   "issue": "Basis 'fact' but 'checks were SUCCESS' is absent from the cited evidence, and the listed test files are author-claimed in the PR body (explicitly agent-authored, 'no manual testing'), so the claim is plausible, not documented."
+  },
+  {
+   "where": "robbie-c PR#58748 riskReductionQuality",
+   "issue": "Labeled basis 'fact' but 'checks: SUCCESS' and the approving-review/three-review-threads claims are absent from the cited evidence; at best plausible from reviewCount=4 and empty negativeEvidence."
+  },
+  {
+   "where": "sampennington PR#59812 reach",
+   "issue": "Labeled basis 'fact' but the '25 chart-library and interaction files' figure is not documented in the evidence; only the 'common display type' quote is."
+  },
+  {
+   "where": "sampennington PR#59812 riskReductionQuality",
+   "issue": "Labeled basis 'fact' but checks status, recorded approval, '21 review threads', and needs-changes feedback are not in the evidence; only the 29 new tests are documented."
+  },
+  {
+   "where": "sampennington PR#59880 riskReductionQuality",
+   "issue": "Labeled basis 'fact' but checks status, '32 review threads', and the specific geometry/component/hit-testing test list are not documented; evidence only states 'Storybook snapshots'."
+  },
+  {
+   "where": "sampennington PR#60130 riskReductionQuality",
+   "issue": "Labeled basis 'fact' but checks success, dedicated component/transform tests, and 'two pre-merge fixes' are all absent from the cited evidence excerpt."
+  },
+  {
+   "where": "lricoy PR#59075 riskReductionQuality",
+   "issue": "Basis 'fact' but the cited 'checks: FAILURE' is not documented in the provided evidence; negativeEvidence is empty and no CI data is present."
+  },
+  {
+   "where": "lricoy PR#59665 riskReductionQuality",
+   "issue": "Basis 'fact' but 'checks: SUCCESS', 'two approvals', and 'Gates denied' are not documented in the provided evidence."
+  },
+  {
+   "where": "lricoy PR#59713 riskReductionQuality",
+   "issue": "Basis 'fact' but 'checks: SUCCESS' and 'two approvals including ClickHouse review' are not documented in the provided evidence (only reviewCount 7)."
+  },
+  {
+   "where": "danielcarletti PR#57698 riskReductionQuality",
+   "issue": "Basis 'fact' but the quoted CHANGES_REQUESTED review is not documented in the provided evidence; negativeEvidence is empty."
+  },
+  {
+   "where": "danielcarletti PR#60155 riskReductionQuality",
+   "issue": "Basis 'fact' but 'checks SUCCESS', 'APPROVED', and the listed test files are not documented in the provided evidence (only reviewCount 6)."
+  },
+  {
+   "where": "rafaeelaudibert PR#59126 riskReductionQuality",
+   "issue": "Labeled basis \"fact\" citing an explicit final check state of FAILURE, but the cited PR's checks show no FAILURE conclusion (1 CANCELLED, 203 SUCCESS on the merged head); the failure claim is at best a plausible rollup artifact, not documented."
+  },
+  {
+   "where": "z0br0wn PR#56831 riskReductionQuality",
+   "issue": "Basis 'fact' but checks status, approvals, and integration/k3s tests are absent from the provided evidence; only reviewCount=7 is documented."
+  },
+  {
+   "where": "z0br0wn PR#68716 riskReductionQuality",
+   "issue": "Basis 'fact' but the cited 'FAILURE' checks state is absent from the evidence and negativeEvidence is empty."
+  },
+  {
+   "where": "z0br0wn PR#69029 riskReductionQuality",
+   "issue": "Basis 'fact' but checks, approvals, and 'protocol_hardening' tests are absent from the provided evidence; only reviewCount=5 is documented."
+  },
+  {
+   "where": "meikelmosby PR#54418 reach",
+   "issue": "Basis 'fact' but the '26 files' count is absent from the provided evidence; subsystem span is only plausible from the PR body."
+  },
+  {
+   "where": "meikelmosby PR#54418 riskReductionQuality",
+   "issue": "Basis 'fact' but 'checks succeeded' and 'nine review threads' are absent from the evidence; only reviewCount=12 is documented."
+  },
+  {
+   "where": "meikelmosby PR#55728 reach",
+   "issue": "Basis 'fact' but the '16-file change' count is absent from the provided evidence."
+  },
+  {
+   "where": "meikelmosby PR#55728 riskReductionQuality",
+   "issue": "Basis 'fact' but 'checks succeeded', changed test files, and the no-approval claim are absent from the evidence (reviewCount=11 documented)."
+  },
+  {
+   "where": "meikelmosby PR#57512 reach",
+   "issue": "Basis 'fact' but the 'two files changed' count is absent from the evidence, and the CDP-wide dominance claim is an author assertion in the PR body, plausible not independently documented."
+  },
+  {
+   "where": "meikelmosby PR#57512 riskReductionQuality",
+   "issue": "Basis 'fact' but focused tests, passing checks, and human approval are absent from the evidence; only reviewCount=1 is documented."
+  }
+ ],
+ "orderingFlags": []
+}

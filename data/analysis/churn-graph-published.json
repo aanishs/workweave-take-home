@@ -1,0 +1,1109 @@
+{
+  "disclaimer": "Deterministic git-blame attribution only. Superseded code is usually healthy iteration or a planned direction change — this graph is uninterpreted and does not affect any ranking.",
+  "topEdges": [
+    {
+      "byPr": 73919,
+      "byAuthor": "benjackwhite",
+      "ofPr": 63988,
+      "ofAuthor": "benjackwhite",
+      "lines": 59473
+    },
+    {
+      "byPr": 69887,
+      "byAuthor": "out-of-corpus",
+      "ofPr": 63433,
+      "ofAuthor": "out-of-corpus",
+      "lines": 32125
+    },
+    {
+      "byPr": 62122,
+      "byAuthor": "out-of-corpus",
+      "ofPr": 62015,
+      "ofAuthor": "out-of-corpus",
+      "lines": 31764
+    },
+    {
+      "byPr": 63433,
+      "byAuthor": "out-of-corpus",
+      "ofPr": 62122,
+      "ofAuthor": "out-of-corpus",
+      "lines": 31446
+    },
+    {
+      "byPr": 60799,
+      "byAuthor": "out-of-corpus",
+      "ofPr": 60701,
+      "ofAuthor": "out-of-corpus",
+      "lines": 29883
+    },
+    {
+      "byPr": 62015,
+      "byAuthor": "out-of-corpus",
+      "ofPr": 60799,
+      "ofAuthor": "out-of-corpus",
+      "lines": 29146
+    },
+    {
+      "byPr": 60701,
+      "byAuthor": "out-of-corpus",
+      "ofPr": 60639,
+      "ofAuthor": "webjunkie",
+      "lines": 28835
+    },
+    {
+      "byPr": 65817,
+      "byAuthor": "Gilbert09",
+      "ofPr": 65636,
+      "ofAuthor": "Gilbert09",
+      "lines": 16119
+    },
+    {
+      "byPr": 65817,
+      "byAuthor": "Gilbert09",
+      "ofPr": 63605,
+      "ofAuthor": "Gilbert09",
+      "lines": 11790
+    },
+    {
+      "byPr": 69887,
+      "byAuthor": "out-of-corpus",
+      "ofPr": 65817,
+      "ofAuthor": "Gilbert09",
+      "lines": 9335
+    },
+    {
+      "byPr": 73919,
+      "byAuthor": "benjackwhite",
+      "ofPr": 64997,
+      "ofAuthor": "benjackwhite",
+      "lines": 7432
+    },
+    {
+      "byPr": 65727,
+      "byAuthor": "webjunkie",
+      "ofPr": 64421,
+      "ofAuthor": "rnegron",
+      "lines": 6819
+    },
+    {
+      "byPr": 64421,
+      "byAuthor": "rnegron",
+      "ofPr": 61182,
+      "ofAuthor": "rnegron",
+      "lines": 6789
+    },
+    {
+      "byPr": 73919,
+      "byAuthor": "benjackwhite",
+      "ofPr": 62616,
+      "ofAuthor": "benjackwhite",
+      "lines": 6727
+    },
+    {
+      "byPr": 73480,
+      "byAuthor": "oliverb123",
+      "ofPr": 70424,
+      "ofAuthor": "skoob13",
+      "lines": 5647
+    },
+    {
+      "byPr": 73987,
+      "byAuthor": "fercgomes",
+      "ofPr": 70809,
+      "ofAuthor": "fercgomes",
+      "lines": 4880
+    },
+    {
+      "byPr": 61059,
+      "byAuthor": "richardsolomou",
+      "ofPr": 58460,
+      "ofAuthor": "matheus-vb",
+      "lines": 4371
+    },
+    {
+      "byPr": 60639,
+      "byAuthor": "webjunkie",
+      "ofPr": 60386,
+      "ofAuthor": "out-of-corpus",
+      "lines": 4317
+    },
+    {
+      "byPr": 58748,
+      "byAuthor": "robbie-c",
+      "ofPr": 58665,
+      "ofAuthor": "robbie-c",
+      "lines": 4245
+    },
+    {
+      "byPr": 73919,
+      "byAuthor": "benjackwhite",
+      "ofPr": 66007,
+      "ofAuthor": "benjackwhite",
+      "lines": 3936
+    },
+    {
+      "byPr": 65817,
+      "byAuthor": "Gilbert09",
+      "ofPr": 62015,
+      "ofAuthor": "out-of-corpus",
+      "lines": 3484
+    },
+    {
+      "byPr": 73919,
+      "byAuthor": "benjackwhite",
+      "ofPr": 69107,
+      "ofAuthor": "daniloc",
+      "lines": 3435
+    },
+    {
+      "byPr": 71904,
+      "byAuthor": "sortafreel",
+      "ofPr": 64651,
+      "ofAuthor": "sortafreel",
+      "lines": 3135
+    },
+    {
+      "byPr": 65817,
+      "byAuthor": "Gilbert09",
+      "ofPr": 63433,
+      "ofAuthor": "out-of-corpus",
+      "lines": 2989
+    },
+    {
+      "byPr": 69220,
+      "byAuthor": "robbie-c",
+      "ofPr": 65916,
+      "ofAuthor": "TueHaulund",
+      "lines": 2556
+    },
+    {
+      "byPr": 73919,
+      "byAuthor": "benjackwhite",
+      "ofPr": 64825,
+      "ofAuthor": "benjackwhite",
+      "lines": 2434
+    },
+    {
+      "byPr": 73919,
+      "byAuthor": "benjackwhite",
+      "ofPr": 66050,
+      "ofAuthor": "benjackwhite",
+      "lines": 2399
+    },
+    {
+      "byPr": 65499,
+      "byAuthor": "robbie-c",
+      "ofPr": 63292,
+      "ofAuthor": "mariusandra",
+      "lines": 2208
+    },
+    {
+      "byPr": 73919,
+      "byAuthor": "benjackwhite",
+      "ofPr": 69846,
+      "ofAuthor": "Aidan945",
+      "lines": 2133
+    },
+    {
+      "byPr": 65817,
+      "byAuthor": "Gilbert09",
+      "ofPr": 62475,
+      "ofAuthor": "Gilbert09",
+      "lines": 2110
+    },
+    {
+      "byPr": 72861,
+      "byAuthor": "k11kirky",
+      "ofPr": 61412,
+      "ofAuthor": "k11kirky",
+      "lines": 2045
+    },
+    {
+      "byPr": 63292,
+      "byAuthor": "mariusandra",
+      "ofPr": 58748,
+      "ofAuthor": "robbie-c",
+      "lines": 1906
+    },
+    {
+      "byPr": 65817,
+      "byAuthor": "Gilbert09",
+      "ofPr": 59251,
+      "ofAuthor": "EDsCODE",
+      "lines": 1782
+    },
+    {
+      "byPr": 59573,
+      "byAuthor": "robbie-c",
+      "ofPr": 58949,
+      "ofAuthor": "robbie-c",
+      "lines": 1773
+    },
+    {
+      "byPr": 68085,
+      "byAuthor": "orian",
+      "ofPr": 67730,
+      "ofAuthor": "orian",
+      "lines": 1761
+    },
+    {
+      "byPr": 64997,
+      "byAuthor": "benjackwhite",
+      "ofPr": 63988,
+      "ofAuthor": "benjackwhite",
+      "lines": 1751
+    },
+    {
+      "byPr": 58751,
+      "byAuthor": "meikelmosby",
+      "ofPr": 55728,
+      "ofAuthor": "meikelmosby",
+      "lines": 1737
+    },
+    {
+      "byPr": 67117,
+      "byAuthor": "rnegron",
+      "ofPr": 71459,
+      "ofAuthor": "mariusandra",
+      "lines": 1721
+    },
+    {
+      "byPr": 73919,
+      "byAuthor": "benjackwhite",
+      "ofPr": 66584,
+      "ofAuthor": "dmarticus",
+      "lines": 1671
+    },
+    {
+      "byPr": 68465,
+      "byAuthor": "matheus-vb",
+      "ofPr": 61317,
+      "ofAuthor": "matheus-vb",
+      "lines": 1562
+    },
+    {
+      "byPr": 72823,
+      "byAuthor": "jose-sequeira",
+      "ofPr": 60063,
+      "ofAuthor": "pl",
+      "lines": 1556
+    },
+    {
+      "byPr": 60639,
+      "byAuthor": "webjunkie",
+      "ofPr": 58687,
+      "ofAuthor": "out-of-corpus",
+      "lines": 1541
+    },
+    {
+      "byPr": 71616,
+      "byAuthor": "cvolzer3",
+      "ofPr": 66101,
+      "ofAuthor": "cvolzer3",
+      "lines": 1529
+    },
+    {
+      "byPr": 65273,
+      "byAuthor": "eli-r-ph",
+      "ofPr": 61514,
+      "ofAuthor": "eli-r-ph",
+      "lines": 1529
+    },
+    {
+      "byPr": 69024,
+      "byAuthor": "fercgomes",
+      "ofPr": 59304,
+      "ofAuthor": "fercgomes",
+      "lines": 1492
+    },
+    {
+      "byPr": 64569,
+      "byAuthor": "mariusandra",
+      "ofPr": 61781,
+      "ofAuthor": "mariusandra",
+      "lines": 1443
+    },
+    {
+      "byPr": 61059,
+      "byAuthor": "richardsolomou",
+      "ofPr": 58568,
+      "ofAuthor": "rubychilds",
+      "lines": 1427
+    },
+    {
+      "byPr": 58857,
+      "byAuthor": "robbie-c",
+      "ofPr": 58665,
+      "ofAuthor": "robbie-c",
+      "lines": 1426
+    },
+    {
+      "byPr": 63292,
+      "byAuthor": "mariusandra",
+      "ofPr": 58949,
+      "ofAuthor": "robbie-c",
+      "lines": 1410
+    },
+    {
+      "byPr": 72746,
+      "byAuthor": "matheus-vb",
+      "ofPr": 54202,
+      "ofAuthor": "matheus-vb",
+      "lines": 1363
+    },
+    {
+      "byPr": 65499,
+      "byAuthor": "robbie-c",
+      "ofPr": 58748,
+      "ofAuthor": "robbie-c",
+      "lines": 1320
+    },
+    {
+      "byPr": 58949,
+      "byAuthor": "robbie-c",
+      "ofPr": 58857,
+      "ofAuthor": "robbie-c",
+      "lines": 1300
+    },
+    {
+      "byPr": 73919,
+      "byAuthor": "benjackwhite",
+      "ofPr": 65838,
+      "ofAuthor": "daniloc",
+      "lines": 1221
+    },
+    {
+      "byPr": 73919,
+      "byAuthor": "benjackwhite",
+      "ofPr": 65693,
+      "ofAuthor": "dmarticus",
+      "lines": 1216
+    },
+    {
+      "byPr": 72023,
+      "byAuthor": "Gilbert09",
+      "ofPr": 65817,
+      "ofAuthor": "Gilbert09",
+      "lines": 1161
+    },
+    {
+      "byPr": 73919,
+      "byAuthor": "benjackwhite",
+      "ofPr": 65343,
+      "ofAuthor": "dmarticus",
+      "lines": 1156
+    },
+    {
+      "byPr": 67764,
+      "byAuthor": "webjunkie",
+      "ofPr": 65727,
+      "ofAuthor": "webjunkie",
+      "lines": 1152
+    },
+    {
+      "byPr": 68226,
+      "byAuthor": "robbie-c",
+      "ofPr": 58748,
+      "ofAuthor": "robbie-c",
+      "lines": 1147
+    },
+    {
+      "byPr": 69402,
+      "byAuthor": "dmarticus",
+      "ofPr": 63988,
+      "ofAuthor": "benjackwhite",
+      "lines": 1101
+    },
+    {
+      "byPr": 58618,
+      "byAuthor": "tatoalo",
+      "ofPr": 58543,
+      "ofAuthor": "tatoalo",
+      "lines": 1095
+    },
+    {
+      "byPr": 67259,
+      "byAuthor": "thmsobrmlr",
+      "ofPr": 60771,
+      "ofAuthor": "robbie-c",
+      "lines": 1082
+    },
+    {
+      "byPr": 65677,
+      "byAuthor": "rafaeelaudibert",
+      "ofPr": 60677,
+      "ofAuthor": "pauldambra",
+      "lines": 1068
+    },
+    {
+      "byPr": 73919,
+      "byAuthor": "benjackwhite",
+      "ofPr": 72054,
+      "ofAuthor": "Piccirello",
+      "lines": 1060
+    },
+    {
+      "byPr": 68226,
+      "byAuthor": "robbie-c",
+      "ofPr": 63292,
+      "ofAuthor": "mariusandra",
+      "lines": 1060
+    },
+    {
+      "byPr": 65978,
+      "byAuthor": "benjackwhite",
+      "ofPr": 64453,
+      "ofAuthor": "dmarticus",
+      "lines": 1037
+    },
+    {
+      "byPr": 61059,
+      "byAuthor": "richardsolomou",
+      "ofPr": 58490,
+      "ofAuthor": "dustinbyrne",
+      "lines": 1036
+    },
+    {
+      "byPr": 72954,
+      "byAuthor": "luke-belton",
+      "ofPr": 66053,
+      "ofAuthor": "luke-belton",
+      "lines": 1035
+    },
+    {
+      "byPr": 65535,
+      "byAuthor": "joshsny",
+      "ofPr": 65402,
+      "ofAuthor": "veryayskiy",
+      "lines": 1026
+    },
+    {
+      "byPr": 65817,
+      "byAuthor": "Gilbert09",
+      "ofPr": 56006,
+      "ofAuthor": "estefaniarabadan",
+      "lines": 1013
+    },
+    {
+      "byPr": 73919,
+      "byAuthor": "benjackwhite",
+      "ofPr": 70582,
+      "ofAuthor": "dmarticus",
+      "lines": 994
+    },
+    {
+      "byPr": 65968,
+      "byAuthor": "nickbest-ph",
+      "ofPr": 57038,
+      "ofAuthor": "nickbest-ph",
+      "lines": 940
+    },
+    {
+      "byPr": 68465,
+      "byAuthor": "matheus-vb",
+      "ofPr": 66903,
+      "ofAuthor": "matheus-vb",
+      "lines": 912
+    },
+    {
+      "byPr": 64351,
+      "byAuthor": "rnegron",
+      "ofPr": 64027,
+      "ofAuthor": "rnegron",
+      "lines": 910
+    },
+    {
+      "byPr": 73919,
+      "byAuthor": "benjackwhite",
+      "ofPr": 61937,
+      "ofAuthor": "daniloc",
+      "lines": 904
+    },
+    {
+      "byPr": 73919,
+      "byAuthor": "benjackwhite",
+      "ofPr": 66211,
+      "ofAuthor": "daniloc",
+      "lines": 869
+    },
+    {
+      "byPr": 72669,
+      "byAuthor": "Gilbert09",
+      "ofPr": 71460,
+      "ofAuthor": "mariusandra",
+      "lines": 860
+    },
+    {
+      "byPr": 59368,
+      "byAuthor": "joshsny",
+      "ofPr": 55266,
+      "ofAuthor": "joshsny",
+      "lines": 839
+    },
+    {
+      "byPr": 58568,
+      "byAuthor": "rubychilds",
+      "ofPr": 58488,
+      "ofAuthor": "richardsolomou",
+      "lines": 835
+    },
+    {
+      "byPr": 71915,
+      "byAuthor": "Gilbert09",
+      "ofPr": 65817,
+      "ofAuthor": "Gilbert09",
+      "lines": 833
+    },
+    {
+      "byPr": 61059,
+      "byAuthor": "richardsolomou",
+      "ofPr": 58488,
+      "ofAuthor": "richardsolomou",
+      "lines": 823
+    },
+    {
+      "byPr": 59628,
+      "byAuthor": "robbie-c",
+      "ofPr": 58949,
+      "ofAuthor": "robbie-c",
+      "lines": 816
+    },
+    {
+      "byPr": 73325,
+      "byAuthor": "rafaeelaudibert",
+      "ofPr": 72465,
+      "ofAuthor": "rafaeelaudibert",
+      "lines": 811
+    },
+    {
+      "byPr": 70017,
+      "byAuthor": "Gilbert09",
+      "ofPr": 69621,
+      "ofAuthor": "Gilbert09",
+      "lines": 809
+    },
+    {
+      "byPr": 65817,
+      "byAuthor": "Gilbert09",
+      "ofPr": 56652,
+      "ofAuthor": "Gilbert09",
+      "lines": 809
+    },
+    {
+      "byPr": 69404,
+      "byAuthor": "rorylshanks",
+      "ofPr": 63191,
+      "ofAuthor": "robbie-c",
+      "lines": 801
+    },
+    {
+      "byPr": 65273,
+      "byAuthor": "eli-r-ph",
+      "ofPr": 62252,
+      "ofAuthor": "eli-r-ph",
+      "lines": 775
+    },
+    {
+      "byPr": 67465,
+      "byAuthor": "andrewm4894",
+      "ofPr": 57759,
+      "ofAuthor": "andrewm4894",
+      "lines": 771
+    },
+    {
+      "byPr": 73919,
+      "byAuthor": "benjackwhite",
+      "ofPr": 64812,
+      "ofAuthor": "benjackwhite",
+      "lines": 758
+    },
+    {
+      "byPr": 68243,
+      "byAuthor": "matheus-vb",
+      "ofPr": 61317,
+      "ofAuthor": "matheus-vb",
+      "lines": 758
+    },
+    {
+      "byPr": 58926,
+      "byAuthor": "lucasheriques",
+      "ofPr": 58291,
+      "ofAuthor": "lucasheriques",
+      "lines": 758
+    },
+    {
+      "byPr": 67117,
+      "byAuthor": "rnegron",
+      "ofPr": 72669,
+      "ofAuthor": "Gilbert09",
+      "lines": 756
+    },
+    {
+      "byPr": 70040,
+      "byAuthor": "Gilbert09",
+      "ofPr": 69624,
+      "ofAuthor": "Gilbert09",
+      "lines": 748
+    },
+    {
+      "byPr": 65481,
+      "byAuthor": "benjackwhite",
+      "ofPr": 63988,
+      "ofAuthor": "benjackwhite",
+      "lines": 748
+    },
+    {
+      "byPr": 73919,
+      "byAuthor": "benjackwhite",
+      "ofPr": 64453,
+      "ofAuthor": "dmarticus",
+      "lines": 745
+    },
+    {
+      "byPr": 73919,
+      "byAuthor": "benjackwhite",
+      "ofPr": 66161,
+      "ofAuthor": "benjackwhite",
+      "lines": 721
+    },
+    {
+      "byPr": 70015,
+      "byAuthor": "mariusandra",
+      "ofPr": 63257,
+      "ofAuthor": "mariusandra",
+      "lines": 717
+    },
+    {
+      "byPr": 65817,
+      "byAuthor": "Gilbert09",
+      "ofPr": 60439,
+      "ofAuthor": "Gilbert09",
+      "lines": 707
+    },
+    {
+      "byPr": 72234,
+      "byAuthor": "Gilbert09",
+      "ofPr": 62653,
+      "ofAuthor": "Gilbert09",
+      "lines": 702
+    },
+    {
+      "byPr": 60972,
+      "byAuthor": "dmarchuk",
+      "ofPr": 59546,
+      "ofAuthor": "nickbest-ph",
+      "lines": 694
+    },
+    {
+      "byPr": 71939,
+      "byAuthor": "jose-sequeira",
+      "ofPr": 61460,
+      "ofAuthor": "nickbest-ph",
+      "lines": 688
+    }
+  ],
+  "authorPairs": [
+    {
+      "pair": "out-of-corpus→webjunkie",
+      "lines": 29261
+    },
+    {
+      "pair": "out-of-corpus→Gilbert09",
+      "lines": 9507
+    },
+    {
+      "pair": "benjackwhite→dmarticus",
+      "lines": 8961
+    },
+    {
+      "pair": "webjunkie→rnegron",
+      "lines": 8070
+    },
+    {
+      "pair": "Gilbert09→out-of-corpus",
+      "lines": 7568
+    },
+    {
+      "pair": "webjunkie→out-of-corpus",
+      "lines": 6706
+    },
+    {
+      "pair": "benjackwhite→daniloc",
+      "lines": 6513
+    },
+    {
+      "pair": "oliverb123→skoob13",
+      "lines": 5669
+    },
+    {
+      "pair": "richardsolomou→matheus-vb",
+      "lines": 4778
+    },
+    {
+      "pair": "rnegron→webjunkie",
+      "lines": 4725
+    },
+    {
+      "pair": "mariusandra→robbie-c",
+      "lines": 3889
+    },
+    {
+      "pair": "robbie-c→mariusandra",
+      "lines": 3282
+    },
+    {
+      "pair": "Gilbert09→danielcarletti",
+      "lines": 3075
+    },
+    {
+      "pair": "robbie-c→TueHaulund",
+      "lines": 2837
+    },
+    {
+      "pair": "z0br0wn→nickbest-ph",
+      "lines": 2677
+    },
+    {
+      "pair": "Gilbert09→estefaniarabadan",
+      "lines": 2497
+    },
+    {
+      "pair": "TueHaulund→fasyy612",
+      "lines": 2380
+    },
+    {
+      "pair": "benjackwhite→Aidan945",
+      "lines": 2266
+    },
+    {
+      "pair": "dmarticus→benjackwhite",
+      "lines": 2210
+    },
+    {
+      "pair": "Gilbert09→MarconLP",
+      "lines": 2161
+    },
+    {
+      "pair": "rafaeelaudibert→pauldambra",
+      "lines": 2046
+    },
+    {
+      "pair": "jose-sequeira→pl",
+      "lines": 2010
+    },
+    {
+      "pair": "sampennington→thmsobrmlr",
+      "lines": 1989
+    },
+    {
+      "pair": "Gilbert09→EDsCODE",
+      "lines": 1960
+    },
+    {
+      "pair": "rnegron→mariusandra",
+      "lines": 1724
+    },
+    {
+      "pair": "benjackwhite→Piccirello",
+      "lines": 1557
+    },
+    {
+      "pair": "richardsolomou→rubychilds",
+      "lines": 1427
+    },
+    {
+      "pair": "thmsobrmlr→robbie-c",
+      "lines": 1182
+    },
+    {
+      "pair": "carlos-marchal-ph→Radu-Raicea",
+      "lines": 1145
+    },
+    {
+      "pair": "pauldambra→adamleithp",
+      "lines": 1127
+    },
+    {
+      "pair": "Radu-Raicea→carlos-marchal-ph",
+      "lines": 1126
+    },
+    {
+      "pair": "gesh→thmsobrmlr",
+      "lines": 1123
+    },
+    {
+      "pair": "TueHaulund→pauldambra",
+      "lines": 1095
+    },
+    {
+      "pair": "Gilbert09→mariusandra",
+      "lines": 1046
+    },
+    {
+      "pair": "benben→EDsCODE",
+      "lines": 1042
+    },
+    {
+      "pair": "richardsolomou→dustinbyrne",
+      "lines": 1036
+    },
+    {
+      "pair": "joshsny→veryayskiy",
+      "lines": 1026
+    },
+    {
+      "pair": "Gilbert09→webjunkie",
+      "lines": 986
+    },
+    {
+      "pair": "rafaeelaudibert→MattBro",
+      "lines": 973
+    },
+    {
+      "pair": "danielcarletti→Gilbert09",
+      "lines": 945
+    },
+    {
+      "pair": "skoob13→joshsny",
+      "lines": 902
+    },
+    {
+      "pair": "daniloc→benjackwhite",
+      "lines": 865
+    },
+    {
+      "pair": "rorylshanks→robbie-c",
+      "lines": 864
+    },
+    {
+      "pair": "rubychilds→richardsolomou",
+      "lines": 859
+    },
+    {
+      "pair": "MattPua→vdekrijger",
+      "lines": 845
+    },
+    {
+      "pair": "jose-sequeira→nickbest-ph",
+      "lines": 789
+    },
+    {
+      "pair": "rnegron→Gilbert09",
+      "lines": 788
+    },
+    {
+      "pair": "rafaeelaudibert→fercgomes",
+      "lines": 770
+    },
+    {
+      "pair": "dmarchuk→nickbest-ph",
+      "lines": 725
+    },
+    {
+      "pair": "mariusandra→a-lider",
+      "lines": 672
+    },
+    {
+      "pair": "Twixes→k11kirky",
+      "lines": 664
+    },
+    {
+      "pair": "joshsny→Twixes",
+      "lines": 641
+    },
+    {
+      "pair": "ablaszkiewicz→benjackwhite",
+      "lines": 640
+    },
+    {
+      "pair": "Radu-Raicea→andrewm4894",
+      "lines": 637
+    },
+    {
+      "pair": "meikelmosby→benjackwhite",
+      "lines": 632
+    },
+    {
+      "pair": "rafaeelaudibert→arthurdedeus",
+      "lines": 623
+    },
+    {
+      "pair": "andrewm4894→Twixes",
+      "lines": 619
+    },
+    {
+      "pair": "rafaeelaudibert→sampennington",
+      "lines": 609
+    },
+    {
+      "pair": "aspicer→robbie-c",
+      "lines": 605
+    },
+    {
+      "pair": "TueHaulund→ksvat",
+      "lines": 590
+    },
+    {
+      "pair": "out-of-corpus→z0br0wn",
+      "lines": 587
+    },
+    {
+      "pair": "pauldambra→sampennington",
+      "lines": 581
+    },
+    {
+      "pair": "sampennington→gesh",
+      "lines": 580
+    },
+    {
+      "pair": "EDsCODE→estefaniarabadan",
+      "lines": 551
+    },
+    {
+      "pair": "webjunkie→rafaeelaudibert",
+      "lines": 541
+    },
+    {
+      "pair": "VojtechBartos→sortafreel",
+      "lines": 534
+    },
+    {
+      "pair": "gesh→sampennington",
+      "lines": 516
+    },
+    {
+      "pair": "hpouillot→cat-ph",
+      "lines": 493
+    },
+    {
+      "pair": "andehen→rodrigoi",
+      "lines": 490
+    },
+    {
+      "pair": "pauldambra→gantoine",
+      "lines": 489
+    },
+    {
+      "pair": "skoob13→charlesvien",
+      "lines": 483
+    },
+    {
+      "pair": "Radu-Raicea→richardsolomou",
+      "lines": 480
+    },
+    {
+      "pair": "k11kirky→tatoalo",
+      "lines": 467
+    },
+    {
+      "pair": "a-lider→georgemunyoro",
+      "lines": 465
+    },
+    {
+      "pair": "thiagosalvatore→Gilbert09",
+      "lines": 453
+    },
+    {
+      "pair": "pauldambra→thmsobrmlr",
+      "lines": 448
+    },
+    {
+      "pair": "yasen-posthog→webjunkie",
+      "lines": 444
+    },
+    {
+      "pair": "webjunkie→robbie-c",
+      "lines": 440
+    },
+    {
+      "pair": "dmarchuk→out-of-corpus",
+      "lines": 435
+    },
+    {
+      "pair": "webjunkie→pauldambra",
+      "lines": 425
+    },
+    {
+      "pair": "thmsobrmlr→pauldambra",
+      "lines": 424
+    },
+    {
+      "pair": "jonmcwest→frankh",
+      "lines": 418
+    },
+    {
+      "pair": "ablaszkiewicz→cat-ph",
+      "lines": 415
+    },
+    {
+      "pair": "thmsobrmlr→sampennington",
+      "lines": 413
+    },
+    {
+      "pair": "frankh→rubychilds",
+      "lines": 406
+    },
+    {
+      "pair": "out-of-corpus→benjackwhite",
+      "lines": 405
+    },
+    {
+      "pair": "arthurdedeus→frankh",
+      "lines": 404
+    },
+    {
+      "pair": "webjunkie→andrewm4894",
+      "lines": 403
+    },
+    {
+      "pair": "nickbest-ph→z0br0wn",
+      "lines": 400
+    },
+    {
+      "pair": "ksvat→TueHaulund",
+      "lines": 394
+    },
+    {
+      "pair": "sampennington→pauldambra",
+      "lines": 389
+    },
+    {
+      "pair": "rafaeelaudibert→a-lider",
+      "lines": 376
+    },
+    {
+      "pair": "meikelmosby→dmarchuk",
+      "lines": 372
+    },
+    {
+      "pair": "fasyy612→TueHaulund",
+      "lines": 362
+    },
+    {
+      "pair": "rafaeelaudibert→gesh",
+      "lines": 361
+    },
+    {
+      "pair": "meikelmosby→mariusandra",
+      "lines": 359
+    },
+    {
+      "pair": "Piccirello→fercgomes",
+      "lines": 358
+    },
+    {
+      "pair": "pauldambra→out-of-corpus",
+      "lines": 349
+    },
+    {
+      "pair": "ksvat→fasyy612",
+      "lines": 342
+    },
+    {
+      "pair": "Gilbert09→lricoy",
+      "lines": 339
+    }
+  ],
+  "selfIterationLines": 665354,
+  "totalEdges": 27332
+}

@@ -15,6 +15,7 @@ import {
   ShortlistFile,
   type RankedCandidate,
 } from "./pipeline-schemas.js";
+import { loadDeepRatings } from "./load-deep.js";
 import rubric from "../rubric.json" with { type: "json" };
 
 export const round2 = (x: number) => Math.round(x * 100) / 100;
@@ -161,9 +162,7 @@ function main() {
   const shortlist = ShortlistFile.parse(
     JSON.parse(readFileSync("data/analysis/shortlist.json", "utf8"))
   );
-  const deep = DeepRatingsFile.parse(
-    JSON.parse(readFileSync("data/analysis/deep-ratings.json", "utf8"))
-  );
+  const deep = loadDeepRatings();
 
   const entries = deep.candidates.map((c) => {
     const scores = c.ratings.map((r) => contributionScore(r));

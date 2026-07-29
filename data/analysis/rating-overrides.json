@@ -1,0 +1,20 @@
+[
+  {
+    "login": "rorylshanks",
+    "prNumber": 58762,
+    "dimension": "leverage",
+    "from": 2,
+    "to": 1,
+    "reason": "Contribution fully reverted (PR #59378, present in its own negativeEvidence). Per methodology negative-evidence rule, reverted work cannot retain reusable-foundation credit; cross-model verifier read 0-1, adverse reviewer concurred. Set to verifier upper bound.",
+    "source": "verifier-panel + adverse-adjudication-review, applied by lead under human-delegated authority"
+  },
+  {
+    "login": "matheus-vb",
+    "prNumber": 61317,
+    "dimension": "reach",
+    "from": 3,
+    "to": 2,
+    "reason": "Rating based on 186-file implementation breadth; PR is explicitly an MVP pre-full-rollout. File span is not deployed reach. Verifier read 1-2; adverse reviewer flagged the conflation. Set to verifier upper bound.",
+    "source": "verifier-panel + adverse-adjudication-review, applied by lead under human-delegated authority"
+  }
+]

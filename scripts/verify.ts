@@ -14,12 +14,13 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { z } from "zod";
 import { NormalizedPR } from "../web/src/lib/schemas.js";
 import { DeepRatingsFile, RankedFile, VerifierReport } from "./pipeline-schemas.js";
+import { loadDeepRatings } from "./load-deep.js";
 
 const read = (p: string): unknown => JSON.parse(readFileSync(p, "utf8"));
 
 function build() {
   const prs = z.array(NormalizedPR).parse(read("data/normalized/prs.json"));
-  const deep = DeepRatingsFile.parse(read("data/analysis/deep-ratings.json"));
+  const deep = loadDeepRatings();
   const ranked = RankedFile.parse(read("data/analysis/ranked.json"));
   const byNumber = new Map(prs.map((p) => [p.number, p]));
 
@@ -72,7 +73,7 @@ Every candidate x rating x dimension MUST appear once in verdicts. No prose outs
 
 function check() {
   const report = VerifierReport.parse(read("data/analysis/verifier-report.json"));
-  const deep = DeepRatingsFile.parse(read("data/analysis/deep-ratings.json"));
+  const deep = loadDeepRatings();
   const expected = new Set(
     deep.candidates.flatMap((c) =>
       c.ratings.flatMap((r) =>

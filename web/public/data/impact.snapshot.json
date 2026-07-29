@@ -1,33 +1,68 @@
 {
   "schemaVersion": "1.0",
-  "fixture": true,
-  "generatedAt": "2026-07-28T12:00:00Z",
+  "fixture": false,
+  "generatedAt": "2026-07-29T03:14:16.711Z",
   "repo": "PostHog/posthog",
   "window": {
-    "cutoff": "2026-04-29T12:00:00Z",
-    "runStartedAt": "2026-07-28T12:00:00Z"
+    "cutoff": "2026-04-30T01:08:25Z",
+    "runStartedAt": "2026-07-29T01:08:25Z"
   },
   "counts": {
-    "preExclusionLocal": 2000,
-    "searchCount": 2000,
-    "analyzed": 1780,
-    "botPrsExcluded": 210,
-    "ghostPrs": 10,
-    "triaged": 1780,
-    "deepRated": 40
+    "preExclusionLocal": 11680,
+    "searchCount": 11680,
+    "analyzed": 10849,
+    "botPrsExcluded": 831,
+    "ghostPrs": 0,
+    "triaged": 10849,
+    "deepRated": 75
   },
-  "reconciliationQuery": "repo:PostHog/posthog is:pr is:merged merged:2026-04-29T12:00:00Z..2026-07-28T12:00:00Z",
+  "reconciliationQuery": "repo:PostHog/posthog is:pr is:merged merged:2026-04-30T01:08:25Z..2026-07-29T01:08:25Z",
   "usedFallbackShortlist": false,
   "exclusions": [
     {
-      "login": "posthog-bot",
+      "login": "posthog",
       "reason": "GitHub actor type Bot",
-      "prCount": 150
+      "prCount": 431
+    },
+    {
+      "login": "mendral-app",
+      "reason": "GitHub actor type Bot",
+      "prCount": 176
+    },
+    {
+      "login": "scheduled-actions-posthog",
+      "reason": "GitHub actor type Bot",
+      "prCount": 111
+    },
+    {
+      "login": "posthog-js-upgrader",
+      "reason": "GitHub actor type Bot",
+      "prCount": 83
+    },
+    {
+      "login": "inkeep",
+      "reason": "GitHub actor type Bot",
+      "prCount": 14
+    },
+    {
+      "login": "tests-posthog",
+      "reason": "GitHub actor type Bot",
+      "prCount": 9
     },
     {
       "login": "dependabot",
       "reason": "GitHub actor type Bot",
-      "prCount": 60
+      "prCount": 5
+    },
+    {
+      "login": "clickhouse-sync-posthog",
+      "reason": "GitHub actor type Bot",
+      "prCount": 1
+    },
+    {
+      "login": "renovate",
+      "reason": "GitHub actor type Bot",
+      "prCount": 1
     }
   ],
   "rubric": {
@@ -43,651 +78,729 @@
       0.5,
       0.25
     ],
-    "contributionScoreFormula": "weighted mean of the four dimension ratings (0-3), two decimals",
+    "contributionScoreFormula": "weighted mean of the four dimension ratings (0-3), dimension weights sum to 1, two decimals",
     "portfolioFormula": "best contribution + 0.5 x second + 0.25 x third (range 0-5.25)"
   },
   "top5": [
     {
-      "login": "fixture-ada",
-      "association": "MEMBER",
+      "login": "benjackwhite",
+      "association": "CONTRIBUTOR",
       "rank": 1,
-      "portfolioScore": 4.31,
-      "computedLine": "Portfolio 4.31 = 2.75 (PR #30001) + 0.5×2.25 + 0.25×1.75",
-      "impactThesis": "[FIXTURE] Rebuilt the query caching layer that every insight depends on",
+      "portfolioScore": 5,
+      "computedLine": "Portfolio 5 = 3 (PR #64997) + 0.5×3 + 0.25×2",
+      "impactThesis": "Built the agent platform's authorization backbone — per-principal identity, credentials and approvals — and replaced a Kafka consumer design carrying three validated rebalance race conditions.",
       "contributions": [
         {
-          "prNumber": 30001,
-          "title": "[FIXTURE] Rework query engine caching layer",
-          "url": "https://github.com/PostHog/posthog/pull/30001",
-          "mergedAt": "2026-06-15T12:00:00Z",
-          "contributionScore": 2.75,
+          "prNumber": 64997,
+          "title": "feat(agent-platform): per-principal identity, credentials + approvals authority — act as the user across native tools & MCP",
+          "url": "https://github.com/PostHog/posthog/pull/64997",
+          "mergedAt": "2026-06-23T12:09:28Z",
+          "contributionScore": 3,
           "deepRating": {
-            "prNumber": 30001,
+            "prNumber": 64997,
             "consequence": {
               "rating": 3,
-              "justification": "[FIXTURE] plausible user-facing outcome",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30001",
+              "justification": "The per-principal identity and approval model plausibly delivers major authorization hardening by replacing an “unverified email” authz signal and adding encrypted credentials with single-use PKCE state.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/64997",
               "basis": "inference"
             },
             "reach": {
               "rating": 3,
-              "justification": "[FIXTURE] subsystem-level reach",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30001",
-              "basis": "inference"
+              "justification": "The change spans 173 files and lets agents act across “native tools & MCP” for Slack, JWT, PostHog, and other principal sources.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/64997",
+              "basis": "fact"
             },
             "leverage": {
               "rating": 3,
-              "justification": "[FIXTURE] reusable foundation",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30001",
-              "basis": "inference"
+              "justification": "It introduces “Two pluggable axes,” a generic Oauth2AuthProvider, and an IdentityProvider abstraction intended to support multiple principal sources and credential providers.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/64997",
+              "basis": "fact"
             },
             "riskReductionQuality": {
-              "rating": 2,
-              "justification": "[FIXTURE] reliability improvement",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30101",
-              "basis": "inference"
+              "rating": 3,
+              "justification": "Successful checks, 23 reviews, security-review activity, encrypted storage, single-use PKCE state, and removal of the Slack-to-PostHog email-match bridge collectively show clean execution with active guardrails.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/64997",
+              "basis": "fact"
             },
             "confidence": "high",
-            "counterfactual": "[FIXTURE] query latency would remain 3x higher on large workspaces"
+            "counterfactual": "Without this work, agent actions would likely continue depending on session-owner credentials or unsafe identity bridging instead of principal-bound authorization and approvals."
           },
-          "iterationIntensity": 1.4,
+          "iterationIntensity": 24.36,
           "negativeEvidence": []
         },
         {
-          "prNumber": 30002,
-          "title": "[FIXTURE] Fix session replay ingestion race",
-          "url": "https://github.com/PostHog/posthog/pull/30002",
-          "mergedAt": "2026-06-15T12:00:00Z",
-          "contributionScore": 2.25,
+          "prNumber": 57142,
+          "title": "feat(node): V2 kafka consumer",
+          "url": "https://github.com/PostHog/posthog/pull/57142",
+          "mergedAt": "2026-05-05T09:50:57Z",
+          "contributionScore": 3,
           "deepRating": {
-            "prNumber": 30002,
+            "prNumber": 57142,
             "consequence": {
               "rating": 3,
-              "justification": "[FIXTURE] plausible user-facing outcome",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30002",
+              "justification": "Replacing a design with three validated rebalance race conditions plausibly provides an incident-class reliability gain by preventing revoked-partition work, stranded broker assignments, and offset-store races.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/57142",
               "basis": "inference"
             },
             "reach": {
-              "rating": 2,
-              "justification": "[FIXTURE] subsystem-level reach",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30002",
-              "basis": "inference"
+              "rating": 3,
+              "justification": "The shared Kafka consumer is used across CDP, ingestion, error tracking, evaluation scheduling, cohorts, and job queues, with both versions retaining common metrics.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/57142",
+              "basis": "fact"
             },
             "leverage": {
-              "rating": 2,
-              "justification": "[FIXTURE] reusable foundation",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30002",
-              "basis": "inference"
+              "rating": 3,
+              "justification": "A createKafkaConsumer factory, per-service rollout flag, preserved v1 implementation, and shared metrics provide a reusable migration foundation for many consumers.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/57142",
+              "basis": "fact"
             },
             "riskReductionQuality": {
-              "rating": 2,
-              "justification": "[FIXTURE] reliability improvement",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30102",
-              "basis": "inference"
+              "rating": 3,
+              "justification": "Successful checks, explicit integration tests, an approving review, a reversible per-service flag, and leaving v1 untouched combine clean execution with active rollout-risk reduction.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/57142",
+              "basis": "fact"
             },
-            "confidence": "high"
+            "confidence": "high",
+            "counterfactual": "Without this work, Kafka-backed services would likely remain exposed to the three validated rebalance races and increasingly risky in-place fixes."
           },
-          "iterationIntensity": 1.4,
+          "iterationIntensity": 44.85,
           "negativeEvidence": []
         },
         {
-          "prNumber": 30003,
-          "title": "[FIXTURE] Add feature-flag local evaluation",
-          "url": "https://github.com/PostHog/posthog/pull/30003",
-          "mergedAt": "2026-06-15T12:00:00Z",
-          "contributionScore": 1.75,
+          "prNumber": 50936,
+          "title": "feat(metrics): Metrics capture and ingestion scaffolding",
+          "url": "https://github.com/PostHog/posthog/pull/50936",
+          "mergedAt": "2026-05-14T08:05:02Z",
+          "contributionScore": 2,
           "deepRating": {
-            "prNumber": 30003,
+            "prNumber": 50936,
             "consequence": {
               "rating": 2,
-              "justification": "[FIXTURE] plausible user-facing outcome",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30003",
+              "justification": "A capture endpoint, Kafka topics, rate limiting, ClickHouse storage, and HogQL support plausibly establish a meaningful new metrics-ingestion capability.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/50936",
               "basis": "inference"
             },
             "reach": {
               "rating": 2,
-              "justification": "[FIXTURE] subsystem-level reach",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30003",
-              "basis": "inference"
+              "justification": "The PR adds a “basic ingestion pipeline” across capture, Kafka, ClickHouse, HogQL, and Node configuration, reaching the metrics subsystem rather than a single component.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/50936",
+              "basis": "fact"
             },
             "leverage": {
-              "rating": 2,
-              "justification": "[FIXTURE] reusable foundation",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30003",
-              "basis": "inference"
+              "rating": 3,
+              "justification": "Described as “Metrics capture and ingestion scaffolding,” it supplies the storage, transport, query, and service foundations for subsequent metrics work.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/50936",
+              "basis": "fact"
             },
             "riskReductionQuality": {
               "rating": 1,
-              "justification": "[FIXTURE] reliability improvement",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30103",
-              "basis": "inference"
+              "justification": "The record shows failed checks, a “waiting” label, and testing limited to “built and run locally,” despite substantial review activity and added rate limiting.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/50936",
+              "basis": "fact"
             },
-            "confidence": "high"
+            "confidence": "medium"
           },
-          "iterationIntensity": 1.4,
+          "iterationIntensity": 2.1,
           "negativeEvidence": []
         }
       ],
-      "reviewedCount": 23
+      "reviewedCount": 28
     },
     {
-      "login": "fixture-grace",
-      "association": "MEMBER",
+      "login": "daniloc",
+      "association": "CONTRIBUTOR",
       "rank": 2,
-      "portfolioScore": 4.06,
-      "computedLine": "Portfolio 4.06 = 2.5 (PR #30011) + 0.5×2.25 + 0.25×1.75",
-      "impactThesis": "[FIXTURE] Closed the top reliability gaps in session replay ingestion",
+      "portfolioScore": 4.81,
+      "computedLine": "Portfolio 4.81 = 3 (PR #69107) + 0.5×2.5 + 0.25×2.25",
+      "impactThesis": "Hardened the agent platform against whole bug classes in one sweep — fail-closed defaults, SQL-layer IDOR scoping, bounded inputs — and isolated the fleet-wide cron sweep from any single malformed spec.",
       "contributions": [
         {
-          "prNumber": 30011,
-          "title": "[FIXTURE] Rework query engine caching layer",
-          "url": "https://github.com/PostHog/posthog/pull/30011",
-          "mergedAt": "2026-06-15T12:00:00Z",
+          "prNumber": 69107,
+          "title": "fix(agent_platform): harden platform invariants across bug-classes",
+          "url": "https://github.com/PostHog/posthog/pull/69107",
+          "mergedAt": "2026-07-15T17:04:17Z",
+          "contributionScore": 3,
+          "deepRating": {
+            "prNumber": 69107,
+            "consequence": {
+              "rating": 3,
+              "justification": "The fail-closed defaults, SQL-layer owner/team scoping for IDOR prevention, bounded inputs, and boot-time gating plausibly deliver an incident-class security and reliability gain.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/69107",
+              "basis": "inference"
+            },
+            "reach": {
+              "rating": 3,
+              "justification": "The change is described as the \"platform half\" and hardens shared agent-platform invariants across 109 files, including backend, generated contracts, and CI.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/69107",
+              "basis": "fact"
+            },
+            "leverage": {
+              "rating": 3,
+              "justification": "It replaces repeatedly answered call-site questions with \"single-source vocabularies,\" generated artifacts, compile-time requirements, and CI freshness enforcement.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/69107",
+              "basis": "fact"
+            },
+            "riskReductionQuality": {
+              "rating": 3,
+              "justification": "Successful checks, approval, fail-closed behavior, scoped SQL authorization, boot assertions, and freshness tests collectively add explicit guardrails with no cited revert or hotfix.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/69107",
+              "basis": "fact"
+            },
+            "confidence": "high",
+            "counterfactual": "Without this work, the agent platform would likely retain recurring fail-open, authorization, vocabulary-drift, and unbounded-input failure classes that individual call sites could reintroduce."
+          },
+          "iterationIntensity": 134.2,
+          "negativeEvidence": []
+        },
+        {
+          "prNumber": 64385,
+          "title": "feat(skills): Claude Code & Codex plugin marketplace + zip export",
+          "url": "https://github.com/PostHog/posthog/pull/64385",
+          "mergedAt": "2026-06-17T22:42:27Z",
           "contributionScore": 2.5,
           "deepRating": {
-            "prNumber": 30011,
+            "prNumber": 64385,
             "consequence": {
-              "rating": 3,
-              "justification": "[FIXTURE] plausible user-facing outcome",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30011",
+              "rating": 2,
+              "justification": "Marketplace distribution, skill import, and zip export plausibly add a meaningful user-visible capability for adopting and moving skills across Claude Code and Codex.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/64385",
               "basis": "inference"
             },
             "reach": {
-              "rating": 3,
-              "justification": "[FIXTURE] subsystem-level reach",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30011",
+              "rating": 2,
+              "justification": "The PR spans the skills product area's APIs, authentication, Git transport, packaging, tests, and integrations with two major external agent harnesses.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/64385",
               "basis": "inference"
             },
             "leverage": {
-              "rating": 2,
-              "justification": "[FIXTURE] reusable foundation",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30011",
-              "basis": "inference"
+              "rating": 3,
+              "justification": "The stated goal is a \"spec-compliant representation for any consumer,\" while marketplace adapters, credentials, Git smart HTTP, and packaging establish a distribution foundation.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/64385",
+              "basis": "fact"
             },
             "riskReductionQuality": {
-              "rating": 2,
-              "justification": "[FIXTURE] reliability improvement",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30111",
-              "basis": "inference"
+              "rating": 3,
+              "justification": "Successful checks, final approval after 24 reviews, packaging tests, skill-scoped credentials, and cited \"zip-bomb defenses\" and bounded reads show both execution scrutiny and active guardrails.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/64385",
+              "basis": "fact"
             },
             "confidence": "high",
-            "counterfactual": "[FIXTURE] query latency would remain 3x higher on large workspaces"
+            "counterfactual": "Without this work, PostHog's skill store would likely remain harder to adopt from major agent harnesses and lack a reusable, low-risk import and export distribution path."
           },
-          "iterationIntensity": 1.4,
+          "iterationIntensity": 56.23,
           "negativeEvidence": []
         },
         {
-          "prNumber": 30012,
-          "title": "[FIXTURE] Fix session replay ingestion race",
-          "url": "https://github.com/PostHog/posthog/pull/30012",
-          "mergedAt": "2026-06-15T12:00:00Z",
+          "prNumber": 61292,
+          "title": "fix(agents): stop one bad live spec from breaking the cron sweep",
+          "url": "https://github.com/PostHog/posthog/pull/61292",
+          "mergedAt": "2026-06-02T22:27:20Z",
           "contributionScore": 2.25,
           "deepRating": {
-            "prNumber": 30012,
+            "prNumber": 61292,
             "consequence": {
-              "rating": 2,
-              "justification": "[FIXTURE] plausible user-facing outcome",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30012",
-              "basis": "inference"
-            },
-            "reach": {
-              "rating": 2,
-              "justification": "[FIXTURE] subsystem-level reach",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30012",
-              "basis": "inference"
-            },
-            "leverage": {
-              "rating": 2,
-              "justification": "[FIXTURE] reusable foundation",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30012",
-              "basis": "inference"
-            },
-            "riskReductionQuality": {
               "rating": 3,
-              "justification": "[FIXTURE] reliability improvement",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30112",
-              "basis": "inference"
-            },
-            "confidence": "high"
-          },
-          "iterationIntensity": 1.4,
-          "negativeEvidence": []
-        },
-        {
-          "prNumber": 30013,
-          "title": "[FIXTURE] Add feature-flag local evaluation",
-          "url": "https://github.com/PostHog/posthog/pull/30013",
-          "mergedAt": "2026-06-15T12:00:00Z",
-          "contributionScore": 1.75,
-          "deepRating": {
-            "prNumber": 30013,
-            "consequence": {
-              "rating": 2,
-              "justification": "[FIXTURE] plausible user-facing outcome",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30013",
+              "justification": "Isolating malformed live revisions plausibly prevents one schema-drifted spec from aborting the fleet-wide cron sweep while restoring API authoring compatibility for cron agents.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/61292",
               "basis": "inference"
             },
             "reach": {
-              "rating": 2,
-              "justification": "[FIXTURE] subsystem-level reach",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30013",
-              "basis": "inference"
+              "rating": 3,
+              "justification": "The affected read is explicitly described as \"fleet-wide\" and the failure as stopping \"every agent's cron across the whole instance.\"",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/61292",
+              "basis": "fact"
             },
             "leverage": {
               "rating": 2,
-              "justification": "[FIXTURE] reusable foundation",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30013",
+              "justification": "The changes cover multiple bulk revision reads and synchronize Django, Zod, frontend, and MCP schema representations, creating a reusable subsystem-level resilience pattern.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/61292",
               "basis": "inference"
             },
             "riskReductionQuality": {
               "rating": 1,
-              "justification": "[FIXTURE] reliability improvement",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30113",
+              "justification": "The PR drew approval and includes test-file changes, but its recorded check state is \"FAILURE,\" leaving landing quality materially uncertain despite no cited revert.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/61292",
               "basis": "inference"
             },
-            "confidence": "high"
+            "confidence": "medium"
           },
-          "iterationIntensity": 1.4,
+          "iterationIntensity": 1.03,
           "negativeEvidence": []
         }
       ],
-      "reviewedCount": 23
+      "reviewedCount": 16
     },
     {
-      "login": "fixture-alan",
+      "login": "sortafreel",
       "association": "CONTRIBUTOR",
       "rank": 3,
-      "portfolioScore": 3.63,
-      "computedLine": "Portfolio 3.63 = 2.25 (PR #30021) + 0.5×2 + 0.25×1.5",
-      "impactThesis": "[FIXTURE] Shipped local feature-flag evaluation used by every SDK",
+      "portfolioScore": 4.75,
+      "computedLine": "Portfolio 4.75 = 3 (PR #64651) + 0.5×2.5 + 0.25×2",
+      "impactThesis": "Shipped ReviewHog's multi-pass automated review with independent finding validation, and replaced rate-limited GitHub code search with a synchronized local repo cache for code-grounded agents.",
       "contributions": [
         {
-          "prNumber": 30021,
-          "title": "[FIXTURE] Rework query engine caching layer",
-          "url": "https://github.com/PostHog/posthog/pull/30021",
-          "mergedAt": "2026-06-15T12:00:00Z",
-          "contributionScore": 2.25,
+          "prNumber": 64651,
+          "title": "feat(self-driving): ReviewHog",
+          "url": "https://github.com/PostHog/posthog/pull/64651",
+          "mergedAt": "2026-07-14T07:27:00Z",
+          "contributionScore": 3,
           "deepRating": {
-            "prNumber": 30021,
+            "prNumber": 64651,
             "consequence": {
               "rating": 3,
-              "justification": "[FIXTURE] plausible user-facing outcome",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30021",
+              "justification": "The automatic multi-pass review and separate finding validation plausibly create a major reliability capability for agent-generated PRs.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/64651",
+              "basis": "inference"
+            },
+            "reach": {
+              "rating": 3,
+              "justification": "The workflow applies when contributors “Add the `reviewhog` label to a PR,” making it a repository-wide review surface rather than one product component.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/64651",
+              "basis": "fact"
+            },
+            "leverage": {
+              "rating": 3,
+              "justification": "“Per-user customization via skills” and configurable review perspectives establish a foundation that can support future review policies.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/64651",
+              "basis": "fact"
+            },
+            "riskReductionQuality": {
+              "rating": 3,
+              "justification": "“checks: SUCCESS,” 94 reviews, 65 review threads, and a separate validation agent provide unusually strong execution and explicit false-positive guardrails.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/64651",
+              "basis": "fact"
+            },
+            "confidence": "medium"
+          },
+          "iterationIntensity": 135.75,
+          "negativeEvidence": []
+        },
+        {
+          "prNumber": 56241,
+          "title": "feat(signals): Store GitHub repo data (worktrees + readme + topics)",
+          "url": "https://github.com/PostHog/posthog/pull/56241",
+          "mergedAt": "2026-05-04T15:53:30Z",
+          "contributionScore": 2.5,
+          "deepRating": {
+            "prNumber": 56241,
+            "consequence": {
+              "rating": 2,
+              "justification": "Replacing rate-limited GitHub code search with a synchronized local repository cache plausibly removes a meaningful scaling bottleneck for Signals repo selection.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/56241",
               "basis": "inference"
             },
             "reach": {
               "rating": 2,
-              "justification": "[FIXTURE] subsystem-level reach",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30021",
+              "justification": "The change spans the Signals agent, integration models, migrations, HogQL schema, and shared async helpers, indicating subsystem-level reach.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/56241",
               "basis": "inference"
             },
             "leverage": {
               "rating": 3,
-              "justification": "[FIXTURE] reusable foundation",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30021",
-              "basis": "inference"
+              "justification": "The cache is “exposed via HogQL as `system.integration_repository_cache`,” creating a reusable repository-data interface for code-grounded agents.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/56241",
+              "basis": "fact"
             },
             "riskReductionQuality": {
-              "rating": 1,
-              "justification": "[FIXTURE] reliability improvement",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30121",
-              "basis": "inference"
+              "rating": 3,
+              "justification": "“checks: SUCCESS,” dedicated helper and system-table tests, and eviction of orphan rows actively guard cache consistency while avoiding the API cap.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/56241",
+              "basis": "fact"
             },
-            "confidence": "high",
-            "counterfactual": "[FIXTURE] query latency would remain 3x higher on large workspaces"
+            "confidence": "medium"
           },
-          "iterationIntensity": 1.4,
+          "iterationIntensity": 1.07,
           "negativeEvidence": []
         },
         {
-          "prNumber": 30022,
-          "title": "[FIXTURE] Fix session replay ingestion race",
-          "url": "https://github.com/PostHog/posthog/pull/30022",
-          "mergedAt": "2026-06-15T12:00:00Z",
+          "prNumber": 57655,
+          "title": "feat(code): Use repo discovery agent with PostHog Code Slack bot",
+          "url": "https://github.com/PostHog/posthog/pull/57655",
+          "mergedAt": "2026-05-26T14:03:27Z",
           "contributionScore": 2,
           "deepRating": {
-            "prNumber": 30022,
+            "prNumber": 57655,
             "consequence": {
               "rating": 2,
-              "justification": "[FIXTURE] plausible user-facing outcome",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30022",
+              "justification": "Replacing an error-prone classifier with code-grounded discovery plausibly produces a noticeable improvement in automatic repository selection for Slack requests.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/57655",
               "basis": "inference"
             },
             "reach": {
               "rating": 2,
-              "justification": "[FIXTURE] subsystem-level reach",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30022",
-              "basis": "inference"
+              "justification": "The discovery agent is a “shared module” used by the PostHog Code Slack bot and Signals, so the change reaches multiple flows within the code-assistance area.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/57655",
+              "basis": "fact"
             },
             "leverage": {
               "rating": 2,
-              "justification": "[FIXTURE] reusable foundation",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30022",
-              "basis": "inference"
+              "justification": "The module is “also used by Signals,” demonstrating reuse beyond the immediate Slack-bot integration.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/57655",
+              "basis": "fact"
             },
             "riskReductionQuality": {
               "rating": 2,
-              "justification": "[FIXTURE] reliability improvement",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30122",
+              "justification": "“checks: SUCCESS,” 22 reviews, 30 review threads, evaluation code, and targeted tests support a clean landing, but no observed risk-reduction outcome is documented.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/57655",
               "basis": "inference"
             },
-            "confidence": "high"
+            "confidence": "medium"
           },
-          "iterationIntensity": 1.4,
-          "negativeEvidence": []
-        },
-        {
-          "prNumber": 30023,
-          "title": "[FIXTURE] Add feature-flag local evaluation",
-          "url": "https://github.com/PostHog/posthog/pull/30023",
-          "mergedAt": "2026-06-15T12:00:00Z",
-          "contributionScore": 1.5,
-          "deepRating": {
-            "prNumber": 30023,
-            "consequence": {
-              "rating": 2,
-              "justification": "[FIXTURE] plausible user-facing outcome",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30023",
-              "basis": "inference"
-            },
-            "reach": {
-              "rating": 1,
-              "justification": "[FIXTURE] subsystem-level reach",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30023",
-              "basis": "inference"
-            },
-            "leverage": {
-              "rating": 2,
-              "justification": "[FIXTURE] reusable foundation",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30023",
-              "basis": "inference"
-            },
-            "riskReductionQuality": {
-              "rating": 1,
-              "justification": "[FIXTURE] reliability improvement",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30123",
-              "basis": "inference"
-            },
-            "confidence": "high"
-          },
-          "iterationIntensity": 1.4,
+          "iterationIntensity": 1.07,
           "negativeEvidence": []
         }
       ],
-      "reviewedCount": 23
+      "reviewedCount": 82
     },
     {
-      "login": "fixture-edsger",
-      "association": "MEMBER",
+      "login": "webjunkie",
+      "association": "CONTRIBUTOR",
       "rank": 4,
-      "portfolioScore": 3.56,
-      "computedLine": "Portfolio 3.56 = 2.25 (PR #30031) + 0.5×2 + 0.25×1.25",
-      "impactThesis": "[FIXTURE] Simplified the most volatile area of the pipeline codebase",
+      "portfolioScore": 4.69,
+      "computedLine": "Portfolio 4.69 = 3 (PR #52408) + 0.5×2.25 + 0.25×2.25",
+      "impactThesis": "Closed a tenant-isolation gap at the ORM layer with a fail-closed TeamScopedManager (raising instead of silently returning unscoped rows), and unified PostHog's fragmented code-ownership model under a single resolver.",
       "contributions": [
         {
-          "prNumber": 30031,
-          "title": "[FIXTURE] Rework query engine caching layer",
-          "url": "https://github.com/PostHog/posthog/pull/30031",
-          "mergedAt": "2026-06-15T12:00:00Z",
-          "contributionScore": 2.25,
+          "prNumber": 52408,
+          "title": "feat(models): add fail-closed TeamScopedManager for tenant isolation",
+          "url": "https://github.com/PostHog/posthog/pull/52408",
+          "mergedAt": "2026-05-06T13:38:44Z",
+          "contributionScore": 3,
           "deepRating": {
-            "prNumber": 30031,
+            "prNumber": 52408,
             "consequence": {
-              "rating": 2,
-              "justification": "[FIXTURE] plausible user-facing outcome",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30031",
+              "rating": 3,
+              "justification": "Fail-closed ORM access plausibly prevents cross-tenant data exposure by raising instead of silently returning unscoped rows.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/52408",
               "basis": "inference"
             },
             "reach": {
               "rating": 3,
-              "justification": "[FIXTURE] subsystem-level reach",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30031",
+              "justification": "The change spans 57 files and applies a tenant-isolation framework across models, APIs, routing, and background tasks.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/52408",
               "basis": "inference"
             },
             "leverage": {
-              "rating": 2,
-              "justification": "[FIXTURE] reusable foundation",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30031",
+              "rating": 3,
+              "justification": "Reusable context managers, decorators, managers, querysets, base models, Semgrep rules, and coverage checks form a foundation for broader adoption.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/52408",
               "basis": "inference"
             },
             "riskReductionQuality": {
-              "rating": 2,
-              "justification": "[FIXTURE] reliability improvement",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30131",
+              "rating": 3,
+              "justification": "Successful checks, an approval, fail-closed defaults, explicit escape hatches, static-analysis rules, and tests collectively add active guardrails despite rollout concerns.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/52408",
               "basis": "inference"
             },
             "confidence": "high",
-            "counterfactual": "[FIXTURE] query latency would remain 3x higher on large workspaces"
+            "counterfactual": "Without this work, tenant scoping would likely remain dependent on code review, leaving accidental unscoped ORM queries able to return cross-team data."
           },
-          "iterationIntensity": 1.4,
+          "iterationIntensity": 646.33,
           "negativeEvidence": []
         },
         {
-          "prNumber": 30032,
-          "title": "[FIXTURE] Fix session replay ingestion race",
-          "url": "https://github.com/PostHog/posthog/pull/30032",
-          "mergedAt": "2026-06-15T12:00:00Z",
-          "contributionScore": 2,
+          "prNumber": 68872,
+          "title": "feat(devex): distributed owners.yaml ownership with a single resolver",
+          "url": "https://github.com/PostHog/posthog/pull/68872",
+          "mergedAt": "2026-07-15T11:52:36Z",
+          "contributionScore": 2.25,
           "deepRating": {
-            "prNumber": 30032,
+            "prNumber": 68872,
             "consequence": {
               "rating": 2,
-              "justification": "[FIXTURE] plausible user-facing outcome",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30032",
+              "justification": "Consolidating divergent ownership sources and parsers plausibly makes reviewer assignment and ownership tooling more consistent across the repository.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/68872",
               "basis": "inference"
             },
             "reach": {
-              "rating": 2,
-              "justification": "[FIXTURE] subsystem-level reach",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30032",
-              "basis": "inference"
+              "rating": 3,
+              "justification": "The PR changes 74 files and serves four named consumers: reviewer auto-assignment, hogli lint, the ownership skill, and Stamphog.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/68872",
+              "basis": "fact"
             },
             "leverage": {
-              "rating": 2,
-              "justification": "[FIXTURE] reusable foundation",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30032",
-              "basis": "inference"
-            },
-            "riskReductionQuality": {
-              "rating": 2,
-              "justification": "[FIXTURE] reliability improvement",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30132",
-              "basis": "inference"
-            },
-            "confidence": "high"
-          },
-          "iterationIntensity": 1.4,
-          "negativeEvidence": []
-        },
-        {
-          "prNumber": 30033,
-          "title": "[FIXTURE] Add feature-flag local evaluation",
-          "url": "https://github.com/PostHog/posthog/pull/30033",
-          "mergedAt": "2026-06-15T12:00:00Z",
-          "contributionScore": 1.25,
-          "deepRating": {
-            "prNumber": 30033,
-            "consequence": {
-              "rating": 2,
-              "justification": "[FIXTURE] plausible user-facing outcome",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30033",
-              "basis": "inference"
-            },
-            "reach": {
-              "rating": 1,
-              "justification": "[FIXTURE] subsystem-level reach",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30033",
-              "basis": "inference"
-            },
-            "leverage": {
-              "rating": 1,
-              "justification": "[FIXTURE] reusable foundation",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30033",
+              "rating": 3,
+              "justification": "A canonical distributed format and standalone resolver package explicitly provide shared infrastructure for current and future ownership consumers.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/68872",
               "basis": "inference"
             },
             "riskReductionQuality": {
               "rating": 1,
-              "justification": "[FIXTURE] reliability improvement",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30133",
+              "justification": "The PR drew extensive review and an approval, but its recorded check state is FAILURE, indicating unresolved or unclear landing friction.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/68872",
               "basis": "inference"
             },
-            "confidence": "high"
+            "confidence": "high",
+            "counterfactual": "Without this work, ownership consumers would likely continue interpreting multiple metadata sources independently, preserving semantic drift and ordering footguns."
           },
-          "iterationIntensity": 1.4,
+          "iterationIntensity": 158.9,
+          "negativeEvidence": []
+        },
+        {
+          "prNumber": 70407,
+          "title": "feat(stamphog): hosted PR review product with Slack digest",
+          "url": "https://github.com/PostHog/posthog/pull/70407",
+          "mergedAt": "2026-07-16T12:37:42Z",
+          "contributionScore": 2.25,
+          "deepRating": {
+            "prNumber": 70407,
+            "consequence": {
+              "rating": 2,
+              "justification": "The hosted GitHub App review flow and Slack digest plausibly create a meaningful new product capability, but the record does not show adoption or observed outcomes.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/70407",
+              "basis": "inference"
+            },
+            "reach": {
+              "rating": 2,
+              "justification": "The implementation spans 112 files and introduces a full product subsystem, while explicitly remaining off the posthog/posthog review path initially.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/70407",
+              "basis": "fact"
+            },
+            "leverage": {
+              "rating": 3,
+              "justification": "The hosted webhook, Temporal workflow, repository policy, and shared sandbox establish infrastructure intended to enable review service adoption by other repositories.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/70407",
+              "basis": "inference"
+            },
+            "riskReductionQuality": {
+              "rating": 2,
+              "justification": "Successful checks and extensive review support a clean landing, while HMAC isolation, deduplication, trusted default-branch policy loading, and sandboxing address key execution risks.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/70407",
+              "basis": "inference"
+            },
+            "confidence": "medium"
+          },
+          "iterationIntensity": 52.2,
           "negativeEvidence": []
         }
       ],
-      "reviewedCount": 23
+      "reviewedCount": 226
     },
     {
-      "login": "fixture-barbara",
+      "login": "Gilbert09",
       "association": "MEMBER",
       "rank": 5,
-      "portfolioScore": 3.5,
-      "computedLine": "Portfolio 3.5 = 2.25 (PR #30041) + 0.5×1.75 + 0.25×1.5",
-      "impactThesis": "[FIXTURE] Landed the abstraction that unblocked three product teams",
+      "portfolioScore": 4.63,
+      "computedLine": "Portfolio 4.63 = 2.75 (PR #72023) + 0.5×2.75 + 0.25×2",
+      "impactThesis": "Migrated ~130 data-warehouse sources onto one shared REST framework — reducing off-host request and secret-leak surface — and built the deltalite streaming upsert crate targeting the reproduced warehouse-sync deadlock (delta-rs #4614) and worker OOMs on large tables.",
       "contributions": [
         {
-          "prNumber": 30041,
-          "title": "[FIXTURE] Rework query engine caching layer",
-          "url": "https://github.com/PostHog/posthog/pull/30041",
-          "mergedAt": "2026-06-15T12:00:00Z",
-          "contributionScore": 2.25,
+          "prNumber": 72023,
+          "title": "refactor(data-warehouse): migrate ~130 sources to rest_source + shared framework capabilities",
+          "url": "https://github.com/PostHog/posthog/pull/72023",
+          "mergedAt": "2026-07-21T10:27:15Z",
+          "contributionScore": 2.75,
           "deepRating": {
-            "prNumber": 30041,
+            "prNumber": 72023,
             "consequence": {
-              "rating": 2,
-              "justification": "[FIXTURE] plausible user-facing outcome",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30041",
+              "rating": 3,
+              "justification": "The migration plausibly delivers security and reliability gains by preventing off-host requests, secret leakage, and common connector failure modes across roughly 130 sources.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/72023",
               "basis": "inference"
             },
             "reach": {
               "rating": 2,
-              "justification": "[FIXTURE] subsystem-level reach",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30041",
-              "basis": "inference"
+              "justification": "The PR says it “Migrates ~130 hand-rolled data-warehouse source connectors” but remains within the data-warehouse product area.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/72023",
+              "basis": "fact"
             },
             "leverage": {
               "rating": 3,
-              "justification": "[FIXTURE] reusable foundation",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30041",
-              "basis": "inference"
+              "justification": "It adds shared, “additive and opt-in” framework capabilities for pagination, authentication, retries, dependent resources, host pinning, and redaction.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/72023",
+              "basis": "fact"
             },
             "riskReductionQuality": {
-              "rating": 2,
-              "justification": "[FIXTURE] reliability improvement",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30141",
+              "rating": 3,
+              "justification": "Successful checks, 15 reviews, source-specific tests, and explicit SSRF and secret-redaction guardrails indicate clean execution that actively removes footguns.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/72023",
               "basis": "inference"
             },
             "confidence": "high",
-            "counterfactual": "[FIXTURE] query latency would remain 3x higher on large workspaces"
+            "counterfactual": "Without this work, PostHog would likely retain duplicated connector machinery and broader exposure to inconsistent retry, pagination, SSRF, and secret-handling behavior across warehouse sources."
           },
-          "iterationIntensity": 1.4,
+          "iterationIntensity": 1.02,
           "negativeEvidence": []
         },
         {
-          "prNumber": 30042,
-          "title": "[FIXTURE] Fix session replay ingestion race",
-          "url": "https://github.com/PostHog/posthog/pull/30042",
-          "mergedAt": "2026-06-15T12:00:00Z",
-          "contributionScore": 1.75,
+          "prNumber": 73588,
+          "title": "feat(data-warehouse): add deltalite streaming partition upsert crate",
+          "url": "https://github.com/PostHog/posthog/pull/73588",
+          "mergedAt": "2026-07-28T11:01:20Z",
+          "contributionScore": 2.75,
           "deepRating": {
-            "prNumber": 30042,
+            "prNumber": 73588,
             "consequence": {
-              "rating": 2,
-              "justification": "[FIXTURE] plausible user-facing outcome",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30042",
+              "rating": 3,
+              "justification": "The new execution path plausibly prevents warehouse-sync deadlocks and worker OOMs on large Delta tables while preserving atomic, idempotent writes.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/73588",
               "basis": "inference"
             },
             "reach": {
               "rating": 2,
-              "justification": "[FIXTURE] subsystem-level reach",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30042",
-              "basis": "inference"
+              "justification": "The PR replaces the incremental Delta merge execution path for the warehouse-sync subsystem rather than a single connector or the whole PostHog platform.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/73588",
+              "basis": "fact"
             },
             "leverage": {
-              "rating": 1,
-              "justification": "[FIXTURE] reusable foundation",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30042",
-              "basis": "inference"
+              "rating": 3,
+              "justification": "It “Adds `rust/deltalite`, a library crate” with reusable core logic and workspace integration, establishing a foundation for streaming partition upserts.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/73588",
+              "basis": "fact"
             },
             "riskReductionQuality": {
-              "rating": 2,
-              "justification": "[FIXTURE] reliability improvement",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30142",
-              "basis": "inference"
+              "rating": 3,
+              "justification": "Successful checks, 24 reviews, 39 Rust unit tests, bounded-memory streaming, atomic commits, and idempotency tags show tested execution with explicit reliability guardrails.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/73588",
+              "basis": "fact"
             },
-            "confidence": "high"
+            "confidence": "high",
+            "counterfactual": "Without this work, large incremental warehouse syncs would likely remain vulnerable to the reproduced bounded-memory deadlock or unbounded-memory worker OOMs."
           },
-          "iterationIntensity": 1.4,
+          "iterationIntensity": 19.25,
           "negativeEvidence": []
         },
         {
-          "prNumber": 30043,
-          "title": "[FIXTURE] Add feature-flag local evaluation",
-          "url": "https://github.com/PostHog/posthog/pull/30043",
-          "mergedAt": "2026-06-15T12:00:00Z",
-          "contributionScore": 1.5,
+          "prNumber": 55946,
+          "title": "chore(data-warehouse): collapse mysql driver into SQLSourceImplementation",
+          "url": "https://github.com/PostHog/posthog/pull/55946",
+          "mergedAt": "2026-05-22T13:45:29Z",
+          "contributionScore": 2,
           "deepRating": {
-            "prNumber": 30043,
+            "prNumber": 55946,
             "consequence": {
               "rating": 1,
-              "justification": "[FIXTURE] plausible user-facing outcome",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30043",
+              "justification": "The refactor plausibly improves maintainability and test reliability for MySQL, but it changes only the reference implementation and leaves six other SQL sources unchanged.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/55946",
               "basis": "inference"
             },
             "reach": {
-              "rating": 2,
-              "justification": "[FIXTURE] subsystem-level reach",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30043",
-              "basis": "inference"
+              "rating": 1,
+              "justification": "The body states, “This PR collapses that for MySQL” and “The other six SQL sources are unchanged,” limiting current adoption to one source component.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/55946",
+              "basis": "fact"
             },
             "leverage": {
-              "rating": 2,
-              "justification": "[FIXTURE] reusable foundation",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30043",
-              "basis": "inference"
+              "rating": 3,
+              "justification": "The new `SQLSourceImplementation` is described as “the driver contract every SQL source implements,” with six additional migrations anticipated in follow-ups.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/55946",
+              "basis": "fact"
             },
             "riskReductionQuality": {
-              "rating": 1,
-              "justification": "[FIXTURE] reliability improvement",
-              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30143",
-              "basis": "inference"
+              "rating": 3,
+              "justification": "Successful checks, approval with only minor comments, shared query tests, and real-MySQL `testcontainers` coverage actively reduce abstraction and integration-test risk.",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/55946",
+              "basis": "fact"
             },
-            "confidence": "high"
+            "confidence": "medium"
           },
-          "iterationIntensity": 1.4,
+          "iterationIntensity": 243.52,
           "negativeEvidence": []
         }
       ],
-      "reviewedCount": 23
+      "reviewedCount": 291
     }
   ],
   "nextConsidered": [
     {
-      "login": "fixture-donald",
-      "portfolioScore": 3.19,
-      "bestPrUrl": "https://github.com/PostHog/posthog/pull/30051"
+      "login": "z0br0wn",
+      "portfolioScore": 4.56,
+      "bestPrUrl": "https://github.com/PostHog/posthog/pull/56831"
     },
     {
-      "login": "fixture-margaret",
-      "portfolioScore": 3.06,
-      "bestPrUrl": "https://github.com/PostHog/posthog/pull/30052"
+      "login": "charlesvien",
+      "portfolioScore": 4.56,
+      "bestPrUrl": "https://github.com/PostHog/posthog/pull/70604"
     },
     {
-      "login": "fixture-john",
-      "portfolioScore": 2.94,
-      "bestPrUrl": "https://github.com/PostHog/posthog/pull/30053"
+      "login": "yasen-posthog",
+      "portfolioScore": 4.5,
+      "bestPrUrl": "https://github.com/PostHog/posthog/pull/67329"
     },
     {
-      "login": "fixture-tim",
-      "portfolioScore": 2.81,
-      "bestPrUrl": "https://github.com/PostHog/posthog/pull/30054"
+      "login": "ReeceJones",
+      "portfolioScore": 4.31,
+      "bestPrUrl": "https://github.com/PostHog/posthog/pull/54795"
     },
     {
-      "login": "fixture-radia",
-      "portfolioScore": 2.69,
-      "bestPrUrl": "https://github.com/PostHog/posthog/pull/30055"
+      "login": "jose-sequeira",
+      "portfolioScore": 4.31,
+      "bestPrUrl": "https://github.com/PostHog/posthog/pull/72823"
+    },
+    {
+      "login": "mariusandra",
+      "portfolioScore": 4.31,
+      "bestPrUrl": "https://github.com/PostHog/posthog/pull/61108"
+    },
+    {
+      "login": "mayteio",
+      "portfolioScore": 4.31,
+      "bestPrUrl": "https://github.com/PostHog/posthog/pull/72913"
+    },
+    {
+      "login": "pauldambra",
+      "portfolioScore": 4.25,
+      "bestPrUrl": "https://github.com/PostHog/posthog/pull/57179"
+    },
+    {
+      "login": "robbie-c",
+      "portfolioScore": 4.25,
+      "bestPrUrl": "https://github.com/PostHog/posthog/pull/58748"
+    },
+    {
+      "login": "rafaeelaudibert",
+      "portfolioScore": 4.19,
+      "bestPrUrl": "https://github.com/PostHog/posthog/pull/57752"
+    },
+    {
+      "login": "matheus-vb",
+      "portfolioScore": 4.19,
+      "bestPrUrl": "https://github.com/PostHog/posthog/pull/61317"
+    },
+    {
+      "login": "andrewm4894",
+      "portfolioScore": 4.06,
+      "bestPrUrl": "https://github.com/PostHog/posthog/pull/57757"
+    },
+    {
+      "login": "abhischekt",
+      "portfolioScore": 3.88,
+      "bestPrUrl": "https://github.com/PostHog/posthog/pull/46846"
+    },
+    {
+      "login": "meikelmosby",
+      "portfolioScore": 3.88,
+      "bestPrUrl": "https://github.com/PostHog/posthog/pull/54418"
+    },
+    {
+      "login": "rorylshanks",
+      "portfolioScore": 3.81,
+      "bestPrUrl": "https://github.com/PostHog/posthog/pull/63448"
+    },
+    {
+      "login": "sampennington",
+      "portfolioScore": 3.5,
+      "bestPrUrl": "https://github.com/PostHog/posthog/pull/59812"
+    },
+    {
+      "login": "danielcarletti",
+      "portfolioScore": 3.5,
+      "bestPrUrl": "https://github.com/PostHog/posthog/pull/57698"
+    },
+    {
+      "login": "tomasfarias",
+      "portfolioScore": 3.5,
+      "bestPrUrl": "https://github.com/PostHog/posthog/pull/69690"
+    },
+    {
+      "login": "lricoy",
+      "portfolioScore": 3.44,
+      "bestPrUrl": "https://github.com/PostHog/posthog/pull/59075"
+    },
+    {
+      "login": "vdekrijger",
+      "portfolioScore": 3.44,
+      "bestPrUrl": "https://github.com/PostHog/posthog/pull/53837"
     }
   ],
   "signalsNotScored": [
@@ -722,62 +835,1115 @@
       "whyExcluded": "volume metrics wearing a fun hat — the family this methodology rejects"
     }
   ],
-  "methodologyNote": "GitHub-observable impact, not total performance. Every merged PR in the frozen 90-day window was individually triaged against anchored examples; the top 10 contributors were deep-rated on cited evidence by a single judge; 5 published. Association is not employment.",
+  "methodologyNote": "GitHub-observable impact, not total performance. Every merged PR in the frozen 90-day window was individually triaged against anchored examples; the top candidates were deep-rated on cited evidence by a single judge; 5 published. Association is not employment.",
   "churnGraph": {
-    "disclaimer": "Deterministic git-blame attribution only. Superseded code is USUALLY healthy iteration or a planned direction change — this graph is uninterpreted and does not affect any ranking.",
+    "disclaimer": "Deterministic git-blame attribution only. Superseded code is usually healthy iteration or a planned direction change — this graph is uninterpreted and does not affect any ranking.",
     "topEdges": [
       {
-        "byPr": 30011,
-        "byAuthor": "fixture-grace",
-        "ofPr": 30001,
-        "ofAuthor": "fixture-ada",
-        "lines": 340
+        "byPr": 73919,
+        "byAuthor": "benjackwhite",
+        "ofPr": 63988,
+        "ofAuthor": "benjackwhite",
+        "lines": 59473
       },
       {
-        "byPr": 30021,
-        "byAuthor": "fixture-alan",
-        "ofPr": 30001,
-        "ofAuthor": "fixture-ada",
-        "lines": 120
+        "byPr": 69887,
+        "byAuthor": "out-of-corpus",
+        "ofPr": 63433,
+        "ofAuthor": "out-of-corpus",
+        "lines": 32125
       },
       {
-        "byPr": 30031,
-        "byAuthor": "fixture-edsger",
-        "ofPr": 30012,
-        "ofAuthor": "fixture-grace",
-        "lines": 85
+        "byPr": 62122,
+        "byAuthor": "out-of-corpus",
+        "ofPr": 62015,
+        "ofAuthor": "out-of-corpus",
+        "lines": 31764
       },
       {
-        "byPr": 30041,
-        "byAuthor": "fixture-barbara",
-        "ofPr": 30022,
-        "ofAuthor": "fixture-alan",
-        "lines": 60
+        "byPr": 63433,
+        "byAuthor": "out-of-corpus",
+        "ofPr": 62122,
+        "ofAuthor": "out-of-corpus",
+        "lines": 31446
       },
       {
-        "byPr": 30012,
-        "byAuthor": "fixture-grace",
-        "ofPr": 30032,
-        "ofAuthor": "fixture-edsger",
-        "lines": 45
+        "byPr": 60799,
+        "byAuthor": "out-of-corpus",
+        "ofPr": 60701,
+        "ofAuthor": "out-of-corpus",
+        "lines": 29883
+      },
+      {
+        "byPr": 62015,
+        "byAuthor": "out-of-corpus",
+        "ofPr": 60799,
+        "ofAuthor": "out-of-corpus",
+        "lines": 29146
+      },
+      {
+        "byPr": 60701,
+        "byAuthor": "out-of-corpus",
+        "ofPr": 60639,
+        "ofAuthor": "webjunkie",
+        "lines": 28835
+      },
+      {
+        "byPr": 65817,
+        "byAuthor": "Gilbert09",
+        "ofPr": 65636,
+        "ofAuthor": "Gilbert09",
+        "lines": 16119
+      },
+      {
+        "byPr": 65817,
+        "byAuthor": "Gilbert09",
+        "ofPr": 63605,
+        "ofAuthor": "Gilbert09",
+        "lines": 11790
+      },
+      {
+        "byPr": 69887,
+        "byAuthor": "out-of-corpus",
+        "ofPr": 65817,
+        "ofAuthor": "Gilbert09",
+        "lines": 9335
+      },
+      {
+        "byPr": 73919,
+        "byAuthor": "benjackwhite",
+        "ofPr": 64997,
+        "ofAuthor": "benjackwhite",
+        "lines": 7432
+      },
+      {
+        "byPr": 65727,
+        "byAuthor": "webjunkie",
+        "ofPr": 64421,
+        "ofAuthor": "rnegron",
+        "lines": 6819
+      },
+      {
+        "byPr": 64421,
+        "byAuthor": "rnegron",
+        "ofPr": 61182,
+        "ofAuthor": "rnegron",
+        "lines": 6789
+      },
+      {
+        "byPr": 73919,
+        "byAuthor": "benjackwhite",
+        "ofPr": 62616,
+        "ofAuthor": "benjackwhite",
+        "lines": 6727
+      },
+      {
+        "byPr": 73480,
+        "byAuthor": "oliverb123",
+        "ofPr": 70424,
+        "ofAuthor": "skoob13",
+        "lines": 5647
+      },
+      {
+        "byPr": 73987,
+        "byAuthor": "fercgomes",
+        "ofPr": 70809,
+        "ofAuthor": "fercgomes",
+        "lines": 4880
+      },
+      {
+        "byPr": 61059,
+        "byAuthor": "richardsolomou",
+        "ofPr": 58460,
+        "ofAuthor": "matheus-vb",
+        "lines": 4371
+      },
+      {
+        "byPr": 60639,
+        "byAuthor": "webjunkie",
+        "ofPr": 60386,
+        "ofAuthor": "out-of-corpus",
+        "lines": 4317
+      },
+      {
+        "byPr": 58748,
+        "byAuthor": "robbie-c",
+        "ofPr": 58665,
+        "ofAuthor": "robbie-c",
+        "lines": 4245
+      },
+      {
+        "byPr": 73919,
+        "byAuthor": "benjackwhite",
+        "ofPr": 66007,
+        "ofAuthor": "benjackwhite",
+        "lines": 3936
+      },
+      {
+        "byPr": 65817,
+        "byAuthor": "Gilbert09",
+        "ofPr": 62015,
+        "ofAuthor": "out-of-corpus",
+        "lines": 3484
+      },
+      {
+        "byPr": 73919,
+        "byAuthor": "benjackwhite",
+        "ofPr": 69107,
+        "ofAuthor": "daniloc",
+        "lines": 3435
+      },
+      {
+        "byPr": 71904,
+        "byAuthor": "sortafreel",
+        "ofPr": 64651,
+        "ofAuthor": "sortafreel",
+        "lines": 3135
+      },
+      {
+        "byPr": 65817,
+        "byAuthor": "Gilbert09",
+        "ofPr": 63433,
+        "ofAuthor": "out-of-corpus",
+        "lines": 2989
+      },
+      {
+        "byPr": 69220,
+        "byAuthor": "robbie-c",
+        "ofPr": 65916,
+        "ofAuthor": "TueHaulund",
+        "lines": 2556
+      },
+      {
+        "byPr": 73919,
+        "byAuthor": "benjackwhite",
+        "ofPr": 64825,
+        "ofAuthor": "benjackwhite",
+        "lines": 2434
+      },
+      {
+        "byPr": 73919,
+        "byAuthor": "benjackwhite",
+        "ofPr": 66050,
+        "ofAuthor": "benjackwhite",
+        "lines": 2399
+      },
+      {
+        "byPr": 65499,
+        "byAuthor": "robbie-c",
+        "ofPr": 63292,
+        "ofAuthor": "mariusandra",
+        "lines": 2208
+      },
+      {
+        "byPr": 73919,
+        "byAuthor": "benjackwhite",
+        "ofPr": 69846,
+        "ofAuthor": "Aidan945",
+        "lines": 2133
+      },
+      {
+        "byPr": 65817,
+        "byAuthor": "Gilbert09",
+        "ofPr": 62475,
+        "ofAuthor": "Gilbert09",
+        "lines": 2110
+      },
+      {
+        "byPr": 72861,
+        "byAuthor": "k11kirky",
+        "ofPr": 61412,
+        "ofAuthor": "k11kirky",
+        "lines": 2045
+      },
+      {
+        "byPr": 63292,
+        "byAuthor": "mariusandra",
+        "ofPr": 58748,
+        "ofAuthor": "robbie-c",
+        "lines": 1906
+      },
+      {
+        "byPr": 65817,
+        "byAuthor": "Gilbert09",
+        "ofPr": 59251,
+        "ofAuthor": "EDsCODE",
+        "lines": 1782
+      },
+      {
+        "byPr": 59573,
+        "byAuthor": "robbie-c",
+        "ofPr": 58949,
+        "ofAuthor": "robbie-c",
+        "lines": 1773
+      },
+      {
+        "byPr": 68085,
+        "byAuthor": "orian",
+        "ofPr": 67730,
+        "ofAuthor": "orian",
+        "lines": 1761
+      },
+      {
+        "byPr": 64997,
+        "byAuthor": "benjackwhite",
+        "ofPr": 63988,
+        "ofAuthor": "benjackwhite",
+        "lines": 1751
+      },
+      {
+        "byPr": 58751,
+        "byAuthor": "meikelmosby",
+        "ofPr": 55728,
+        "ofAuthor": "meikelmosby",
+        "lines": 1737
+      },
+      {
+        "byPr": 67117,
+        "byAuthor": "rnegron",
+        "ofPr": 71459,
+        "ofAuthor": "mariusandra",
+        "lines": 1721
+      },
+      {
+        "byPr": 73919,
+        "byAuthor": "benjackwhite",
+        "ofPr": 66584,
+        "ofAuthor": "dmarticus",
+        "lines": 1671
+      },
+      {
+        "byPr": 68465,
+        "byAuthor": "matheus-vb",
+        "ofPr": 61317,
+        "ofAuthor": "matheus-vb",
+        "lines": 1562
+      },
+      {
+        "byPr": 72823,
+        "byAuthor": "jose-sequeira",
+        "ofPr": 60063,
+        "ofAuthor": "pl",
+        "lines": 1556
+      },
+      {
+        "byPr": 60639,
+        "byAuthor": "webjunkie",
+        "ofPr": 58687,
+        "ofAuthor": "out-of-corpus",
+        "lines": 1541
+      },
+      {
+        "byPr": 71616,
+        "byAuthor": "cvolzer3",
+        "ofPr": 66101,
+        "ofAuthor": "cvolzer3",
+        "lines": 1529
+      },
+      {
+        "byPr": 65273,
+        "byAuthor": "eli-r-ph",
+        "ofPr": 61514,
+        "ofAuthor": "eli-r-ph",
+        "lines": 1529
+      },
+      {
+        "byPr": 69024,
+        "byAuthor": "fercgomes",
+        "ofPr": 59304,
+        "ofAuthor": "fercgomes",
+        "lines": 1492
+      },
+      {
+        "byPr": 64569,
+        "byAuthor": "mariusandra",
+        "ofPr": 61781,
+        "ofAuthor": "mariusandra",
+        "lines": 1443
+      },
+      {
+        "byPr": 61059,
+        "byAuthor": "richardsolomou",
+        "ofPr": 58568,
+        "ofAuthor": "rubychilds",
+        "lines": 1427
+      },
+      {
+        "byPr": 58857,
+        "byAuthor": "robbie-c",
+        "ofPr": 58665,
+        "ofAuthor": "robbie-c",
+        "lines": 1426
+      },
+      {
+        "byPr": 63292,
+        "byAuthor": "mariusandra",
+        "ofPr": 58949,
+        "ofAuthor": "robbie-c",
+        "lines": 1410
+      },
+      {
+        "byPr": 72746,
+        "byAuthor": "matheus-vb",
+        "ofPr": 54202,
+        "ofAuthor": "matheus-vb",
+        "lines": 1363
+      },
+      {
+        "byPr": 65499,
+        "byAuthor": "robbie-c",
+        "ofPr": 58748,
+        "ofAuthor": "robbie-c",
+        "lines": 1320
+      },
+      {
+        "byPr": 58949,
+        "byAuthor": "robbie-c",
+        "ofPr": 58857,
+        "ofAuthor": "robbie-c",
+        "lines": 1300
+      },
+      {
+        "byPr": 73919,
+        "byAuthor": "benjackwhite",
+        "ofPr": 65838,
+        "ofAuthor": "daniloc",
+        "lines": 1221
+      },
+      {
+        "byPr": 73919,
+        "byAuthor": "benjackwhite",
+        "ofPr": 65693,
+        "ofAuthor": "dmarticus",
+        "lines": 1216
+      },
+      {
+        "byPr": 72023,
+        "byAuthor": "Gilbert09",
+        "ofPr": 65817,
+        "ofAuthor": "Gilbert09",
+        "lines": 1161
+      },
+      {
+        "byPr": 73919,
+        "byAuthor": "benjackwhite",
+        "ofPr": 65343,
+        "ofAuthor": "dmarticus",
+        "lines": 1156
+      },
+      {
+        "byPr": 67764,
+        "byAuthor": "webjunkie",
+        "ofPr": 65727,
+        "ofAuthor": "webjunkie",
+        "lines": 1152
+      },
+      {
+        "byPr": 68226,
+        "byAuthor": "robbie-c",
+        "ofPr": 58748,
+        "ofAuthor": "robbie-c",
+        "lines": 1147
+      },
+      {
+        "byPr": 69402,
+        "byAuthor": "dmarticus",
+        "ofPr": 63988,
+        "ofAuthor": "benjackwhite",
+        "lines": 1101
+      },
+      {
+        "byPr": 58618,
+        "byAuthor": "tatoalo",
+        "ofPr": 58543,
+        "ofAuthor": "tatoalo",
+        "lines": 1095
+      },
+      {
+        "byPr": 67259,
+        "byAuthor": "thmsobrmlr",
+        "ofPr": 60771,
+        "ofAuthor": "robbie-c",
+        "lines": 1082
+      },
+      {
+        "byPr": 65677,
+        "byAuthor": "rafaeelaudibert",
+        "ofPr": 60677,
+        "ofAuthor": "pauldambra",
+        "lines": 1068
+      },
+      {
+        "byPr": 73919,
+        "byAuthor": "benjackwhite",
+        "ofPr": 72054,
+        "ofAuthor": "Piccirello",
+        "lines": 1060
+      },
+      {
+        "byPr": 68226,
+        "byAuthor": "robbie-c",
+        "ofPr": 63292,
+        "ofAuthor": "mariusandra",
+        "lines": 1060
+      },
+      {
+        "byPr": 65978,
+        "byAuthor": "benjackwhite",
+        "ofPr": 64453,
+        "ofAuthor": "dmarticus",
+        "lines": 1037
+      },
+      {
+        "byPr": 61059,
+        "byAuthor": "richardsolomou",
+        "ofPr": 58490,
+        "ofAuthor": "dustinbyrne",
+        "lines": 1036
+      },
+      {
+        "byPr": 72954,
+        "byAuthor": "luke-belton",
+        "ofPr": 66053,
+        "ofAuthor": "luke-belton",
+        "lines": 1035
+      },
+      {
+        "byPr": 65535,
+        "byAuthor": "joshsny",
+        "ofPr": 65402,
+        "ofAuthor": "veryayskiy",
+        "lines": 1026
+      },
+      {
+        "byPr": 65817,
+        "byAuthor": "Gilbert09",
+        "ofPr": 56006,
+        "ofAuthor": "estefaniarabadan",
+        "lines": 1013
+      },
+      {
+        "byPr": 73919,
+        "byAuthor": "benjackwhite",
+        "ofPr": 70582,
+        "ofAuthor": "dmarticus",
+        "lines": 994
+      },
+      {
+        "byPr": 65968,
+        "byAuthor": "nickbest-ph",
+        "ofPr": 57038,
+        "ofAuthor": "nickbest-ph",
+        "lines": 940
+      },
+      {
+        "byPr": 68465,
+        "byAuthor": "matheus-vb",
+        "ofPr": 66903,
+        "ofAuthor": "matheus-vb",
+        "lines": 912
+      },
+      {
+        "byPr": 64351,
+        "byAuthor": "rnegron",
+        "ofPr": 64027,
+        "ofAuthor": "rnegron",
+        "lines": 910
+      },
+      {
+        "byPr": 73919,
+        "byAuthor": "benjackwhite",
+        "ofPr": 61937,
+        "ofAuthor": "daniloc",
+        "lines": 904
+      },
+      {
+        "byPr": 73919,
+        "byAuthor": "benjackwhite",
+        "ofPr": 66211,
+        "ofAuthor": "daniloc",
+        "lines": 869
+      },
+      {
+        "byPr": 72669,
+        "byAuthor": "Gilbert09",
+        "ofPr": 71460,
+        "ofAuthor": "mariusandra",
+        "lines": 860
+      },
+      {
+        "byPr": 59368,
+        "byAuthor": "joshsny",
+        "ofPr": 55266,
+        "ofAuthor": "joshsny",
+        "lines": 839
+      },
+      {
+        "byPr": 58568,
+        "byAuthor": "rubychilds",
+        "ofPr": 58488,
+        "ofAuthor": "richardsolomou",
+        "lines": 835
+      },
+      {
+        "byPr": 71915,
+        "byAuthor": "Gilbert09",
+        "ofPr": 65817,
+        "ofAuthor": "Gilbert09",
+        "lines": 833
+      },
+      {
+        "byPr": 61059,
+        "byAuthor": "richardsolomou",
+        "ofPr": 58488,
+        "ofAuthor": "richardsolomou",
+        "lines": 823
+      },
+      {
+        "byPr": 59628,
+        "byAuthor": "robbie-c",
+        "ofPr": 58949,
+        "ofAuthor": "robbie-c",
+        "lines": 816
+      },
+      {
+        "byPr": 73325,
+        "byAuthor": "rafaeelaudibert",
+        "ofPr": 72465,
+        "ofAuthor": "rafaeelaudibert",
+        "lines": 811
+      },
+      {
+        "byPr": 70017,
+        "byAuthor": "Gilbert09",
+        "ofPr": 69621,
+        "ofAuthor": "Gilbert09",
+        "lines": 809
+      },
+      {
+        "byPr": 65817,
+        "byAuthor": "Gilbert09",
+        "ofPr": 56652,
+        "ofAuthor": "Gilbert09",
+        "lines": 809
+      },
+      {
+        "byPr": 69404,
+        "byAuthor": "rorylshanks",
+        "ofPr": 63191,
+        "ofAuthor": "robbie-c",
+        "lines": 801
+      },
+      {
+        "byPr": 65273,
+        "byAuthor": "eli-r-ph",
+        "ofPr": 62252,
+        "ofAuthor": "eli-r-ph",
+        "lines": 775
+      },
+      {
+        "byPr": 67465,
+        "byAuthor": "andrewm4894",
+        "ofPr": 57759,
+        "ofAuthor": "andrewm4894",
+        "lines": 771
+      },
+      {
+        "byPr": 73919,
+        "byAuthor": "benjackwhite",
+        "ofPr": 64812,
+        "ofAuthor": "benjackwhite",
+        "lines": 758
+      },
+      {
+        "byPr": 68243,
+        "byAuthor": "matheus-vb",
+        "ofPr": 61317,
+        "ofAuthor": "matheus-vb",
+        "lines": 758
+      },
+      {
+        "byPr": 58926,
+        "byAuthor": "lucasheriques",
+        "ofPr": 58291,
+        "ofAuthor": "lucasheriques",
+        "lines": 758
+      },
+      {
+        "byPr": 67117,
+        "byAuthor": "rnegron",
+        "ofPr": 72669,
+        "ofAuthor": "Gilbert09",
+        "lines": 756
+      },
+      {
+        "byPr": 70040,
+        "byAuthor": "Gilbert09",
+        "ofPr": 69624,
+        "ofAuthor": "Gilbert09",
+        "lines": 748
+      },
+      {
+        "byPr": 65481,
+        "byAuthor": "benjackwhite",
+        "ofPr": 63988,
+        "ofAuthor": "benjackwhite",
+        "lines": 748
+      },
+      {
+        "byPr": 73919,
+        "byAuthor": "benjackwhite",
+        "ofPr": 64453,
+        "ofAuthor": "dmarticus",
+        "lines": 745
+      },
+      {
+        "byPr": 73919,
+        "byAuthor": "benjackwhite",
+        "ofPr": 66161,
+        "ofAuthor": "benjackwhite",
+        "lines": 721
+      },
+      {
+        "byPr": 70015,
+        "byAuthor": "mariusandra",
+        "ofPr": 63257,
+        "ofAuthor": "mariusandra",
+        "lines": 717
+      },
+      {
+        "byPr": 65817,
+        "byAuthor": "Gilbert09",
+        "ofPr": 60439,
+        "ofAuthor": "Gilbert09",
+        "lines": 707
+      },
+      {
+        "byPr": 72234,
+        "byAuthor": "Gilbert09",
+        "ofPr": 62653,
+        "ofAuthor": "Gilbert09",
+        "lines": 702
+      },
+      {
+        "byPr": 60972,
+        "byAuthor": "dmarchuk",
+        "ofPr": 59546,
+        "ofAuthor": "nickbest-ph",
+        "lines": 694
+      },
+      {
+        "byPr": 71939,
+        "byAuthor": "jose-sequeira",
+        "ofPr": 61460,
+        "ofAuthor": "nickbest-ph",
+        "lines": 688
       }
     ],
     "authorPairs": [
       {
-        "pair": "fixture-grace→fixture-ada",
-        "lines": 340
+        "pair": "out-of-corpus→webjunkie",
+        "lines": 29261
       },
       {
-        "pair": "fixture-alan→fixture-ada",
-        "lines": 120
+        "pair": "out-of-corpus→Gilbert09",
+        "lines": 9507
       },
       {
-        "pair": "fixture-edsger→fixture-grace",
-        "lines": 85
+        "pair": "benjackwhite→dmarticus",
+        "lines": 8961
+      },
+      {
+        "pair": "webjunkie→rnegron",
+        "lines": 8070
+      },
+      {
+        "pair": "Gilbert09→out-of-corpus",
+        "lines": 7568
+      },
+      {
+        "pair": "webjunkie→out-of-corpus",
+        "lines": 6706
+      },
+      {
+        "pair": "benjackwhite→daniloc",
+        "lines": 6513
+      },
+      {
+        "pair": "oliverb123→skoob13",
+        "lines": 5669
+      },
+      {
+        "pair": "richardsolomou→matheus-vb",
+        "lines": 4778
+      },
+      {
+        "pair": "rnegron→webjunkie",
+        "lines": 4725
+      },
+      {
+        "pair": "mariusandra→robbie-c",
+        "lines": 3889
+      },
+      {
+        "pair": "robbie-c→mariusandra",
+        "lines": 3282
+      },
+      {
+        "pair": "Gilbert09→danielcarletti",
+        "lines": 3075
+      },
+      {
+        "pair": "robbie-c→TueHaulund",
+        "lines": 2837
+      },
+      {
+        "pair": "z0br0wn→nickbest-ph",
+        "lines": 2677
+      },
+      {
+        "pair": "Gilbert09→estefaniarabadan",
+        "lines": 2497
+      },
+      {
+        "pair": "TueHaulund→fasyy612",
+        "lines": 2380
+      },
+      {
+        "pair": "benjackwhite→Aidan945",
+        "lines": 2266
+      },
+      {
+        "pair": "dmarticus→benjackwhite",
+        "lines": 2210
+      },
+      {
+        "pair": "Gilbert09→MarconLP",
+        "lines": 2161
+      },
+      {
+        "pair": "rafaeelaudibert→pauldambra",
+        "lines": 2046
+      },
+      {
+        "pair": "jose-sequeira→pl",
+        "lines": 2010
+      },
+      {
+        "pair": "sampennington→thmsobrmlr",
+        "lines": 1989
+      },
+      {
+        "pair": "Gilbert09→EDsCODE",
+        "lines": 1960
+      },
+      {
+        "pair": "rnegron→mariusandra",
+        "lines": 1724
+      },
+      {
+        "pair": "benjackwhite→Piccirello",
+        "lines": 1557
+      },
+      {
+        "pair": "richardsolomou→rubychilds",
+        "lines": 1427
+      },
+      {
+        "pair": "thmsobrmlr→robbie-c",
+        "lines": 1182
+      },
+      {
+        "pair": "carlos-marchal-ph→Radu-Raicea",
+        "lines": 1145
+      },
+      {
+        "pair": "pauldambra→adamleithp",
+        "lines": 1127
+      },
+      {
+        "pair": "Radu-Raicea→carlos-marchal-ph",
+        "lines": 1126
+      },
+      {
+        "pair": "gesh→thmsobrmlr",
+        "lines": 1123
+      },
+      {
+        "pair": "TueHaulund→pauldambra",
+        "lines": 1095
+      },
+      {
+        "pair": "Gilbert09→mariusandra",
+        "lines": 1046
+      },
+      {
+        "pair": "benben→EDsCODE",
+        "lines": 1042
+      },
+      {
+        "pair": "richardsolomou→dustinbyrne",
+        "lines": 1036
+      },
+      {
+        "pair": "joshsny→veryayskiy",
+        "lines": 1026
+      },
+      {
+        "pair": "Gilbert09→webjunkie",
+        "lines": 986
+      },
+      {
+        "pair": "rafaeelaudibert→MattBro",
+        "lines": 973
+      },
+      {
+        "pair": "danielcarletti→Gilbert09",
+        "lines": 945
+      },
+      {
+        "pair": "skoob13→joshsny",
+        "lines": 902
+      },
+      {
+        "pair": "daniloc→benjackwhite",
+        "lines": 865
+      },
+      {
+        "pair": "rorylshanks→robbie-c",
+        "lines": 864
+      },
+      {
+        "pair": "rubychilds→richardsolomou",
+        "lines": 859
+      },
+      {
+        "pair": "MattPua→vdekrijger",
+        "lines": 845
+      },
+      {
+        "pair": "jose-sequeira→nickbest-ph",
+        "lines": 789
+      },
+      {
+        "pair": "rnegron→Gilbert09",
+        "lines": 788
+      },
+      {
+        "pair": "rafaeelaudibert→fercgomes",
+        "lines": 770
+      },
+      {
+        "pair": "dmarchuk→nickbest-ph",
+        "lines": 725
+      },
+      {
+        "pair": "mariusandra→a-lider",
+        "lines": 672
+      },
+      {
+        "pair": "Twixes→k11kirky",
+        "lines": 664
+      },
+      {
+        "pair": "joshsny→Twixes",
+        "lines": 641
+      },
+      {
+        "pair": "ablaszkiewicz→benjackwhite",
+        "lines": 640
+      },
+      {
+        "pair": "Radu-Raicea→andrewm4894",
+        "lines": 637
+      },
+      {
+        "pair": "meikelmosby→benjackwhite",
+        "lines": 632
+      },
+      {
+        "pair": "rafaeelaudibert→arthurdedeus",
+        "lines": 623
+      },
+      {
+        "pair": "andrewm4894→Twixes",
+        "lines": 619
+      },
+      {
+        "pair": "rafaeelaudibert→sampennington",
+        "lines": 609
+      },
+      {
+        "pair": "aspicer→robbie-c",
+        "lines": 605
+      },
+      {
+        "pair": "TueHaulund→ksvat",
+        "lines": 590
+      },
+      {
+        "pair": "out-of-corpus→z0br0wn",
+        "lines": 587
+      },
+      {
+        "pair": "pauldambra→sampennington",
+        "lines": 581
+      },
+      {
+        "pair": "sampennington→gesh",
+        "lines": 580
+      },
+      {
+        "pair": "EDsCODE→estefaniarabadan",
+        "lines": 551
+      },
+      {
+        "pair": "webjunkie→rafaeelaudibert",
+        "lines": 541
+      },
+      {
+        "pair": "VojtechBartos→sortafreel",
+        "lines": 534
+      },
+      {
+        "pair": "gesh→sampennington",
+        "lines": 516
+      },
+      {
+        "pair": "hpouillot→cat-ph",
+        "lines": 493
+      },
+      {
+        "pair": "andehen→rodrigoi",
+        "lines": 490
+      },
+      {
+        "pair": "pauldambra→gantoine",
+        "lines": 489
+      },
+      {
+        "pair": "skoob13→charlesvien",
+        "lines": 483
+      },
+      {
+        "pair": "Radu-Raicea→richardsolomou",
+        "lines": 480
+      },
+      {
+        "pair": "k11kirky→tatoalo",
+        "lines": 467
+      },
+      {
+        "pair": "a-lider→georgemunyoro",
+        "lines": 465
+      },
+      {
+        "pair": "thiagosalvatore→Gilbert09",
+        "lines": 453
+      },
+      {
+        "pair": "pauldambra→thmsobrmlr",
+        "lines": 448
+      },
+      {
+        "pair": "yasen-posthog→webjunkie",
+        "lines": 444
+      },
+      {
+        "pair": "webjunkie→robbie-c",
+        "lines": 440
+      },
+      {
+        "pair": "dmarchuk→out-of-corpus",
+        "lines": 435
+      },
+      {
+        "pair": "webjunkie→pauldambra",
+        "lines": 425
+      },
+      {
+        "pair": "thmsobrmlr→pauldambra",
+        "lines": 424
+      },
+      {
+        "pair": "jonmcwest→frankh",
+        "lines": 418
+      },
+      {
+        "pair": "ablaszkiewicz→cat-ph",
+        "lines": 415
+      },
+      {
+        "pair": "thmsobrmlr→sampennington",
+        "lines": 413
+      },
+      {
+        "pair": "frankh→rubychilds",
+        "lines": 406
+      },
+      {
+        "pair": "out-of-corpus→benjackwhite",
+        "lines": 405
+      },
+      {
+        "pair": "arthurdedeus→frankh",
+        "lines": 404
+      },
+      {
+        "pair": "webjunkie→andrewm4894",
+        "lines": 403
+      },
+      {
+        "pair": "nickbest-ph→z0br0wn",
+        "lines": 400
+      },
+      {
+        "pair": "ksvat→TueHaulund",
+        "lines": 394
+      },
+      {
+        "pair": "sampennington→pauldambra",
+        "lines": 389
+      },
+      {
+        "pair": "rafaeelaudibert→a-lider",
+        "lines": 376
+      },
+      {
+        "pair": "meikelmosby→dmarchuk",
+        "lines": 372
+      },
+      {
+        "pair": "fasyy612→TueHaulund",
+        "lines": 362
+      },
+      {
+        "pair": "rafaeelaudibert→gesh",
+        "lines": 361
+      },
+      {
+        "pair": "meikelmosby→mariusandra",
+        "lines": 359
+      },
+      {
+        "pair": "Piccirello→fercgomes",
+        "lines": 358
+      },
+      {
+        "pair": "pauldambra→out-of-corpus",
+        "lines": 349
+      },
+      {
+        "pair": "ksvat→fasyy612",
+        "lines": 342
+      },
+      {
+        "pair": "Gilbert09→lricoy",
+        "lines": 339
       }
     ],
-    "selfIterationLines": 4210,
-    "totalEdges": 512
+    "selfIterationLines": 665354,
+    "totalEdges": 27332
   },
   "pulse": {
     "busiestDay": {
@@ -793,22 +1959,22 @@
       "merged": 874
     },
     "largestPr": {
-      "number": 30001,
-      "url": "https://github.com/PostHog/posthog/pull/30001",
-      "additions": 117000,
-      "deletions": 34000,
-      "title": "[FIXTURE] monster refactor"
+      "number": 64872,
+      "url": "https://github.com/PostHog/posthog/pull/64872",
+      "additions": 1177367,
+      "deletions": 341189,
+      "title": "chore(rbac): merge master and reuse shared AC helpers for hogql object deny set"
     },
     "medianHoursToMerge": 13.3,
     "longestOpenMerged": {
-      "number": 30002,
-      "url": "https://github.com/PostHog/posthog/pull/30002",
+      "number": 47825,
+      "url": "https://github.com/PostHog/posthog/pull/47825",
       "days": 119,
-      "title": "[FIXTURE] one-line docs fix, 119 days"
+      "title": "fix(onboarding): Update example posthog.capture call in python onboarding doc"
     },
     "topBot": {
-      "login": "posthog-bot",
-      "prsExcluded": 150
+      "login": "posthog",
+      "prsExcluded": 431
     }
   }
 }

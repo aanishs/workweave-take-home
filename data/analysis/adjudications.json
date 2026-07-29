@@ -1,0 +1,219 @@
+[
+ {
+  "login": "matheus-vb",
+  "prNumber": 61317,
+  "dimension": "reach",
+  "decision": "fixed",
+  "reason": "FIXED 3\u21922: 186-file implementation breadth conflated with deployed reach on an explicit pre-rollout MVP; verifier range 1-2, adverse reviewer concurred. Override in rating-overrides.json, applied at load."
+ },
+ {
+  "login": "rorylshanks",
+  "prNumber": 58762,
+  "dimension": "leverage",
+  "decision": "fixed",
+  "reason": "FIXED 2\u21921: contribution fully reverted (PR #59378, in its negativeEvidence); negative-evidence rule bars reusable-foundation credit for reverted work; verifier range 0-1, adverse reviewer concurred. Override in rating-overrides.json, applied at load."
+ },
+ {
+  "login": "webjunkie",
+  "prNumber": 68872,
+  "dimension": "riskReductionQuality",
+  "decision": "accepted",
+  "reason": "ACCEPTED \u2014 bounded adjudication. SCOPE: this entry mechanically verifies ONLY the claim classes listed under CHECKS; other textual claims in the justification are NOT adjudicated as facts here, and none can publish as fact unless it quote-matches corpus text (mechanical downgrade to inference otherwise). BASIS FOR ACCEPTANCE: the verifier's own verdict concedes the rating value is within/defensible range \u2014 the flag disputed the justification's basis, which the verifier could not see because the verifier packet omitted enrichment fields (process bug, logged). JUDGE'S FULL JUSTIFICATION: \"The PR drew extensive review and an approval, but its recorded check state is FAILURE, indicating unresolved or unclear landing friction.\" || CHECKS: checkState claim 'FAILURE' vs record 'FAILURE': MATCH; approval claim vs record: 4 APPROVED review(s) stored"
+ },
+ {
+  "login": "andrewm4894",
+  "prNumber": 54589,
+  "dimension": "riskReductionQuality",
+  "decision": "accepted",
+  "reason": "ACCEPTED \u2014 bounded adjudication. SCOPE: this entry mechanically verifies ONLY the claim classes listed under CHECKS; other textual claims in the justification are NOT adjudicated as facts here, and none can publish as fact unless it quote-matches corpus text (mechanical downgrade to inference otherwise). BASIS FOR ACCEPTANCE: the verifier's own verdict concedes the rating value is within/defensible range \u2014 the flag disputed the justification's basis, which the verifier could not see because the verifier packet omitted enrichment fields (process bug, logged). JUDGE'S FULL JUSTIFICATION: \"The supplied record explicitly reports \"checks: FAILURE,\" so the merge carries execution friction despite tests, reviews, and quota safeguards described in the PR.\" || CHECKS: checkState claim 'FAILURE' vs record 'FAILURE': MATCH"
+ },
+ {
+  "login": "jose-sequeira",
+  "prNumber": 58802,
+  "dimension": "riskReductionQuality",
+  "decision": "accepted",
+  "reason": "ACCEPTED \u2014 bounded adjudication. SCOPE: this entry mechanically verifies ONLY the claim classes listed under CHECKS; other textual claims in the justification are NOT adjudicated as facts here, and none can publish as fact unless it quote-matches corpus text (mechanical downgrade to inference otherwise). BASIS FOR ACCEPTANCE: the verifier's own verdict concedes the rating value is within/defensible range \u2014 the flag disputed the justification's basis, which the verifier could not see because the verifier packet omitted enrichment fields (process bug, logged). JUDGE'S FULL JUSTIFICATION: \"Checks were \"SUCCESS,\" an approving review said \"LGTM,\" and transport integration coverage accompanies guardrails against retry-driven batch loss.\" || CHECKS: checkState claim 'SUCCESS' vs record 'SUCCESS': MATCH; approval claim vs record: 1 APPROVED review(s) stored"
+ },
+ {
+  "login": "sortafreel",
+  "prNumber": 64651,
+  "dimension": "riskReductionQuality",
+  "decision": "accepted",
+  "reason": "ACCEPTED \u2014 bounded adjudication. SCOPE: this entry mechanically verifies ONLY the claim classes listed under CHECKS; other textual claims in the justification are NOT adjudicated as facts here, and none can publish as fact unless it quote-matches corpus text (mechanical downgrade to inference otherwise). BASIS FOR ACCEPTANCE: the verifier's own verdict concedes the rating value is within/defensible range \u2014 the flag disputed the justification's basis, which the verifier could not see because the verifier packet omitted enrichment fields (process bug, logged). JUDGE'S FULL JUSTIFICATION: \"\u201cchecks: SUCCESS,\u201d 94 reviews, 65 review threads, and a separate validation agent provide unusually strong execution and explicit false-positive guardrails.\" || CHECKS: checkState claim 'SUCCESS' vs record 'SUCCESS': MATCH; '94 review(s/threads)' vs record reviews=94, threads=65: MATCH; '65 review(s/threads)' vs record reviews=94, threads=65: MATCH"
+ },
+ {
+  "login": "sortafreel",
+  "prNumber": 56241,
+  "dimension": "riskReductionQuality",
+  "decision": "accepted",
+  "reason": "ACCEPTED \u2014 bounded adjudication. SCOPE: this entry mechanically verifies ONLY the claim classes listed under CHECKS; other textual claims in the justification are NOT adjudicated as facts here, and none can publish as fact unless it quote-matches corpus text (mechanical downgrade to inference otherwise). BASIS FOR ACCEPTANCE: the verifier's own verdict concedes the rating value is within/defensible range \u2014 the flag disputed the justification's basis, which the verifier could not see because the verifier packet omitted enrichment fields (process bug, logged). JUDGE'S FULL JUSTIFICATION: \"\u201cchecks: SUCCESS,\u201d dedicated helper and system-table tests, and eviction of orphan rows actively guard cache consistency while avoiding the API cap.\" || CHECKS: checkState claim 'SUCCESS' vs record 'SUCCESS': MATCH"
+ },
+ {
+  "login": "mariusandra",
+  "prNumber": 61781,
+  "dimension": "riskReductionQuality",
+  "decision": "accepted",
+  "reason": "ACCEPTED \u2014 bounded adjudication. SCOPE: this entry mechanically verifies ONLY the claim classes listed under CHECKS; other textual claims in the justification are NOT adjudicated as facts here, and none can publish as fact unless it quote-matches corpus text (mechanical downgrade to inference otherwise). BASIS FOR ACCEPTANCE: the verifier's own verdict concedes the rating value is within/defensible range \u2014 the flag disputed the justification's basis, which the verifier could not see because the verifier packet omitted enrichment fields (process bug, logged). JUDGE'S FULL JUSTIFICATION: \"Checks succeeded, two reviewers approved, tests are represented in the file sample, and rollout was gated by a flag, although one approval called it a research preview or experimental rewrite.\" || CHECKS: checkState claim 'SUCCESS' vs record 'SUCCESS': MATCH; approval claim vs record: 2 APPROVED review(s) stored"
+ },
+ {
+  "login": "mariusandra",
+  "prNumber": 63257,
+  "dimension": "riskReductionQuality",
+  "decision": "accepted",
+  "reason": "ACCEPTED \u2014 bounded adjudication. SCOPE: this entry mechanically verifies ONLY the claim classes listed under CHECKS; other textual claims in the justification are NOT adjudicated as facts here, and none can publish as fact unless it quote-matches corpus text (mechanical downgrade to inference otherwise). BASIS FOR ACCEPTANCE: the verifier's own verdict concedes the rating value is within/defensible range \u2014 the flag disputed the justification's basis, which the verifier could not see because the verifier packet omitted enrichment fields (process bug, logged). JUDGE'S FULL JUSTIFICATION: \"Checks succeeded, the PR was approved, test files cover notebook, diff, collaboration, and discussion behavior, and the change explicitly addresses silent conversion loss and discarded conflict text.\" || CHECKS: checkState claim 'SUCCESS' vs record 'SUCCESS': MATCH; approval claim vs record: 1 APPROVED review(s) stored"
+ },
+ {
+  "login": "tomasfarias",
+  "prNumber": 69690,
+  "dimension": "riskReductionQuality",
+  "decision": "accepted",
+  "reason": "ACCEPTED \u2014 bounded adjudication. SCOPE: this entry mechanically verifies ONLY the claim classes listed under CHECKS; other textual claims in the justification are NOT adjudicated as facts here, and none can publish as fact unless it quote-matches corpus text (mechanical downgrade to inference otherwise). BASIS FOR ACCEPTANCE: the verifier's own verdict concedes the rating value is within/defensible range \u2014 the flag disputed the justification's basis, which the verifier could not see because the verifier packet omitted enrichment fields (process bug, logged). JUDGE'S FULL JUSTIFICATION: \"The large cross-layer change passed checks and includes model, API, Redshift utility, and role-assumption activity tests, with no explicit negative follow-up evidence.\" || CHECKS: checkState claim 'SUCCESS' vs record 'SUCCESS': MATCH"
+ },
+ {
+  "login": "tomasfarias",
+  "prNumber": 56776,
+  "dimension": "riskReductionQuality",
+  "decision": "accepted",
+  "reason": "ACCEPTED \u2014 bounded adjudication. SCOPE: this entry mechanically verifies ONLY the claim classes listed under CHECKS; other textual claims in the justification are NOT adjudicated as facts here, and none can publish as fact unless it quote-matches corpus text (mechanical downgrade to inference otherwise). BASIS FOR ACCEPTANCE: the verifier's own verdict concedes the rating value is within/defensible range \u2014 the flag disputed the justification's basis, which the verifier could not see because the verifier packet omitted enrichment fields (process bug, logged). JUDGE'S FULL JUSTIFICATION: \"Checks succeeded and dedicated activity and workflow tests landed, although the user-facing API was explicitly deferred to a follow-up PR.\" || CHECKS: checkState claim 'SUCCESS' vs record 'SUCCESS': MATCH"
+ },
+ {
+  "login": "tomasfarias",
+  "prNumber": 58110,
+  "dimension": "riskReductionQuality",
+  "decision": "accepted",
+  "reason": "ACCEPTED \u2014 bounded adjudication. SCOPE: this entry mechanically verifies ONLY the claim classes listed under CHECKS; other textual claims in the justification are NOT adjudicated as facts here, and none can publish as fact unless it quote-matches corpus text (mechanical downgrade to inference otherwise). BASIS FOR ACCEPTANCE: the verifier's own verdict concedes the rating value is within/defensible range \u2014 the flag disputed the justification's basis, which the verifier could not see because the verifier packet omitted enrichment fields (process bug, logged). JUDGE'S FULL JUSTIFICATION: \"The implementation passed checks and includes dedicated API tests plus explicit request typing, with no documented revert or corrective follow-up.\" || CHECKS: checkState claim 'SUCCESS' vs record 'SUCCESS': MATCH"
+ },
+ {
+  "login": "daniloc",
+  "prNumber": 69107,
+  "dimension": "riskReductionQuality",
+  "decision": "accepted",
+  "reason": "ACCEPTED \u2014 bounded adjudication. SCOPE: this entry mechanically verifies ONLY the claim classes listed under CHECKS; other textual claims in the justification are NOT adjudicated as facts here, and none can publish as fact unless it quote-matches corpus text (mechanical downgrade to inference otherwise). BASIS FOR ACCEPTANCE: the verifier's own verdict concedes the rating value is within/defensible range \u2014 the flag disputed the justification's basis, which the verifier could not see because the verifier packet omitted enrichment fields (process bug, logged). JUDGE'S FULL JUSTIFICATION: \"Successful checks, approval, fail-closed behavior, scoped SQL authorization, boot assertions, and freshness tests collectively add explicit guardrails with no cited revert or hotfix.\" || CHECKS: checkState claim 'SUCCESS' vs record 'SUCCESS': MATCH; approval claim vs record: 1 APPROVED review(s) stored"
+ },
+ {
+  "login": "daniloc",
+  "prNumber": 61292,
+  "dimension": "riskReductionQuality",
+  "decision": "accepted",
+  "reason": "ACCEPTED \u2014 bounded adjudication. SCOPE: this entry mechanically verifies ONLY the claim classes listed under CHECKS; other textual claims in the justification are NOT adjudicated as facts here, and none can publish as fact unless it quote-matches corpus text (mechanical downgrade to inference otherwise). BASIS FOR ACCEPTANCE: the verifier's own verdict concedes the rating value is within/defensible range \u2014 the flag disputed the justification's basis, which the verifier could not see because the verifier packet omitted enrichment fields (process bug, logged). JUDGE'S FULL JUSTIFICATION: \"The PR drew approval and includes test-file changes, but its recorded check state is \"FAILURE,\" leaving landing quality materially uncertain despite no cited revert.\" || CHECKS: checkState claim 'FAILURE' vs record 'FAILURE': MATCH; approval claim vs record: 1 APPROVED review(s) stored"
+ },
+ {
+  "login": "daniloc",
+  "prNumber": 64385,
+  "dimension": "riskReductionQuality",
+  "decision": "accepted",
+  "reason": "ACCEPTED \u2014 bounded adjudication. SCOPE: this entry mechanically verifies ONLY the claim classes listed under CHECKS; other textual claims in the justification are NOT adjudicated as facts here, and none can publish as fact unless it quote-matches corpus text (mechanical downgrade to inference otherwise). BASIS FOR ACCEPTANCE: the verifier's own verdict concedes the rating value is within/defensible range \u2014 the flag disputed the justification's basis, which the verifier could not see because the verifier packet omitted enrichment fields (process bug, logged). JUDGE'S FULL JUSTIFICATION: \"Successful checks, final approval after 24 reviews, packaging tests, skill-scoped credentials, and cited \"zip-bomb defenses\" and bounded reads show both execution scrutiny and active guardrails.\" || CHECKS: checkState claim 'SUCCESS' vs record 'SUCCESS': MATCH; '24 review(s/threads)' vs record reviews=24, threads=11: MATCH; approval claim vs record: 1 APPROVED review(s) stored"
+ },
+ {
+  "login": "charlesvien",
+  "prNumber": 62067,
+  "dimension": "riskReductionQuality",
+  "decision": "accepted",
+  "reason": "ACCEPTED \u2014 bounded adjudication. SCOPE: this entry mechanically verifies ONLY the claim classes listed under CHECKS; other textual claims in the justification are NOT adjudicated as facts here, and none can publish as fact unless it quote-matches corpus text (mechanical downgrade to inference otherwise). BASIS FOR ACCEPTANCE: the verifier's own verdict concedes the rating value is within/defensible range \u2014 the flag disputed the justification's basis, which the verifier could not see because the verifier packet omitted enrichment fields (process bug, logged). JUDGE'S FULL JUSTIFICATION: \"The change isolates streams from \"web-app deploy churn,\" landed with successful checks, dedicated CI/CD and security workflows, and an approving supply-chain security review.\" || CHECKS: checkState claim 'SUCCESS' vs record 'SUCCESS': MATCH; approval claim vs record: 3 APPROVED review(s) stored"
+ },
+ {
+  "login": "pauldambra",
+  "prNumber": 57372,
+  "dimension": "riskReductionQuality",
+  "decision": "accepted",
+  "reason": "ACCEPTED \u2014 bounded adjudication. SCOPE: this entry mechanically verifies ONLY the claim classes listed under CHECKS; other textual claims in the justification are NOT adjudicated as facts here, and none can publish as fact unless it quote-matches corpus text (mechanical downgrade to inference otherwise). BASIS FOR ACCEPTANCE: the verifier's own verdict concedes the rating value is within/defensible range \u2014 the flag disputed the justification's basis, which the verifier could not see because the verifier packet omitted enrichment fields (process bug, logged). JUDGE'S FULL JUSTIFICATION: \"Backend and evaluator tests are present, but the recorded check state is FAILURE and 22 review threads indicate substantial landing friction or unresolved uncertainty.\" || CHECKS: checkState claim 'FAILURE' vs record 'FAILURE': MATCH; '22 review(s/threads)' vs record reviews=33, threads=22: MATCH"
+ },
+ {
+  "login": "robbie-c",
+  "prNumber": 58748,
+  "dimension": "riskReductionQuality",
+  "decision": "accepted",
+  "reason": "ACCEPTED \u2014 bounded adjudication. SCOPE: this entry mechanically verifies ONLY the claim classes listed under CHECKS; other textual claims in the justification are NOT adjudicated as facts here, and none can publish as fact unless it quote-matches corpus text (mechanical downgrade to inference otherwise). BASIS FOR ACCEPTANCE: the verifier's own verdict concedes the rating value is within/defensible range \u2014 the flag disputed the justification's basis, which the verifier could not see because the verifier packet omitted enrichment fields (process bug, logged). JUDGE'S FULL JUSTIFICATION: \"The record shows \"checks: SUCCESS\" and an approving review after three review threads.\" || CHECKS: checkState claim 'SUCCESS' vs record 'SUCCESS': MATCH; approval claim vs record: 1 APPROVED review(s) stored"
+ },
+ {
+  "login": "sampennington",
+  "prNumber": 60130,
+  "dimension": "riskReductionQuality",
+  "decision": "accepted",
+  "reason": "ACCEPTED \u2014 bounded adjudication. SCOPE: this entry mechanically verifies ONLY the claim classes listed under CHECKS; other textual claims in the justification are NOT adjudicated as facts here, and none can publish as fact unless it quote-matches corpus text (mechanical downgrade to inference otherwise). BASIS FOR ACCEPTANCE: the verifier's own verdict concedes the rating value is within/defensible range \u2014 the flag disputed the justification's basis, which the verifier could not see because the verifier packet omitted enrichment fields (process bug, logged). JUDGE'S FULL JUSTIFICATION: \"Checks succeeded and dedicated component and transform tests landed; review described two pre-merge fixes but no revert or follow-up failure is recorded.\" || CHECKS: checkState claim 'SUCCESS' ('Checks succeeded\u2026'; the word 'failure' appears only in the negation 'no follow-up failure is recorded') vs record 'SUCCESS': MATCH"
+ },
+ {
+  "login": "lricoy",
+  "prNumber": 59075,
+  "dimension": "riskReductionQuality",
+  "decision": "accepted",
+  "reason": "ACCEPTED \u2014 bounded adjudication. SCOPE: this entry mechanically verifies ONLY the claim classes listed under CHECKS; other textual claims in the justification are NOT adjudicated as facts here, and none can publish as fact unless it quote-matches corpus text (mechanical downgrade to inference otherwise). BASIS FOR ACCEPTANCE: the verifier's own verdict concedes the rating value is within/defensible range \u2014 the flag disputed the justification's basis, which the verifier could not see because the verifier packet omitted enrichment fields (process bug, logged). JUDGE'S FULL JUSTIFICATION: \"The record explicitly reports \"checks: FAILURE\" despite multiple reviews and no cited revert, making execution quality unclear.\" || CHECKS: checkState claim 'FAILURE' vs record 'FAILURE': MATCH"
+ },
+ {
+  "login": "lricoy",
+  "prNumber": 59665,
+  "dimension": "riskReductionQuality",
+  "decision": "accepted",
+  "reason": "ACCEPTED \u2014 bounded adjudication. SCOPE: this entry mechanically verifies ONLY the claim classes listed under CHECKS; other textual claims in the justification are NOT adjudicated as facts here, and none can publish as fact unless it quote-matches corpus text (mechanical downgrade to inference otherwise). BASIS FOR ACCEPTANCE: the verifier's own verdict concedes the rating value is within/defensible range \u2014 the flag disputed the justification's basis, which the verifier could not see because the verifier packet omitted enrichment fields (process bug, logged). JUDGE'S FULL JUSTIFICATION: \"Although the record says \"checks: SUCCESS\" and shows two approvals, it also explicitly says \"Gates denied\" for migrations, size and complexity and notes substantive concerns.\" || CHECKS: checkState claim 'SUCCESS' vs record 'SUCCESS': MATCH; approval claim vs record: 4 APPROVED review(s) stored"
+ },
+ {
+  "login": "lricoy",
+  "prNumber": 59713,
+  "dimension": "riskReductionQuality",
+  "decision": "accepted",
+  "reason": "ACCEPTED \u2014 bounded adjudication. SCOPE: this entry mechanically verifies ONLY the claim classes listed under CHECKS; other textual claims in the justification are NOT adjudicated as facts here, and none can publish as fact unless it quote-matches corpus text (mechanical downgrade to inference otherwise). BASIS FOR ACCEPTANCE: the verifier's own verdict concedes the rating value is within/defensible range \u2014 the flag disputed the justification's basis, which the verifier could not see because the verifier packet omitted enrichment fields (process bug, logged). JUDGE'S FULL JUSTIFICATION: \"The record reports \"checks: SUCCESS,\" two approvals including ClickHouse review, test-related files, and no explicit revert or follow-up reference.\" || CHECKS: checkState claim 'SUCCESS' vs record 'SUCCESS': MATCH; approval claim vs record: 3 APPROVED review(s) stored"
+ },
+ {
+  "login": "danielcarletti",
+  "prNumber": 57698,
+  "dimension": "riskReductionQuality",
+  "decision": "accepted",
+  "reason": "ACCEPTED \u2014 bounded adjudication. SCOPE: this entry mechanically verifies ONLY the claim classes listed under CHECKS; other textual claims in the justification are NOT adjudicated as facts here, and none can publish as fact unless it quote-matches corpus text (mechanical downgrade to inference otherwise). BASIS FOR ACCEPTANCE: the verifier's own verdict concedes the rating value is within/defensible range \u2014 the flag disputed the justification's basis, which the verifier could not see because the verifier packet omitted enrichment fields (process bug, logged). JUDGE'S FULL JUSTIFICATION: \"Checks were \"SUCCESS,\" but a review was \"CHANGES_REQUESTED\" because \"the lack of incrementalfield param will be breaking incremental syncs,\" demonstrating material landing friction.\" || CHECKS: checkState claim 'SUCCESS' vs record 'SUCCESS': MATCH"
+ },
+ {
+  "login": "danielcarletti",
+  "prNumber": 60155,
+  "dimension": "riskReductionQuality",
+  "decision": "accepted",
+  "reason": "ACCEPTED \u2014 bounded adjudication. SCOPE: this entry mechanically verifies ONLY the claim classes listed under CHECKS; other textual claims in the justification are NOT adjudicated as facts here, and none can publish as fact unless it quote-matches corpus text (mechanical downgrade to inference otherwise). BASIS FOR ACCEPTANCE: the verifier's own verdict concedes the rating value is within/defensible range \u2014 the flag disputed the justification's basis, which the verifier could not see because the verifier packet omitted enrichment fields (process bug, logged). JUDGE'S FULL JUSTIFICATION: \"Checks were \"SUCCESS,\" the PR received an \"APPROVED\" review, and source-specific test files are listed for four of the five enabled drivers.\" || CHECKS: checkState claim 'SUCCESS' vs record 'SUCCESS': MATCH; approval claim vs record: 1 APPROVED review(s) stored"
+ },
+ {
+  "login": "z0br0wn",
+  "prNumber": 56831,
+  "dimension": "riskReductionQuality",
+  "decision": "accepted",
+  "reason": "ACCEPTED \u2014 bounded adjudication. SCOPE: this entry mechanically verifies ONLY the claim classes listed under CHECKS; other textual claims in the justification are NOT adjudicated as facts here, and none can publish as fact unless it quote-matches corpus text (mechanical downgrade to inference otherwise). BASIS FOR ACCEPTANCE: the verifier's own verdict concedes the rating value is within/defensible range \u2014 the flag disputed the justification's basis, which the verifier could not see because the verifier packet omitted enrichment fields (process bug, logged). JUDGE'S FULL JUSTIFICATION: \"The PR had successful checks, two approvals, integration and k3s tests, and adds draining, buffering, and atomic assignment advancement to remove handoff footguns.\" || CHECKS: checkState claim 'SUCCESS' vs record 'SUCCESS': MATCH; approval claim vs record: 2 APPROVED review(s) stored"
+ },
+ {
+  "login": "z0br0wn",
+  "prNumber": 68716,
+  "dimension": "riskReductionQuality",
+  "decision": "accepted",
+  "reason": "ACCEPTED \u2014 bounded adjudication. SCOPE: this entry mechanically verifies ONLY the claim classes listed under CHECKS; other textual claims in the justification are NOT adjudicated as facts here, and none can publish as fact unless it quote-matches corpus text (mechanical downgrade to inference otherwise). BASIS FOR ACCEPTANCE: the verifier's own verdict concedes the rating value is within/defensible range \u2014 the flag disputed the justification's basis, which the verifier could not see because the verifier packet omitted enrichment fields (process bug, logged). JUDGE'S FULL JUSTIFICATION: \"Although one reviewer approved with \"Looks good to me,\" the recorded checks state is \"FAILURE,\" leaving execution quality and validation materially uncertain.\" || CHECKS: checkState claim 'FAILURE' vs record 'FAILURE': MATCH; approval claim vs record: 2 APPROVED review(s) stored"
+ },
+ {
+  "login": "z0br0wn",
+  "prNumber": 69029,
+  "dimension": "riskReductionQuality",
+  "decision": "accepted",
+  "reason": "ACCEPTED \u2014 bounded adjudication. SCOPE: this entry mechanically verifies ONLY the claim classes listed under CHECKS; other textual claims in the justification are NOT adjudicated as facts here, and none can publish as fact unless it quote-matches corpus text (mechanical downgrade to inference otherwise). BASIS FOR ACCEPTANCE: the verifier's own verdict concedes the rating value is within/defensible range \u2014 the flag disputed the justification's basis, which the verifier could not see because the verifier packet omitted enrichment fields (process bug, logged). JUDGE'S FULL JUSTIFICATION: \"Successful checks, two approvals, dedicated \"protocol_hardening\" tests, and explicit defenses against lease loss, stale acknowledgements, and crash-restart wedges show clean execution that actively reduces risk.\" || CHECKS: checkState claim 'SUCCESS' vs record 'SUCCESS': MATCH; approval claim vs record: 2 APPROVED review(s) stored"
+ },
+ {
+  "login": "meikelmosby",
+  "prNumber": 57512,
+  "dimension": "riskReductionQuality",
+  "decision": "accepted",
+  "reason": "ACCEPTED \u2014 bounded adjudication. SCOPE: this entry mechanically verifies ONLY the claim classes listed under CHECKS; other textual claims in the justification are NOT adjudicated as facts here, and none can publish as fact unless it quote-matches corpus text (mechanical downgrade to inference otherwise). BASIS FOR ACCEPTANCE: the verifier's own verdict concedes the rating value is within/defensible range \u2014 the flag disputed the justification's basis, which the verifier could not see because the verifier packet omitted enrichment fields (process bug, logged). JUDGE'S FULL JUSTIFICATION: \"The PR removes unnecessary writes from a production-hot read path, adds focused tests, passed checks, and received human approval.\" || CHECKS: checkState claim 'SUCCESS' vs record 'SUCCESS': MATCH; approval claim vs record: 1 APPROVED review(s) stored"
+ },
+ {
+  "login": "abhischekt",
+  "prNumber": 46846,
+  "dimension": "riskReductionQuality",
+  "decision": "accepted",
+  "reason": "ACCEPTED \u2014 bounded adjudication. SCOPE: this entry mechanically verifies ONLY the claim classes listed under CHECKS; other textual claims in the justification are NOT adjudicated as facts here, and none can publish as fact unless it quote-matches corpus text (mechanical downgrade to inference otherwise). BASIS FOR ACCEPTANCE: the verifier's own verdict concedes the rating value is within/defensible range \u2014 the flag disputed the justification's basis, which the verifier could not see because the verifier packet omitted enrichment fields (process bug, logged). JUDGE'S FULL JUSTIFICATION: \"The PR had successful checks, dedicated quota-limiting tests, substantial review iteration, and directly removes a stale-write footgun without an explicit revert or follow-up.\" || CHECKS: checkState claim 'SUCCESS' vs record 'SUCCESS': MATCH"
+ },
+ {
+  "login": "abhischekt",
+  "prNumber": 66974,
+  "dimension": "riskReductionQuality",
+  "decision": "accepted",
+  "reason": "ACCEPTED \u2014 bounded adjudication. SCOPE: this entry mechanically verifies ONLY the claim classes listed under CHECKS; other textual claims in the justification are NOT adjudicated as facts here, and none can publish as fact unless it quote-matches corpus text (mechanical downgrade to inference otherwise). BASIS FOR ACCEPTANCE: the verifier's own verdict concedes the rating value is within/defensible range \u2014 the flag disputed the justification's basis, which the verifier could not see because the verifier packet omitted enrichment fields (process bug, logged). JUDGE'S FULL JUSTIFICATION: \"Successful checks, extensive workflow and cache tests, continue-as-new paging, and \"SKIP overlap\" collectively provide explicit operational guardrails.\" || CHECKS: checkState claim 'SUCCESS' vs record 'SUCCESS': MATCH"
+ },
+ {
+  "login": "abhischekt",
+  "prNumber": 59023,
+  "dimension": "riskReductionQuality",
+  "decision": "accepted",
+  "reason": "ACCEPTED \u2014 bounded adjudication. SCOPE: this entry mechanically verifies ONLY the claim classes listed under CHECKS; other textual claims in the justification are NOT adjudicated as facts here, and none can publish as fact unless it quote-matches corpus text (mechanical downgrade to inference otherwise). BASIS FOR ACCEPTANCE: the verifier's own verdict concedes the rating value is within/defensible range \u2014 the flag disputed the justification's basis, which the verifier could not see because the verifier packet omitted enrichment fields (process bug, logged). JUDGE'S FULL JUSTIFICATION: \"Successful checks, dedicated billing-manager tests, two approvals, and receiver-verifiable signatures actively reduce a security footgun with no explicit negative follow-up.\" || CHECKS: checkState claim 'SUCCESS' vs record 'SUCCESS': MATCH; approval claim vs record: 2 APPROVED review(s) stored"
+ }
+]

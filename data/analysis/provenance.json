@@ -1,0 +1,61 @@
+{
+  "window": {
+    "cutoff": "2026-04-30T01:08:25Z",
+    "runStartedAt": "2026-07-29T01:08:25Z"
+  },
+  "counts": {
+    "preExclusionLocal": 11680,
+    "searchCount": 11680,
+    "analyzed": 10849,
+    "botPrsExcluded": 831,
+    "ghostPrs": 0
+  },
+  "reconciliationQuery": "repo:PostHog/posthog is:pr is:merged merged:2026-04-30T01:08:25Z..2026-07-29T01:08:25Z",
+  "exclusions": [
+    {
+      "login": "posthog",
+      "reason": "GitHub actor type Bot",
+      "prCount": 431
+    },
+    {
+      "login": "mendral-app",
+      "reason": "GitHub actor type Bot",
+      "prCount": 176
+    },
+    {
+      "login": "scheduled-actions-posthog",
+      "reason": "GitHub actor type Bot",
+      "prCount": 111
+    },
+    {
+      "login": "posthog-js-upgrader",
+      "reason": "GitHub actor type Bot",
+      "prCount": 83
+    },
+    {
+      "login": "inkeep",
+      "reason": "GitHub actor type Bot",
+      "prCount": 14
+    },
+    {
+      "login": "tests-posthog",
+      "reason": "GitHub actor type Bot",
+      "prCount": 9
+    },
+    {
+      "login": "dependabot",
+      "reason": "GitHub actor type Bot",
+      "prCount": 5
+    },
+    {
+      "login": "clickhouse-sync-posthog",
+      "reason": "GitHub actor type Bot",
+      "prCount": 1
+    },
+    {
+      "login": "renovate",
+      "reason": "GitHub actor type Bot",
+      "prCount": 1
+    }
+  ]
+}

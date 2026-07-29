@@ -24,6 +24,7 @@ import {
   TriageFile,
   VerifierReport,
 } from "./pipeline-schemas.js";
+import { loadDeepRatings } from "./load-deep.js";
 import { contributionScore, portfolioScore, rankPortfolios } from "./score.js";
 import rubric from "../rubric.json" with { type: "json" };
 
@@ -73,7 +74,7 @@ function main() {
   const corpus = new Set(prs.map((p) => p.number));
   const corpusText = new Map(prs.map((p) => [p.number, `${p.title}\n${p.body}`]));
   const ranked = RankedFile.parse(read("data/analysis/ranked.json"));
-  const deep = DeepRatingsFile.parse(read("data/analysis/deep-ratings.json"));
+  const deep = loadDeepRatings();
   const prov = Provenance.parse(read("data/analysis/provenance.json"));
   const triageCount = TriageFile.parse(read("data/analysis/triage.json")).results
     .length;
@@ -187,11 +188,54 @@ function main() {
   }
 
   // ---- corpus + fact checks over every rating ----
-  // Corpus = fetched PRs only; evidence must be a /pull/N URL for an in-corpus
-  // PR (an /issues/N URL cannot be verified against the PR corpus — adverse P1 #7).
+  // Evidence must resolve inside FETCHED DATA: the merged-PR corpus, or the rated
+  // contribution's own fetched linkedIssues / crossReferencedPrs / negativeEvidence
+  // records (Pass B enrichment). Anything else is treated as fabricated.
   const urlPr = (url: string): number | null => {
     const m = /^https:\/\/github\.com\/PostHog\/posthog\/pull\/(\d+)(?:[/#?].*)?$/.exec(url);
     return m ? Number(m[1]) : null;
+  };
+  const urlIssueOrPr = (url: string): number | null => {
+    const m =
+      /^https:\/\/github\.com\/PostHog\/posthog\/(?:pull|issues)\/(\d+)(?:[/#?].*)?$/.exec(url);
+    return m ? Number(m[1]) : null;
+  };
+  // per (login, ratedPr) → set of extra citable numbers from that PR's enrichment
+  const enrichedRaw = JSON.parse(readFileSync("data/analysis/enriched.json", "utf8")) as {
+    login: string;
+    contributions: {
+      prNumber: number | string;
+      linkedIssues?: { number?: number; url?: string }[];
+      crossReferencedPrs?: { number?: number; url?: string }[];
+      negativeEvidenceCandidates?: { url?: string }[];
+    }[];
+  }[];
+  const extraCitable = new Map<string, Set<number>>();
+  for (const cand of enrichedRaw) {
+    for (const con of cand.contributions) {
+      const key = `${cand.login}|${Number(con.prNumber)}`;
+      const s = new Set<number>();
+      for (const li of con.linkedIssues ?? []) {
+        if (li.number !== undefined) s.add(Number(li.number));
+        const n = li.url ? urlIssueOrPr(li.url) : null;
+        if (n !== null) s.add(n);
+      }
+      for (const xr of con.crossReferencedPrs ?? []) {
+        if (xr.number !== undefined) s.add(Number(xr.number));
+      }
+      for (const ne of con.negativeEvidenceCandidates ?? []) {
+        const n = ne.url ? urlIssueOrPr(ne.url) : null;
+        if (n !== null) s.add(n);
+      }
+      extraCitable.set(key, s);
+    }
+  }
+  const citable = (login: string, ratedPr: number, url: string): boolean => {
+    const pullN = urlPr(url);
+    if (pullN !== null && corpus.has(pullN)) return true;
+    const anyN = urlIssueOrPr(url);
+    if (anyN === null) return false;
+    return extraCitable.get(`${login}|${ratedPr}`)?.has(anyN) ?? false;
   };
   /** Sliding-window quote match (adverse P1 #6): any normalized 12-char window
    *  of the justification appearing in fetched text counts as a quote. */
@@ -209,12 +253,12 @@ function main() {
     for (const rating of cand.ratings) {
       for (const dim of ["consequence", "reach", "leverage", "riskReductionQuality"] as const) {
         const d = rating[dim];
-        const cited = urlPr(d.evidenceUrl);
-        if (cited === null || !corpus.has(cited)) {
+        if (!citable(cand.login, rating.prNumber, d.evidenceUrl)) {
           errors.push(
-            `${cand.login} PR#${rating.prNumber} ${dim}: evidence must be a corpus /pull/N URL; got ${d.evidenceUrl}`
+            `${cand.login} PR#${rating.prNumber} ${dim}: evidence does not resolve in fetched data; got ${d.evidenceUrl}`
           );
         }
+        const cited = urlPr(d.evidenceUrl);
         if (d.basis === "fact") {
           const text = cited !== null ? corpusText.get(cited) : undefined;
           if (text === undefined || !quoteMatch(d.justification, text)) {
@@ -236,10 +280,9 @@ function main() {
     // negativeEvidence citations obey the same corpus rule
     for (const enr of cand.contributions) {
       for (const ne of enr.negativeEvidence) {
-        const cited = urlPr(ne.url);
-        if (cited === null || !corpus.has(cited)) {
+        if (!citable(cand.login, enr.prNumber, ne.url)) {
           errors.push(
-            `${cand.login} PR#${enr.prNumber}: negativeEvidence ${ne.url} not a corpus /pull/N URL`
+            `${cand.login} PR#${enr.prNumber}: negativeEvidence ${ne.url} does not resolve in fetched data`
           );
         }
       }

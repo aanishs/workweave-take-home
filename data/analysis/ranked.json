@@ -1,0 +1,376 @@
+{
+  "rankedAt": "2026-07-29T03:08:46.907Z",
+  "candidates": [
+    {
+      "login": "benjackwhite",
+      "association": "CONTRIBUTOR",
+      "rank": 1,
+      "residualTieWith": [],
+      "portfolioScore": 5,
+      "computedLine": "Portfolio 5 = 3 (PR #64997) + 0.5×3 + 0.25×2",
+      "contributionScores": [
+        3,
+        3,
+        2
+      ],
+      "reviewedCount": 28
+    },
+    {
+      "login": "daniloc",
+      "association": "CONTRIBUTOR",
+      "rank": 2,
+      "residualTieWith": [],
+      "portfolioScore": 4.81,
+      "computedLine": "Portfolio 4.81 = 3 (PR #69107) + 0.5×2.5 + 0.25×2.25",
+      "contributionScores": [
+        3,
+        2.5,
+        2.25
+      ],
+      "reviewedCount": 16
+    },
+    {
+      "login": "sortafreel",
+      "association": "CONTRIBUTOR",
+      "rank": 3,
+      "residualTieWith": [],
+      "portfolioScore": 4.75,
+      "computedLine": "Portfolio 4.75 = 3 (PR #64651) + 0.5×2.5 + 0.25×2",
+      "contributionScores": [
+        3,
+        2.5,
+        2
+      ],
+      "reviewedCount": 82
+    },
+    {
+      "login": "webjunkie",
+      "association": "CONTRIBUTOR",
+      "rank": 4,
+      "residualTieWith": [],
+      "portfolioScore": 4.69,
+      "computedLine": "Portfolio 4.69 = 3 (PR #52408) + 0.5×2.25 + 0.25×2.25",
+      "contributionScores": [
+        3,
+        2.25,
+        2.25
+      ],
+      "reviewedCount": 226
+    },
+    {
+      "login": "Gilbert09",
+      "association": "MEMBER",
+      "rank": 5,
+      "residualTieWith": [],
+      "portfolioScore": 4.63,
+      "computedLine": "Portfolio 4.63 = 2.75 (PR #72023) + 0.5×2.75 + 0.25×2",
+      "contributionScores": [
+        2.75,
+        2.75,
+        2
+      ],
+      "reviewedCount": 291
+    },
+    {
+      "login": "z0br0wn",
+      "association": "CONTRIBUTOR",
+      "rank": 6,
+      "residualTieWith": [],
+      "portfolioScore": 4.56,
+      "computedLine": "Portfolio 4.56 = 2.75 (PR #56831) + 0.5×2.75 + 0.25×1.75",
+      "contributionScores": [
+        2.75,
+        2.75,
+        1.75
+      ],
+      "reviewedCount": 91
+    },
+    {
+      "login": "charlesvien",
+      "association": "MEMBER",
+      "rank": 7,
+      "residualTieWith": [],
+      "portfolioScore": 4.56,
+      "computedLine": "Portfolio 4.56 = 2.75 (PR #70604) + 0.5×2.5 + 0.25×2.25",
+      "contributionScores": [
+        2.75,
+        2.5,
+        2.25
+      ],
+      "reviewedCount": 31
+    },
+    {
+      "login": "yasen-posthog",
+      "association": "CONTRIBUTOR",
+      "rank": 8,
+      "residualTieWith": [],
+      "portfolioScore": 4.5,
+      "computedLine": "Portfolio 4.5 = 2.75 (PR #56037) + 0.5×2.5 + 0.25×2",
+      "contributionScores": [
+        2.75,
+        2.5,
+        2
+      ],
+      "reviewedCount": 62
+    },
+    {
+      "login": "ReeceJones",
+      "association": "CONTRIBUTOR",
+      "rank": 9,
+      "residualTieWith": [],
+      "portfolioScore": 4.31,
+      "computedLine": "Portfolio 4.31 = 2.75 (PR #54795) + 0.5×2.25 + 0.25×1.75",
+      "contributionScores": [
+        2.75,
+        2.25,
+        1.75
+      ],
+      "reviewedCount": 89
+    },
+    {
+      "login": "jose-sequeira",
+      "association": "CONTRIBUTOR",
+      "rank": 10,
+      "residualTieWith": [
+        "mariusandra",
+        "mayteio"
+      ],
+      "portfolioScore": 4.31,
+      "computedLine": "Portfolio 4.31 = 2.5 (PR #72823) + 0.5×2.5 + 0.25×2.25",
+      "contributionScores": [
+        2.5,
+        2.5,
+        2.25
+      ],
+      "reviewedCount": 78
+    },
+    {
+      "login": "mariusandra",
+      "association": "COLLABORATOR",
+      "rank": 10,
+      "residualTieWith": [
+        "jose-sequeira",
+        "mayteio"
+      ],
+      "portfolioScore": 4.31,
+      "computedLine": "Portfolio 4.31 = 2.5 (PR #61108) + 0.5×2.5 + 0.25×2.25",
+      "contributionScores": [
+        2.5,
+        2.5,
+        2.25
+      ],
+      "reviewedCount": 161
+    },
+    {
+      "login": "mayteio",
+      "association": "CONTRIBUTOR",
+      "rank": 10,
+      "residualTieWith": [
+        "jose-sequeira",
+        "mariusandra"
+      ],
+      "portfolioScore": 4.31,
+      "computedLine": "Portfolio 4.31 = 2.5 (PR #72913) + 0.5×2.5 + 0.25×2.25",
+      "contributionScores": [
+        2.5,
+        2.5,
+        2.25
+      ],
+      "reviewedCount": 115
+    },
+    {
+      "login": "pauldambra",
+      "association": "MEMBER",
+      "rank": 13,
+      "residualTieWith": [],
+      "portfolioScore": 4.25,
+      "computedLine": "Portfolio 4.25 = 2.75 (PR #57179) + 0.5×2 + 0.25×2",
+      "contributionScores": [
+        2.75,
+        2,
+        2
+      ],
+      "reviewedCount": 226
+    },
+    {
+      "login": "robbie-c",
+      "association": "MEMBER",
+      "rank": 14,
+      "residualTieWith": [],
+      "portfolioScore": 4.25,
+      "computedLine": "Portfolio 4.25 = 2.5 (PR #58857) + 0.5×2.5 + 0.25×2",
+      "contributionScores": [
+        2.5,
+        2.5,
+        2
+      ],
+      "reviewedCount": 41
+    },
+    {
+      "login": "rafaeelaudibert",
+      "association": "MEMBER",
+      "rank": 15,
+      "residualTieWith": [],
+      "portfolioScore": 4.19,
+      "computedLine": "Portfolio 4.19 = 2.75 (PR #59128) + 0.5×2 + 0.25×1.75",
+      "contributionScores": [
+        2.75,
+        2,
+        1.75
+      ],
+      "reviewedCount": 250
+    },
+    {
+      "login": "matheus-vb",
+      "association": "MEMBER",
+      "rank": 16,
+      "residualTieWith": [],
+      "portfolioScore": 4.19,
+      "computedLine": "Portfolio 4.19 = 2.5 (PR #58460) + 0.5×2.25 + 0.25×2.25",
+      "contributionScores": [
+        2.5,
+        2.25,
+        2.25
+      ],
+      "reviewedCount": 51
+    },
+    {
+      "login": "andrewm4894",
+      "association": "MEMBER",
+      "rank": 17,
+      "residualTieWith": [],
+      "portfolioScore": 4.06,
+      "computedLine": "Portfolio 4.06 = 2.5 (PR #57757) + 0.5×2.25 + 0.25×1.75",
+      "contributionScores": [
+        2.5,
+        2.25,
+        1.75
+      ],
+      "reviewedCount": 264
+    },
+    {
+      "login": "abhischekt",
+      "association": "CONTRIBUTOR",
+      "rank": 18,
+      "residualTieWith": [
+        "meikelmosby"
+      ],
+      "portfolioScore": 3.88,
+      "computedLine": "Portfolio 3.88 = 2.25 (PR #46846) + 0.5×2.25 + 0.25×2",
+      "contributionScores": [
+        2.25,
+        2.25,
+        2
+      ],
+      "reviewedCount": 17
+    },
+    {
+      "login": "meikelmosby",
+      "association": "COLLABORATOR",
+      "rank": 18,
+      "residualTieWith": [
+        "abhischekt"
+      ],
+      "portfolioScore": 3.88,
+      "computedLine": "Portfolio 3.88 = 2.25 (PR #54418) + 0.5×2.25 + 0.25×2",
+      "contributionScores": [
+        2.25,
+        2.25,
+        2
+      ],
+      "reviewedCount": 83
+    },
+    {
+      "login": "rorylshanks",
+      "association": "CONTRIBUTOR",
+      "rank": 20,
+      "residualTieWith": [],
+      "portfolioScore": 3.81,
+      "computedLine": "Portfolio 3.81 = 3 (PR #63448) + 0.5×1.25 + 0.25×0.75",
+      "contributionScores": [
+        3,
+        1.25,
+        0.75
+      ],
+      "reviewedCount": 79
+    },
+    {
+      "login": "sampennington",
+      "association": "CONTRIBUTOR",
+      "rank": 21,
+      "residualTieWith": [],
+      "portfolioScore": 3.5,
+      "computedLine": "Portfolio 3.5 = 2.25 (PR #59812) + 0.5×1.75 + 0.25×1.5",
+      "contributionScores": [
+        2.25,
+        1.75,
+        1.5
+      ],
+      "reviewedCount": 158
+    },
+    {
+      "login": "danielcarletti",
+      "association": "CONTRIBUTOR",
+      "rank": 22,
+      "residualTieWith": [
+        "tomasfarias"
+      ],
+      "portfolioScore": 3.5,
+      "computedLine": "Portfolio 3.5 = 2 (PR #57698) + 0.5×2 + 0.25×2",
+      "contributionScores": [
+        2,
+        2,
+        2
+      ],
+      "reviewedCount": 387
+    },
+    {
+      "login": "tomasfarias",
+      "association": "CONTRIBUTOR",
+      "rank": 22,
+      "residualTieWith": [
+        "danielcarletti"
+      ],
+      "portfolioScore": 3.5,
+      "computedLine": "Portfolio 3.5 = 2 (PR #69690) + 0.5×2 + 0.25×2",
+      "contributionScores": [
+        2,
+        2,
+        2
+      ],
+      "reviewedCount": 65
+    },
+    {
+      "login": "lricoy",
+      "association": "MEMBER",
+      "rank": 24,
+      "residualTieWith": [
+        "vdekrijger"
+      ],
+      "portfolioScore": 3.44,
+      "computedLine": "Portfolio 3.44 = 2 (PR #59075) + 0.5×2 + 0.25×1.75",
+      "contributionScores": [
+        2,
+        2,
+        1.75
+      ],
+      "reviewedCount": 149
+    },
+    {
+      "login": "vdekrijger",
+      "association": "CONTRIBUTOR",
+      "rank": 24,
+      "residualTieWith": [
+        "lricoy"
+      ],
+      "portfolioScore": 3.44,
+      "computedLine": "Portfolio 3.44 = 2 (PR #56727) + 0.5×2 + 0.25×1.75",
+      "contributionScores": [
+        2,
+        2,
+        1.75
+      ],
+      "reviewedCount": 108
+    }
+  ]
+}
