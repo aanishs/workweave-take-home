@@ -8,8 +8,24 @@
 
 - Timer started: `17:50` (local)
 - Timer stopped: `_____`
-- **Reported build time: `_____`**
+- **Reported build time: `_____`** (reported straight — no subtractions)
 - Disclosure line (include verbatim): *Reported time covers the timed build. Before starting the timer I spent untimed time deciding what impact should mean and what I'd cut — the attached plan is that design output.*
+
+### Time breakdown (catalogued, not subtracted)
+
+Derived from `status/*.log` + `git log --format='%h %ad %s' --date=format:'%H:%M'` — every milestone is timestamped by both. Fill at submission:
+
+| Phase | Wall-clock | Bound by |
+|---|---|---|
+| Contracts + lead tooling (L1–L2) | `_____` | build |
+| GitHub catalog walk + reconciliation (D1) | `_____` | **GitHub API** — corpus landed ~6× the plan's estimate (~___k merged PRs vs ~2k planned; PostHog merges 100+/day) |
+| Triage all PRs (D2) | `_____` | LLM throughput |
+| Enrich + deep-rate (D3) | `_____` | GitHub API + LLM |
+| Score, verify, adjudicate, publish (L4–L5) | `_____` | build + human audit |
+| UI real-data bind + deploys (F1–F2, L3/L5) | `_____` | build |
+| Adversarial Codex gates (every milestone) | `_____` (sum) | deliberate quality overhead |
+
+One-line framing for the description: *Total includes ~___ min of GitHub API wall-clock fetching the full ___k-PR corpus (the dataset was ~6× larger than planned — completeness was non-negotiable) and ~___ min of per-milestone adversarial review gates; the decomposition is catalogued in the attached status logs and git timeline.*
 
 ## Short description (fill blanks from real run)
 
