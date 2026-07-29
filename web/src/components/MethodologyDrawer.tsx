@@ -63,6 +63,21 @@ export function MethodologyDrawer({ snapshot, onClose }: MethodologyDrawerProps)
   const { rubric, counts } = snapshot;
   const candidates = snapshot.top5.length + snapshot.nextConsidered.length;
 
+  // Competition numbering, seeded from the last published top-5 rank so a
+  // boundary tie shares its rank. Scores are a two-decimal contract — compare
+  // integer keys, never raw floats.
+  const keyOf = (s: number) => Math.round(s * 100);
+  const lastTop5 = [...snapshot.top5].sort((a, b) => a.rank - b.rank).at(-1);
+  let prevKey = lastTop5 !== undefined ? keyOf(lastTop5.portfolioScore) : Number.NaN;
+  let prevRank = lastTop5?.rank ?? 0;
+  const rankedNext = snapshot.nextConsidered.map((n, i) => {
+    const k = keyOf(n.portfolioScore);
+    const rank = k === prevKey ? prevRank : snapshot.top5.length + 1 + i;
+    prevKey = k;
+    prevRank = rank;
+    return { ...n, rank };
+  });
+
   return (
     <>
       <div className="drawer-backdrop" onClick={onClose} aria-hidden="true" />
@@ -125,30 +140,22 @@ export function MethodologyDrawer({ snapshot, onClose }: MethodologyDrawerProps)
             </p>
           )}
 
-          <h3>Next considered (ranks {snapshot.top5.length + 1}+)</h3>
-          <table className="drawer-table">
-            <thead>
-              <tr>
-                <th>Rank</th>
-                <th>Contributor</th>
-                <th className="num">Portfolio</th>
-                <th>Best PR</th>
-              </tr>
-            </thead>
-            <tbody>
-              {(() => {
-                // Competition numbering: equal portfolio scores share a rank
-                // and the next distinct score jumps by the tie-group size.
-                let rank = snapshot.top5.length + 1;
-                let prevScore: number | null = null;
-                return snapshot.nextConsidered.map((n, i) => {
-                  if (prevScore !== null && n.portfolioScore !== prevScore) {
-                    rank = snapshot.top5.length + 1 + i;
-                  }
-                  prevScore = n.portfolioScore;
-                  return (
+          {rankedNext.length > 0 && (
+            <>
+              <h3>Next considered (ranks {rankedNext[0]!.rank}+)</h3>
+              <table className="drawer-table">
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>Contributor</th>
+                    <th className="num">Portfolio</th>
+                    <th>Best PR</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rankedNext.map((n) => (
                     <tr key={n.login}>
-                      <td className="num">{rank}</td>
+                      <td className="num">{n.rank}</td>
                       <td>{n.login}</td>
                       <td className="num">{fmtScore(n.portfolioScore)}</td>
                       <td>
@@ -161,11 +168,11 @@ export function MethodologyDrawer({ snapshot, onClose }: MethodologyDrawerProps)
                         </a>
                       </td>
                     </tr>
-                  );
-                });
-              })()}
-            </tbody>
-          </table>
+                  ))}
+                </tbody>
+              </table>
+            </>
+          )}
 
           <h3>Eligibility & exclusions</h3>
           <p>

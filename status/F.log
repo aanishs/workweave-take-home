@@ -11,3 +11,4 @@
 [20:14] GRAPH VIEW READY — chord replaced with react-force-graph-2d canvas node/edge graph (zoom/pan/drag, directional arrows, zoom-to-fit, node-click focuses subject); selector scales to dropdown >12 authors; bundle DOWN to 131KB gz; @nivo/chord removed
 [20:19] ADVERSE GRAPH VIEW READY — P1:3 fixed:3 (arrow relPos, decorative canvas + hidden full edge list, honest labeling) P2:5 fixed:4 declined:1 (blank-canvas case unreachable: page-level empty state guards it)
 [20:23] FROZEN — real top5 renders cleanly both viewports; dist 500K (gate 1.5MB), snapshot 64KB; no banner; competition ranks in drawer (6,6,8,9x4…); intensity capped 50+ w/ exact title (646.33 verified); churn+pulse real; console clean; network same-origin only
+[20:26] ADVERSE FROZEN — P1:2 fixed:2 (boundary-tie rank seeding from published top5 rank; integer score keys for tie equality) P2:1 fixed:1 (empty nextConsidered omits section); ranks re-verified on real data
