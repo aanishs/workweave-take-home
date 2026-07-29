@@ -768,21 +768,35 @@ button {
 
 .flow-grid {
   display: grid;
-  grid-template-columns: minmax(380px, 480px) 1fr;
+  grid-template-columns: minmax(420px, 560px) 1fr;
   gap: 24px;
   align-items: center;
 }
 
-.flow-chord {
-  height: 440px;
+.flow-graph {
+  height: 430px;
   min-width: 0;
+  overflow: hidden;
   background: var(--surface);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
 }
 
-.flow-tooltip {
-  font-size: 12px;
+.subject-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.subject-select select {
+  font: inherit;
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  padding: 4px 8px;
+  max-width: 260px;
 }
 
 .flow-list {

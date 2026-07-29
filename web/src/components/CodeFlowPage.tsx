@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
-import { ResponsiveChord } from "@nivo/chord";
+import { useEffect, useMemo, useRef, useState } from "react";
+import ForceGraph2D, { type ForceGraphMethods, type NodeObject, type LinkObject } from "react-force-graph-2d";
 import type { ImpactSnapshot } from "../lib/schemas";
 import { fmtInt } from "../lib/format";
 import { IconChevron, IconExternal, IconWarning } from "./icons";
@@ -9,26 +9,9 @@ type Edge = ChurnGraph["topEdges"][number];
 
 const prUrl = (n: number) => `https://github.com/PostHog/posthog/pull/${n}`;
 
-/** Brand-token palette handed to the chord arcs. */
-const ARC_COLORS = ["#ea5f3e", "#54251f", "#3f6428", "#7e746d", "#d8532f", "#b1d68c"];
-
-const CHORD_THEME = {
-  text: {
-    fontSize: 12,
-    fill: "#54251f",
-    fontFamily: "inherit",
-  },
-  tooltip: {
-    container: {
-      background: "#ffffff",
-      color: "#2a2a2a",
-      fontSize: 12,
-      borderRadius: 8,
-      boxShadow: "0 6px 20px rgba(84, 37, 31, 0.15)",
-      padding: "6px 10px",
-    },
-  },
-};
+/** Above this many authors the pill row becomes a dropdown — the selector
+ *  itself must scale with the corpus. */
+const PILL_LIMIT = 12;
 
 interface CodeFlowPageProps {
   graph: ChurnGraph;
@@ -39,18 +22,19 @@ interface CodeFlowPageProps {
  * Code flow as its own page (hash route #code-flow), fully severed from the
  * ranking. Neutral vocabulary only (superseded / built upon / evolved) — this
  * is uninterpreted git-blame data about real people and feeds no score.
+ *
+ * Scale design: a canvas force graph (nodes = authors, directed edges =
+ * supersession flows) as the overview; clicking a node — or the selector —
+ * focuses one subject at a time in a two-column detail view.
  */
 export function CodeFlowPage({ graph, fixture }: CodeFlowPageProps) {
-  /** null = the all-authors chord overview. */
+  /** null = the all-authors graph overview. */
   const [subject, setSubject] = useState<string | null>(null);
-  // The chord matrix is SYMMETRIC (total lines flowing between a pair) so an
-  // author's arc reflects total involvement — d3-chord sizes arcs by row sums,
-  // and a purely built-upon author would otherwise collapse to a sliver.
-  // Direction lives in `directed` and is phrased in the tooltip.
-  const { authors, matrix, edges, directed } = useMemo(() => {
+
+  const { authors, edges } = useMemo(() => {
     // Defensive even where the schema already guarantees it: cross-author
     // only, positive safe integers, exact (byPr, ofPr) duplicates aggregated.
-    const byPair = new Map<string, ChurnGraph["topEdges"][number]>();
+    const byPair = new Map<string, Edge>();
     for (const e of graph.topEdges) {
       if (!Number.isSafeInteger(e.lines) || e.lines <= 0) continue;
       if (e.byAuthor === e.ofAuthor) continue;
@@ -58,28 +42,13 @@ export function CodeFlowPage({ graph, fixture }: CodeFlowPageProps) {
       const prev = byPair.get(k);
       byPair.set(k, prev ? { ...prev, lines: prev.lines + e.lines } : e);
     }
-    const clean = [...byPair.values()];
+    const edges = [...byPair.values()].sort((a, b) => b.lines - a.lines);
     const authorSet = new Set<string>();
-    const directed = new Map<string, number>();
-    for (const e of clean) {
+    for (const e of edges) {
       authorSet.add(e.byAuthor);
       authorSet.add(e.ofAuthor);
-      const k = `${e.byAuthor}→${e.ofAuthor}`;
-      directed.set(k, (directed.get(k) ?? 0) + e.lines);
     }
-    const authors = [...authorSet].sort();
-    const idx = new Map(authors.map((a, i) => [a, i]));
-    const matrix = authors.map(() => authors.map(() => 0));
-    for (const e of clean) {
-      const r = idx.get(e.byAuthor);
-      const c = idx.get(e.ofAuthor);
-      if (r !== undefined && c !== undefined && r !== c) {
-        matrix[r]![c] = (matrix[r]![c] ?? 0) + e.lines;
-        matrix[c]![r] = (matrix[c]![r] ?? 0) + e.lines;
-      }
-    }
-    const edges = clean.sort((a, b) => b.lines - a.lines);
-    return { authors, matrix, edges, directed };
+    return { authors: [...authorSet].sort(), edges };
   }, [graph]);
 
   // A subject that fell out of the filtered author set degrades to overview,
@@ -147,60 +116,13 @@ export function CodeFlowPage({ graph, fixture }: CodeFlowPageProps) {
         <SubjectView subject={activeSubject} edges={edges} />
       ) : (
         <div className="flow-grid">
-          <div
-            className="flow-chord"
-            role="img"
-            aria-label={`Chord diagram of cross-author code flow between ${authors.length} authors. Ribbon width is the combined two-way volume for a pair; each direction is listed under Top flows.`}
-          >
-            <ResponsiveChord
-              data={matrix}
-              keys={authors}
-              margin={{ top: 40, right: 70, bottom: 40, left: 70 }}
-              valueFormat=".0f"
-              padAngle={0.04}
-              innerRadiusRatio={0.9}
-              inactiveArcOpacity={0.3}
-              activeRibbonOpacity={0.85}
-              inactiveRibbonOpacity={0.12}
-              colors={ARC_COLORS}
-              labelOffset={14}
-              labelTextColor="#54251f"
-              theme={CHORD_THEME}
-              ribbonTooltip={({ ribbon }) => {
-                const a = String(ribbon.source.id);
-                const b = String(ribbon.target.id);
-                const ab = directed.get(`${a}→${b}`) ?? 0;
-                const ba = directed.get(`${b}→${a}`) ?? 0;
-                return (
-                  <div className="flow-tooltip">
-                    {ab > 0 && (
-                      <div>
-                        <strong>{a}</strong> built upon <strong>{fmtInt(ab)}</strong>{" "}
-                        lines of <strong>{b}</strong>
-                      </div>
-                    )}
-                    {ba > 0 && (
-                      <div>
-                        <strong>{b}</strong> built upon <strong>{fmtInt(ba)}</strong>{" "}
-                        lines of <strong>{a}</strong>
-                      </div>
-                    )}
-                  </div>
-                );
-              }}
-              arcTooltip={({ arc }) => (
-                <div className="flow-tooltip">
-                  <strong>{arc.id}</strong> — {fmtInt(arc.value)} lines flowed
-                  to or from their PRs
-                </div>
-              )}
-            />
-          </div>
+          <FlowGraph edges={edges} onSelect={setSubject} />
           <div className="flow-list">
             <h2 className="section-label">Top flows</h2>
             <p className="flow-footnote">
-              Ribbon width shows a pair&rsquo;s combined two-way volume; each
-              direction is spelled out below and in the tooltips.
+              Arrows point from the author who built upon code to the author
+              whose code was superseded. Drag to pan, scroll to zoom, click a
+              node to focus that author.
             </p>
             <ol>
               {edges.slice(0, 8).map((e) => (
@@ -226,10 +148,154 @@ export function CodeFlowPage({ graph, fixture }: CodeFlowPageProps) {
           </div>
         </div>
       )}
-
     </div>
   );
 }
+
+/* ---------- force graph overview ---------- */
+
+interface GraphNode {
+  id: string;
+  involvement: number;
+  x?: number;
+  y?: number;
+}
+
+interface GraphLink {
+  source: string | GraphNode;
+  target: string | GraphNode;
+  lines: number;
+}
+
+function endpointId(v: string | GraphNode): string {
+  return typeof v === "string" ? v : v.id;
+}
+
+function FlowGraph({
+  edges,
+  onSelect,
+}: {
+  edges: Edge[];
+  onSelect: (login: string) => void;
+}) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const fgRef = useRef<
+    ForceGraphMethods<NodeObject<GraphNode>, LinkObject<GraphNode, GraphLink>> | undefined
+  >(undefined);
+  const didFit = useRef(false);
+  const [width, setWidth] = useState(560);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver((entries) => {
+      const w = entries[0]?.contentRect.width;
+      if (w !== undefined && w > 0) setWidth(w);
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const reducedMotion = useMemo(
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    []
+  );
+
+  const { data, maxInv, maxLines } = useMemo(() => {
+    const inv = new Map<string, number>();
+    const linkAgg = new Map<string, GraphLink>();
+    for (const e of edges) {
+      inv.set(e.byAuthor, (inv.get(e.byAuthor) ?? 0) + e.lines);
+      inv.set(e.ofAuthor, (inv.get(e.ofAuthor) ?? 0) + e.lines);
+      const k = `${e.byAuthor}→${e.ofAuthor}`;
+      const prev = linkAgg.get(k);
+      if (prev) {
+        prev.lines += e.lines;
+      } else {
+        linkAgg.set(k, { source: e.byAuthor, target: e.ofAuthor, lines: e.lines });
+      }
+    }
+    const nodes: GraphNode[] = [...inv.entries()].map(([id, involvement]) => ({
+      id,
+      involvement,
+    }));
+    const links = [...linkAgg.values()];
+    return {
+      data: { nodes, links },
+      maxInv: Math.max(1, ...nodes.map((n) => n.involvement)),
+      maxLines: Math.max(1, ...links.map((l) => l.lines)),
+    };
+  }, [edges]);
+
+  return (
+    <div
+      ref={containerRef}
+      className="flow-graph"
+      role="img"
+      aria-label={`Force graph of cross-author code flow between ${data.nodes.length} authors. Each direction is listed under Top flows.`}
+    >
+      <ForceGraph2D
+        ref={fgRef}
+        width={width}
+        height={430}
+        graphData={data}
+        onEngineStop={() => {
+          if (!didFit.current) {
+            didFit.current = true;
+            fgRef.current?.zoomToFit(reducedMotion ? 0 : 400, 60);
+          }
+        }}
+        nodeId="id"
+        nodeVal={(n: GraphNode) => 2 + 10 * (n.involvement / maxInv)}
+        nodeLabel={(n: GraphNode) =>
+          `${n.id} — ${fmtInt(n.involvement)} lines flowed to or from their PRs`
+        }
+        linkLabel={(l: GraphLink) =>
+          `${endpointId(l.source)} built upon ${fmtInt(l.lines)} lines of ${endpointId(l.target)}`
+        }
+        linkWidth={(l: GraphLink) => 1 + 5 * (l.lines / maxLines)}
+        linkColor={() => "rgba(234, 95, 62, 0.45)"}
+        linkDirectionalArrowLength={5}
+        linkDirectionalArrowRelPos={1}
+        linkDirectionalArrowColor={() => "rgba(216, 83, 47, 0.9)"}
+        cooldownTicks={reducedMotion ? 0 : 200}
+        warmupTicks={reducedMotion ? 150 : 0}
+        onNodeClick={(n: GraphNode) => onSelect(n.id)}
+        nodeCanvasObject={(n: GraphNode, ctx, scale) => {
+          if (n.x === undefined || n.y === undefined) return;
+          const r = 4 + 8 * Math.sqrt(n.involvement / maxInv);
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, r, 0, 2 * Math.PI);
+          ctx.fillStyle = "#ea5f3e";
+          ctx.fill();
+          ctx.lineWidth = 1 / scale;
+          ctx.strokeStyle = "#d8532f";
+          ctx.stroke();
+          // Labels stay legible: top-involvement nodes always, the rest only
+          // once zoomed in.
+          if (n.involvement / maxInv > 0.25 || scale > 1.6) {
+            const fontSize = Math.min(12, Math.max(10 / scale, 3.5));
+            ctx.font = `600 ${fontSize}px Inter, system-ui, sans-serif`;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "top";
+            ctx.fillStyle = "#54251f";
+            ctx.fillText(n.id, n.x, n.y + r + 2 / scale);
+          }
+        }}
+        nodePointerAreaPaint={(n: GraphNode, color, ctx) => {
+          if (n.x === undefined || n.y === undefined) return;
+          const r = 4 + 8 * Math.sqrt(n.involvement / maxInv);
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, r + 4, 0, 2 * Math.PI);
+          ctx.fillStyle = color;
+          ctx.fill();
+        }}
+      />
+    </div>
+  );
+}
+
+/* ---------- subject selection ---------- */
 
 interface SubjectBarProps {
   authors: string[];
@@ -237,7 +303,8 @@ interface SubjectBarProps {
   onSelect: (s: string | null) => void;
 }
 
-/** One subject at a time; ‹ › cycles through All + every author. */
+/** One subject at a time; ‹ › cycles through All + every author. Past
+ *  PILL_LIMIT authors the pill row becomes a dropdown. */
 function SubjectBar({ authors, subject, onSelect }: SubjectBarProps) {
   const order: Array<string | null> = [null, ...authors];
   const cycle = (dir: 1 | -1) => {
@@ -259,27 +326,44 @@ function SubjectBar({ authors, subject, onSelect }: SubjectBarProps) {
           <IconChevron />
         </span>
       </button>
-      <div className="subject-pills" role="group" aria-label="Focus on one author">
-        <button
-          type="button"
-          className="subject-pill"
-          aria-pressed={subject === null}
-          onClick={() => onSelect(null)}
-        >
-          All authors
-        </button>
-        {authors.map((a) => (
+      {authors.length > PILL_LIMIT ? (
+        <label className="subject-select">
+          Focus author
+          <select
+            value={subject ?? ""}
+            onChange={(e) => onSelect(e.target.value === "" ? null : e.target.value)}
+          >
+            <option value="">All authors ({authors.length})</option>
+            {authors.map((a) => (
+              <option key={a} value={a}>
+                {a}
+              </option>
+            ))}
+          </select>
+        </label>
+      ) : (
+        <div className="subject-pills" role="group" aria-label="Focus on one author">
           <button
-            key={a}
             type="button"
             className="subject-pill"
-            aria-pressed={subject === a}
-            onClick={() => onSelect(a)}
+            aria-pressed={subject === null}
+            onClick={() => onSelect(null)}
           >
-            {a}
+            All authors
           </button>
-        ))}
-      </div>
+          {authors.map((a) => (
+            <button
+              key={a}
+              type="button"
+              className="subject-pill"
+              aria-pressed={subject === a}
+              onClick={() => onSelect(a)}
+            >
+              {a}
+            </button>
+          ))}
+        </div>
+      )}
       <button
         type="button"
         className="subject-cycle"
@@ -291,6 +375,8 @@ function SubjectBar({ authors, subject, onSelect }: SubjectBarProps) {
     </div>
   );
 }
+
+/* ---------- subject detail ---------- */
 
 interface FlowRow {
   other: string;
@@ -362,19 +448,11 @@ function FlowColumn({
               </div>
               <div className="subject-row-links">
                 superseded code in{" "}
-                <a
-                  href={prUrl(r.ofPr)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <a href={prUrl(r.ofPr)} target="_blank" rel="noopener noreferrer">
                   PR #{r.ofPr} <IconExternal />
                 </a>{" "}
                 via{" "}
-                <a
-                  href={prUrl(r.byPr)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <a href={prUrl(r.byPr)} target="_blank" rel="noopener noreferrer">
                   PR #{r.byPr} <IconExternal />
                 </a>
               </div>
