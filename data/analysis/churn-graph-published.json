@@ -1,5 +1,5 @@
 {
-  "disclaimer": "Deterministic git-blame attribution only. Superseded code is usually healthy iteration or a planned direction change — this graph is uninterpreted and does not affect any ranking.",
+  "disclaimer": "Deterministic git-blame attribution only. Superseded code is usually healthy iteration or a planned direction change — this graph is uninterpreted and does not affect any ranking. Bot/automation edges are excluded from this view.",
   "topEdges": [
     {
       "byPr": 73919,
@@ -7,48 +7,6 @@
       "ofPr": 63988,
       "ofAuthor": "benjackwhite",
       "lines": 59473
-    },
-    {
-      "byPr": 69887,
-      "byAuthor": "out-of-corpus",
-      "ofPr": 63433,
-      "ofAuthor": "out-of-corpus",
-      "lines": 32125
-    },
-    {
-      "byPr": 62122,
-      "byAuthor": "out-of-corpus",
-      "ofPr": 62015,
-      "ofAuthor": "out-of-corpus",
-      "lines": 31764
-    },
-    {
-      "byPr": 63433,
-      "byAuthor": "out-of-corpus",
-      "ofPr": 62122,
-      "ofAuthor": "out-of-corpus",
-      "lines": 31446
-    },
-    {
-      "byPr": 60799,
-      "byAuthor": "out-of-corpus",
-      "ofPr": 60701,
-      "ofAuthor": "out-of-corpus",
-      "lines": 29883
-    },
-    {
-      "byPr": 62015,
-      "byAuthor": "out-of-corpus",
-      "ofPr": 60799,
-      "ofAuthor": "out-of-corpus",
-      "lines": 29146
-    },
-    {
-      "byPr": 60701,
-      "byAuthor": "out-of-corpus",
-      "ofPr": 60639,
-      "ofAuthor": "webjunkie",
-      "lines": 28835
     },
     {
       "byPr": 65817,
@@ -63,13 +21,6 @@
       "ofPr": 63605,
       "ofAuthor": "Gilbert09",
       "lines": 11790
-    },
-    {
-      "byPr": 69887,
-      "byAuthor": "out-of-corpus",
-      "ofPr": 65817,
-      "ofAuthor": "Gilbert09",
-      "lines": 9335
     },
     {
       "byPr": 73919,
@@ -121,13 +72,6 @@
       "lines": 4371
     },
     {
-      "byPr": 60639,
-      "byAuthor": "webjunkie",
-      "ofPr": 60386,
-      "ofAuthor": "out-of-corpus",
-      "lines": 4317
-    },
-    {
       "byPr": 58748,
       "byAuthor": "robbie-c",
       "ofPr": 58665,
@@ -142,13 +86,6 @@
       "lines": 3936
     },
     {
-      "byPr": 65817,
-      "byAuthor": "Gilbert09",
-      "ofPr": 62015,
-      "ofAuthor": "out-of-corpus",
-      "lines": 3484
-    },
-    {
       "byPr": 73919,
       "byAuthor": "benjackwhite",
       "ofPr": 69107,
@@ -161,13 +98,6 @@
       "ofPr": 64651,
       "ofAuthor": "sortafreel",
       "lines": 3135
-    },
-    {
-      "byPr": 65817,
-      "byAuthor": "Gilbert09",
-      "ofPr": 63433,
-      "ofAuthor": "out-of-corpus",
-      "lines": 2989
     },
     {
       "byPr": 69220,
@@ -287,13 +217,6 @@
       "ofPr": 60063,
       "ofAuthor": "pl",
       "lines": 1556
-    },
-    {
-      "byPr": 60639,
-      "byAuthor": "webjunkie",
-      "ofPr": 58687,
-      "ofAuthor": "out-of-corpus",
-      "lines": 1541
     },
     {
       "byPr": 71616,
@@ -700,17 +623,86 @@
       "ofPr": 61460,
       "ofAuthor": "nickbest-ph",
       "lines": 688
+    },
+    {
+      "byPr": 72163,
+      "byAuthor": "ablaszkiewicz",
+      "ofPr": 60325,
+      "ofAuthor": "ablaszkiewicz",
+      "lines": 683
+    },
+    {
+      "byPr": 70029,
+      "byAuthor": "Gilbert09",
+      "ofPr": 69616,
+      "ofAuthor": "Gilbert09",
+      "lines": 682
+    },
+    {
+      "byPr": 66295,
+      "byAuthor": "benjackwhite",
+      "ofPr": 62616,
+      "ofAuthor": "benjackwhite",
+      "lines": 658
+    },
+    {
+      "byPr": 68226,
+      "byAuthor": "robbie-c",
+      "ofPr": 59628,
+      "ofAuthor": "robbie-c",
+      "lines": 650
+    },
+    {
+      "byPr": 61059,
+      "byAuthor": "richardsolomou",
+      "ofPr": 58590,
+      "ofAuthor": "richardsolomou",
+      "lines": 642
+    },
+    {
+      "byPr": 74224,
+      "byAuthor": "hpouillot",
+      "ofPr": 66021,
+      "ofAuthor": "hpouillot",
+      "lines": 641
+    },
+    {
+      "byPr": 73094,
+      "byAuthor": "charlesvien",
+      "ofPr": 70604,
+      "ofAuthor": "charlesvien",
+      "lines": 639
+    },
+    {
+      "byPr": 72949,
+      "byAuthor": "skoob13",
+      "ofPr": 69287,
+      "ofAuthor": "skoob13",
+      "lines": 629
+    },
+    {
+      "byPr": 60039,
+      "byAuthor": "gesh",
+      "ofPr": 58407,
+      "ofAuthor": "thmsobrmlr",
+      "lines": 615
+    },
+    {
+      "byPr": 68226,
+      "byAuthor": "robbie-c",
+      "ofPr": 58949,
+      "ofAuthor": "robbie-c",
+      "lines": 608
+    },
+    {
+      "byPr": 74224,
+      "byAuthor": "hpouillot",
+      "ofPr": 62360,
+      "ofAuthor": "hpouillot",
+      "lines": 602
     }
   ],
   "authorPairs": [
-    {
-      "pair": "out-of-corpus→webjunkie",
-      "lines": 29261
-    },
-    {
-      "pair": "out-of-corpus→Gilbert09",
-      "lines": 9507
-    },
     {
       "pair": "benjackwhite→dmarticus",
       "lines": 8961
@@ -718,14 +710,6 @@
     {
       "pair": "webjunkie→rnegron",
       "lines": 8070
-    },
-    {
-      "pair": "Gilbert09→out-of-corpus",
-      "lines": 7568
-    },
-    {
-      "pair": "webjunkie→out-of-corpus",
-      "lines": 6706
     },
     {
       "pair": "benjackwhite→daniloc",
@@ -944,10 +928,6 @@
       "lines": 590
     },
     {
-      "pair": "out-of-corpus→z0br0wn",
-      "lines": 587
-    },
-    {
       "pair": "pauldambra→sampennington",
       "lines": 581
     },
@@ -1016,10 +996,6 @@
       "lines": 440
     },
     {
-      "pair": "dmarchuk→out-of-corpus",
-      "lines": 435
-    },
-    {
       "pair": "webjunkie→pauldambra",
       "lines": 425
     },
@@ -1042,10 +1018,6 @@
     {
       "pair": "frankh→rubychilds",
       "lines": 406
-    },
-    {
-      "pair": "out-of-corpus→benjackwhite",
-      "lines": 405
     },
     {
       "pair": "arthurdedeus→frankh",
@@ -1092,18 +1064,46 @@
       "lines": 358
     },
     {
-      "pair": "pauldambra→out-of-corpus",
-      "lines": 349
-    },
-    {
       "pair": "ksvat→fasyy612",
       "lines": 342
     },
     {
       "pair": "Gilbert09→lricoy",
       "lines": 339
+    },
+    {
+      "pair": "pauldambra→fivestarspicy",
+      "lines": 339
+    },
+    {
+      "pair": "rafaeelaudibert→mariusandra",
+      "lines": 335
+    },
+    {
+      "pair": "arnohillen→TueHaulund",
+      "lines": 326
+    },
+    {
+      "pair": "patricio-posthog→webjunkie",
+      "lines": 324
+    },
+    {
+      "pair": "georgemunyoro→rorylshanks",
+      "lines": 320
+    },
+    {
+      "pair": "DanielVisca→thmsobrmlr",
+      "lines": 320
+    },
+    {
+      "pair": "andehen→jurajmajerik",
+      "lines": 319
+    },
+    {
+      "pair": "pl→jose-sequeira",
+      "lines": 318
     }
   ],
   "selfIterationLines": 665354,
-  "totalEdges": 27332
+  "totalEdges": 25526
 }

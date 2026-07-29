@@ -22,19 +22,25 @@ const Raw = z.object({
 
 const raw = Raw.parse(JSON.parse(readFileSync("data/analysis/overwrite-graph.json", "utf8")));
 
+// Published edges: human-attributable only. "out-of-corpus" endpoints are
+// bot/excluded PRs (mostly automated regeneration thrash) — kept in the raw
+// local graph, dropped from the people-focused published view.
+const human = raw.prEdges.filter(
+  (e) => e.killerAuthor !== "out-of-corpus" && e.victimAuthor !== "out-of-corpus"
+);
 const published = {
   disclaimer:
-    "Deterministic git-blame attribution only. Superseded code is usually healthy iteration or a planned direction change — this graph is uninterpreted and does not affect any ranking.",
-  topEdges: raw.prEdges.slice(0, 100).map((e) => ({
+    "Deterministic git-blame attribution only. Superseded code is usually healthy iteration or a planned direction change — this graph is uninterpreted and does not affect any ranking. Bot/automation edges are excluded from this view.",
+  topEdges: human.slice(0, 100).map((e) => ({
     byPr: e.killerPr,
     byAuthor: e.killerAuthor,
     ofPr: e.victimPr,
     ofAuthor: e.victimAuthor,
     lines: e.linesOverwritten,
   })),
-  authorPairs: raw.authorPairs.slice(0, 100).map((p) => ({ pair: p.pair, lines: p.linesOverwritten })),
+  authorPairs: raw.authorPairs.filter((p) => !p.pair.includes("out-of-corpus")).slice(0, 100).map((p) => ({ pair: p.pair, lines: p.linesOverwritten })),
   selfIterationLines: raw.selfOverwriteLines,
-  totalEdges: raw.prEdges.length,
+  totalEdges: human.length,
 };
 
 writeFileSync("data/analysis/churn-graph-published.json", JSON.stringify(published, null, 2));
