@@ -1,0 +1,47 @@
+[
+  {
+    "login": "posthog",
+    "reason": "GitHub actor type Bot",
+    "prCount": 431
+  },
+  {
+    "login": "posthog-js-upgrader",
+    "reason": "GitHub actor type Bot",
+    "prCount": 83
+  },
+  {
+    "login": "scheduled-actions-posthog",
+    "reason": "GitHub actor type Bot",
+    "prCount": 111
+  },
+  {
+    "login": "mendral-app",
+    "reason": "GitHub actor type Bot",
+    "prCount": 176
+  },
+  {
+    "login": "tests-posthog",
+    "reason": "GitHub actor type Bot",
+    "prCount": 9
+  },
+  {
+    "login": "inkeep",
+    "reason": "GitHub actor type Bot",
+    "prCount": 14
+  },
+  {
+    "login": "clickhouse-sync-posthog",
+    "reason": "GitHub actor type Bot",
+    "prCount": 1
+  },
+  {
+    "login": "dependabot",
+    "reason": "GitHub actor type Bot",
+    "prCount": 5
+  },
+  {
+    "login": "renovate",
+    "reason": "GitHub actor type Bot",
+    "prCount": 1
+  }
+]

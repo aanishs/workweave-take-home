@@ -1,0 +1,18 @@
+{
+  "repo": "PostHog/posthog",
+  "window": {
+    "cutoff": "2026-04-30T01:08:25Z",
+    "runStartedAt": "2026-07-29T01:08:25Z"
+  },
+  "fetchedAt": "2026-07-29T01:24:02Z",
+  "pagesFetched": 131,
+  "reconciliationQuery": "repo:PostHog/posthog is:pr is:merged merged:2026-04-30T01:08:25Z..2026-07-29T01:08:25Z",
+  "counts": {
+    "preExclusionLocal": 11680,
+    "searchCount": 11680,
+    "analyzed": 10849,
+    "botPrsExcluded": 831,
+    "ghostPrs": 0
+  },
+  "reconciled": true
+}
