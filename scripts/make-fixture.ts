@@ -18,10 +18,10 @@ function contribution(
   ratings: [number, number, number, number],
   counterfactual?: string
 ) {
-  const dim = (rating: number, what: string) => ({
+  const dim = (rating: number, what: string, url: string = pr(n)) => ({
     rating,
     justification: `[FIXTURE] ${what}`,
-    evidenceUrl: pr(n),
+    evidenceUrl: url,
     basis: "inference" as const,
   });
   const score = round2((ratings[0] + ratings[1] + ratings[2] + ratings[3]) / 4);
@@ -36,7 +36,8 @@ function contribution(
       consequence: dim(ratings[0], "plausible user-facing outcome"),
       reach: dim(ratings[1], "subsystem-level reach"),
       leverage: dim(ratings[2], "reusable foundation"),
-      riskReductionQuality: dim(ratings[3], "reliability improvement"),
+      // cites a DIFFERENT PR (a follow-up) — exercises the evidence-pill dedup rule
+      riskReductionQuality: dim(ratings[3], "reliability improvement", pr(n + 100)),
       confidence: "high" as const,
       ...(counterfactual ? { counterfactual: `[FIXTURE] ${counterfactual}` } : {}),
     },
