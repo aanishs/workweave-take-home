@@ -246,6 +246,15 @@ function main() {
     }
   }
 
+  // ---- GATE: all integrity errors must be clear BEFORE assembly ----
+  // (assembly assumes consistent data; running it on inconsistent inputs
+  //  crashes mid-way and masks the actual error report — rehearsal-caught bug)
+  if (errors.length) {
+    console.error(`PUBLISH BLOCKED — ${errors.length} error(s):`);
+    for (const e of errors) console.error("  ✗ " + e);
+    process.exit(1);
+  }
+
   // ---- assemble top5 + nextConsidered from rank order ----
   const byRank = [...ranked.candidates].sort(
     (a, b) => a.rank - b.rank || a.login.localeCompare(b.login)
@@ -353,10 +362,12 @@ function main() {
           wouldMeasure: string;
           whyExcluded: string;
         }[])
-      : (JSON.parse(
-          readFileSync("data/published/impact.snapshot.json", "utf8")
-        ) as { signalsNotScored: { signal: string; wouldMeasure: string; whyExcluded: string }[] })
-          .signalsNotScored,
+      : existsSync("data/published/impact.snapshot.json")
+        ? (JSON.parse(
+            readFileSync("data/published/impact.snapshot.json", "utf8")
+          ) as { signalsNotScored: { signal: string; wouldMeasure: string; whyExcluded: string }[] })
+            .signalsNotScored
+        : [],
     methodologyNote:
       "GitHub-observable impact, not total performance. Every merged PR in the frozen 90-day window was individually triaged against anchored examples; the top candidates were deep-rated on cited evidence by a single judge; 5 published. Association is not employment.",
     ...(existsSync("data/analysis/pulse.json")
