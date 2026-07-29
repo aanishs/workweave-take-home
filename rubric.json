@@ -1,0 +1,37 @@
+{
+  "version": "1.0",
+  "triage": {
+    "scale": { "min": 0, "max": 5 },
+    "batchSize": 25,
+    "anchorNote": "4-6 fixed anchor PRs with assigned scores are embedded verbatim in every triage prompt; recorded in data/analysis/anchors.json by the data lane"
+  },
+  "dimensions": {
+    "consequence": 0.25,
+    "reach": 0.25,
+    "leverage": 0.25,
+    "riskReductionQuality": 0.25
+  },
+  "dimensionScale": { "min": 0, "max": 3 },
+  "contributionScoreFormula": "weighted mean of the four dimension ratings (0-3), dimension weights sum to 1, two decimals",
+  "portfolioWeights": [1, 0.5, 0.25],
+  "portfolioFormula": "best contribution + 0.5 x second + 0.25 x third (range 0-5.25)",
+  "provisionalTiebreak": [
+    "count of significance-5 PRs",
+    "count of significance-4 PRs",
+    "count of significance-3 PRs",
+    "then INCLUDE ALL contributors still tied with rank 10"
+  ],
+  "finalTiebreak": [
+    "best contribution score",
+    "second contribution score",
+    "third contribution score",
+    "residual exact tie is shown as a tie and human-adjudicated on the record"
+  ],
+  "funnel": {
+    "triageBatch": 25,
+    "shortlist": 10,
+    "deepRatePerCandidate": 4,
+    "rankOnTop": 3,
+    "publish": 5
+  }
+}

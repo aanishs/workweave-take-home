@@ -1,0 +1,721 @@
+{
+  "schemaVersion": "1.0",
+  "fixture": true,
+  "generatedAt": "2026-07-28T12:00:00Z",
+  "repo": "PostHog/posthog",
+  "window": {
+    "cutoff": "2026-04-29T12:00:00Z",
+    "runStartedAt": "2026-07-28T12:00:00Z"
+  },
+  "counts": {
+    "preExclusionLocal": 2000,
+    "searchCount": 2000,
+    "analyzed": 1780,
+    "botPrsExcluded": 210,
+    "ghostPrs": 10,
+    "triaged": 1780,
+    "deepRated": 10
+  },
+  "reconciliationQuery": "repo:PostHog/posthog is:pr is:merged merged:2026-04-29T12:00:00Z..2026-07-28T12:00:00Z",
+  "usedFallbackShortlist": false,
+  "exclusions": [
+    {
+      "login": "posthog-bot",
+      "reason": "GitHub actor type Bot",
+      "prCount": 150
+    },
+    {
+      "login": "dependabot",
+      "reason": "GitHub actor type Bot",
+      "prCount": 60
+    }
+  ],
+  "rubric": {
+    "version": "1.0",
+    "dimensions": {
+      "consequence": 0.25,
+      "reach": 0.25,
+      "leverage": 0.25,
+      "riskReductionQuality": 0.25
+    },
+    "portfolioWeights": [
+      1,
+      0.5,
+      0.25
+    ],
+    "contributionScoreFormula": "weighted mean of the four dimension ratings (0-3), two decimals",
+    "portfolioFormula": "best contribution + 0.5 x second + 0.25 x third (range 0-5.25)"
+  },
+  "top5": [
+    {
+      "login": "fixture-ada",
+      "association": "MEMBER",
+      "portfolioScore": 4.31,
+      "computedLine": "Portfolio 4.31 = 2.75 (PR #30001) + 0.5×2.25 + 0.25×1.75",
+      "impactThesis": "[FIXTURE] Rebuilt the query caching layer that every insight depends on",
+      "contributions": [
+        {
+          "prNumber": 30001,
+          "title": "[FIXTURE] Rework query engine caching layer",
+          "url": "https://github.com/PostHog/posthog/pull/30001",
+          "mergedAt": "2026-06-15T12:00:00Z",
+          "contributionScore": 2.75,
+          "deepRating": {
+            "prNumber": 30001,
+            "consequence": {
+              "rating": 3,
+              "justification": "[FIXTURE] plausible user-facing outcome",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30001",
+              "basis": "inference"
+            },
+            "reach": {
+              "rating": 3,
+              "justification": "[FIXTURE] subsystem-level reach",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30001",
+              "basis": "inference"
+            },
+            "leverage": {
+              "rating": 2,
+              "justification": "[FIXTURE] reusable foundation",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30001",
+              "basis": "inference"
+            },
+            "riskReductionQuality": {
+              "rating": 2,
+              "justification": "[FIXTURE] reliability improvement",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30001",
+              "basis": "inference"
+            },
+            "confidence": "high",
+            "counterfactual": "[FIXTURE] query latency would remain 3x higher on large workspaces"
+          },
+          "iterationIntensity": 1.4,
+          "negativeEvidence": []
+        },
+        {
+          "prNumber": 30002,
+          "title": "[FIXTURE] Fix session replay ingestion race",
+          "url": "https://github.com/PostHog/posthog/pull/30002",
+          "mergedAt": "2026-06-15T12:00:00Z",
+          "contributionScore": 2.25,
+          "deepRating": {
+            "prNumber": 30002,
+            "consequence": {
+              "rating": 2,
+              "justification": "[FIXTURE] plausible user-facing outcome",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30002",
+              "basis": "inference"
+            },
+            "reach": {
+              "rating": 2,
+              "justification": "[FIXTURE] subsystem-level reach",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30002",
+              "basis": "inference"
+            },
+            "leverage": {
+              "rating": 2,
+              "justification": "[FIXTURE] reusable foundation",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30002",
+              "basis": "inference"
+            },
+            "riskReductionQuality": {
+              "rating": 3,
+              "justification": "[FIXTURE] reliability improvement",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30002",
+              "basis": "inference"
+            },
+            "confidence": "high"
+          },
+          "iterationIntensity": 1.4,
+          "negativeEvidence": []
+        },
+        {
+          "prNumber": 30003,
+          "title": "[FIXTURE] Add feature-flag local evaluation",
+          "url": "https://github.com/PostHog/posthog/pull/30003",
+          "mergedAt": "2026-06-15T12:00:00Z",
+          "contributionScore": 1.75,
+          "deepRating": {
+            "prNumber": 30003,
+            "consequence": {
+              "rating": 2,
+              "justification": "[FIXTURE] plausible user-facing outcome",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30003",
+              "basis": "inference"
+            },
+            "reach": {
+              "rating": 2,
+              "justification": "[FIXTURE] subsystem-level reach",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30003",
+              "basis": "inference"
+            },
+            "leverage": {
+              "rating": 2,
+              "justification": "[FIXTURE] reusable foundation",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30003",
+              "basis": "inference"
+            },
+            "riskReductionQuality": {
+              "rating": 1,
+              "justification": "[FIXTURE] reliability improvement",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30003",
+              "basis": "inference"
+            },
+            "confidence": "high"
+          },
+          "iterationIntensity": 1.4,
+          "negativeEvidence": []
+        }
+      ],
+      "reviewedCount": 23
+    },
+    {
+      "login": "fixture-grace",
+      "association": "MEMBER",
+      "portfolioScore": 4.06,
+      "computedLine": "Portfolio 4.06 = 2.5 (PR #30011) + 0.5×2.25 + 0.25×1.75",
+      "impactThesis": "[FIXTURE] Closed the top reliability gaps in session replay ingestion",
+      "contributions": [
+        {
+          "prNumber": 30011,
+          "title": "[FIXTURE] Rework query engine caching layer",
+          "url": "https://github.com/PostHog/posthog/pull/30011",
+          "mergedAt": "2026-06-15T12:00:00Z",
+          "contributionScore": 2.5,
+          "deepRating": {
+            "prNumber": 30011,
+            "consequence": {
+              "rating": 3,
+              "justification": "[FIXTURE] plausible user-facing outcome",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30011",
+              "basis": "inference"
+            },
+            "reach": {
+              "rating": 3,
+              "justification": "[FIXTURE] subsystem-level reach",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30011",
+              "basis": "inference"
+            },
+            "leverage": {
+              "rating": 2,
+              "justification": "[FIXTURE] reusable foundation",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30011",
+              "basis": "inference"
+            },
+            "riskReductionQuality": {
+              "rating": 2,
+              "justification": "[FIXTURE] reliability improvement",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30011",
+              "basis": "inference"
+            },
+            "confidence": "high",
+            "counterfactual": "[FIXTURE] query latency would remain 3x higher on large workspaces"
+          },
+          "iterationIntensity": 1.4,
+          "negativeEvidence": []
+        },
+        {
+          "prNumber": 30012,
+          "title": "[FIXTURE] Fix session replay ingestion race",
+          "url": "https://github.com/PostHog/posthog/pull/30012",
+          "mergedAt": "2026-06-15T12:00:00Z",
+          "contributionScore": 2.25,
+          "deepRating": {
+            "prNumber": 30012,
+            "consequence": {
+              "rating": 2,
+              "justification": "[FIXTURE] plausible user-facing outcome",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30012",
+              "basis": "inference"
+            },
+            "reach": {
+              "rating": 2,
+              "justification": "[FIXTURE] subsystem-level reach",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30012",
+              "basis": "inference"
+            },
+            "leverage": {
+              "rating": 2,
+              "justification": "[FIXTURE] reusable foundation",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30012",
+              "basis": "inference"
+            },
+            "riskReductionQuality": {
+              "rating": 3,
+              "justification": "[FIXTURE] reliability improvement",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30012",
+              "basis": "inference"
+            },
+            "confidence": "high"
+          },
+          "iterationIntensity": 1.4,
+          "negativeEvidence": []
+        },
+        {
+          "prNumber": 30013,
+          "title": "[FIXTURE] Add feature-flag local evaluation",
+          "url": "https://github.com/PostHog/posthog/pull/30013",
+          "mergedAt": "2026-06-15T12:00:00Z",
+          "contributionScore": 1.75,
+          "deepRating": {
+            "prNumber": 30013,
+            "consequence": {
+              "rating": 2,
+              "justification": "[FIXTURE] plausible user-facing outcome",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30013",
+              "basis": "inference"
+            },
+            "reach": {
+              "rating": 2,
+              "justification": "[FIXTURE] subsystem-level reach",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30013",
+              "basis": "inference"
+            },
+            "leverage": {
+              "rating": 2,
+              "justification": "[FIXTURE] reusable foundation",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30013",
+              "basis": "inference"
+            },
+            "riskReductionQuality": {
+              "rating": 1,
+              "justification": "[FIXTURE] reliability improvement",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30013",
+              "basis": "inference"
+            },
+            "confidence": "high"
+          },
+          "iterationIntensity": 1.4,
+          "negativeEvidence": []
+        }
+      ],
+      "reviewedCount": 23
+    },
+    {
+      "login": "fixture-alan",
+      "association": "CONTRIBUTOR",
+      "portfolioScore": 3.88,
+      "computedLine": "Portfolio 3.88 = 2.5 (PR #30021) + 0.5×2 + 0.25×1.5",
+      "impactThesis": "[FIXTURE] Shipped local feature-flag evaluation used by every SDK",
+      "contributions": [
+        {
+          "prNumber": 30021,
+          "title": "[FIXTURE] Rework query engine caching layer",
+          "url": "https://github.com/PostHog/posthog/pull/30021",
+          "mergedAt": "2026-06-15T12:00:00Z",
+          "contributionScore": 2.5,
+          "deepRating": {
+            "prNumber": 30021,
+            "consequence": {
+              "rating": 3,
+              "justification": "[FIXTURE] plausible user-facing outcome",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30021",
+              "basis": "inference"
+            },
+            "reach": {
+              "rating": 3,
+              "justification": "[FIXTURE] subsystem-level reach",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30021",
+              "basis": "inference"
+            },
+            "leverage": {
+              "rating": 2,
+              "justification": "[FIXTURE] reusable foundation",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30021",
+              "basis": "inference"
+            },
+            "riskReductionQuality": {
+              "rating": 2,
+              "justification": "[FIXTURE] reliability improvement",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30021",
+              "basis": "inference"
+            },
+            "confidence": "high",
+            "counterfactual": "[FIXTURE] query latency would remain 3x higher on large workspaces"
+          },
+          "iterationIntensity": 1.4,
+          "negativeEvidence": []
+        },
+        {
+          "prNumber": 30022,
+          "title": "[FIXTURE] Fix session replay ingestion race",
+          "url": "https://github.com/PostHog/posthog/pull/30022",
+          "mergedAt": "2026-06-15T12:00:00Z",
+          "contributionScore": 2,
+          "deepRating": {
+            "prNumber": 30022,
+            "consequence": {
+              "rating": 2,
+              "justification": "[FIXTURE] plausible user-facing outcome",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30022",
+              "basis": "inference"
+            },
+            "reach": {
+              "rating": 2,
+              "justification": "[FIXTURE] subsystem-level reach",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30022",
+              "basis": "inference"
+            },
+            "leverage": {
+              "rating": 2,
+              "justification": "[FIXTURE] reusable foundation",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30022",
+              "basis": "inference"
+            },
+            "riskReductionQuality": {
+              "rating": 3,
+              "justification": "[FIXTURE] reliability improvement",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30022",
+              "basis": "inference"
+            },
+            "confidence": "high"
+          },
+          "iterationIntensity": 1.4,
+          "negativeEvidence": []
+        },
+        {
+          "prNumber": 30023,
+          "title": "[FIXTURE] Add feature-flag local evaluation",
+          "url": "https://github.com/PostHog/posthog/pull/30023",
+          "mergedAt": "2026-06-15T12:00:00Z",
+          "contributionScore": 1.5,
+          "deepRating": {
+            "prNumber": 30023,
+            "consequence": {
+              "rating": 2,
+              "justification": "[FIXTURE] plausible user-facing outcome",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30023",
+              "basis": "inference"
+            },
+            "reach": {
+              "rating": 2,
+              "justification": "[FIXTURE] subsystem-level reach",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30023",
+              "basis": "inference"
+            },
+            "leverage": {
+              "rating": 2,
+              "justification": "[FIXTURE] reusable foundation",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30023",
+              "basis": "inference"
+            },
+            "riskReductionQuality": {
+              "rating": 1,
+              "justification": "[FIXTURE] reliability improvement",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30023",
+              "basis": "inference"
+            },
+            "confidence": "high"
+          },
+          "iterationIntensity": 1.4,
+          "negativeEvidence": []
+        }
+      ],
+      "reviewedCount": 23
+    },
+    {
+      "login": "fixture-edsger",
+      "association": "MEMBER",
+      "portfolioScore": 3.63,
+      "computedLine": "Portfolio 3.63 = 2.25 (PR #30031) + 0.5×2 + 0.25×1.5",
+      "impactThesis": "[FIXTURE] Simplified the most volatile area of the pipeline codebase",
+      "contributions": [
+        {
+          "prNumber": 30031,
+          "title": "[FIXTURE] Rework query engine caching layer",
+          "url": "https://github.com/PostHog/posthog/pull/30031",
+          "mergedAt": "2026-06-15T12:00:00Z",
+          "contributionScore": 2.25,
+          "deepRating": {
+            "prNumber": 30031,
+            "consequence": {
+              "rating": 3,
+              "justification": "[FIXTURE] plausible user-facing outcome",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30031",
+              "basis": "inference"
+            },
+            "reach": {
+              "rating": 3,
+              "justification": "[FIXTURE] subsystem-level reach",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30031",
+              "basis": "inference"
+            },
+            "leverage": {
+              "rating": 2,
+              "justification": "[FIXTURE] reusable foundation",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30031",
+              "basis": "inference"
+            },
+            "riskReductionQuality": {
+              "rating": 2,
+              "justification": "[FIXTURE] reliability improvement",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30031",
+              "basis": "inference"
+            },
+            "confidence": "high",
+            "counterfactual": "[FIXTURE] query latency would remain 3x higher on large workspaces"
+          },
+          "iterationIntensity": 1.4,
+          "negativeEvidence": []
+        },
+        {
+          "prNumber": 30032,
+          "title": "[FIXTURE] Fix session replay ingestion race",
+          "url": "https://github.com/PostHog/posthog/pull/30032",
+          "mergedAt": "2026-06-15T12:00:00Z",
+          "contributionScore": 2,
+          "deepRating": {
+            "prNumber": 30032,
+            "consequence": {
+              "rating": 2,
+              "justification": "[FIXTURE] plausible user-facing outcome",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30032",
+              "basis": "inference"
+            },
+            "reach": {
+              "rating": 2,
+              "justification": "[FIXTURE] subsystem-level reach",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30032",
+              "basis": "inference"
+            },
+            "leverage": {
+              "rating": 2,
+              "justification": "[FIXTURE] reusable foundation",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30032",
+              "basis": "inference"
+            },
+            "riskReductionQuality": {
+              "rating": 3,
+              "justification": "[FIXTURE] reliability improvement",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30032",
+              "basis": "inference"
+            },
+            "confidence": "high"
+          },
+          "iterationIntensity": 1.4,
+          "negativeEvidence": []
+        },
+        {
+          "prNumber": 30033,
+          "title": "[FIXTURE] Add feature-flag local evaluation",
+          "url": "https://github.com/PostHog/posthog/pull/30033",
+          "mergedAt": "2026-06-15T12:00:00Z",
+          "contributionScore": 1.5,
+          "deepRating": {
+            "prNumber": 30033,
+            "consequence": {
+              "rating": 2,
+              "justification": "[FIXTURE] plausible user-facing outcome",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30033",
+              "basis": "inference"
+            },
+            "reach": {
+              "rating": 2,
+              "justification": "[FIXTURE] subsystem-level reach",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30033",
+              "basis": "inference"
+            },
+            "leverage": {
+              "rating": 2,
+              "justification": "[FIXTURE] reusable foundation",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30033",
+              "basis": "inference"
+            },
+            "riskReductionQuality": {
+              "rating": 1,
+              "justification": "[FIXTURE] reliability improvement",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30033",
+              "basis": "inference"
+            },
+            "confidence": "high"
+          },
+          "iterationIntensity": 1.4,
+          "negativeEvidence": []
+        }
+      ],
+      "reviewedCount": 23
+    },
+    {
+      "login": "fixture-barbara",
+      "association": "MEMBER",
+      "portfolioScore": 3.5,
+      "computedLine": "Portfolio 3.5 = 2.25 (PR #30041) + 0.5×1.75 + 0.25×1.5",
+      "impactThesis": "[FIXTURE] Landed the abstraction that unblocked three product teams",
+      "contributions": [
+        {
+          "prNumber": 30041,
+          "title": "[FIXTURE] Rework query engine caching layer",
+          "url": "https://github.com/PostHog/posthog/pull/30041",
+          "mergedAt": "2026-06-15T12:00:00Z",
+          "contributionScore": 2.25,
+          "deepRating": {
+            "prNumber": 30041,
+            "consequence": {
+              "rating": 3,
+              "justification": "[FIXTURE] plausible user-facing outcome",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30041",
+              "basis": "inference"
+            },
+            "reach": {
+              "rating": 3,
+              "justification": "[FIXTURE] subsystem-level reach",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30041",
+              "basis": "inference"
+            },
+            "leverage": {
+              "rating": 2,
+              "justification": "[FIXTURE] reusable foundation",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30041",
+              "basis": "inference"
+            },
+            "riskReductionQuality": {
+              "rating": 2,
+              "justification": "[FIXTURE] reliability improvement",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30041",
+              "basis": "inference"
+            },
+            "confidence": "high",
+            "counterfactual": "[FIXTURE] query latency would remain 3x higher on large workspaces"
+          },
+          "iterationIntensity": 1.4,
+          "negativeEvidence": []
+        },
+        {
+          "prNumber": 30042,
+          "title": "[FIXTURE] Fix session replay ingestion race",
+          "url": "https://github.com/PostHog/posthog/pull/30042",
+          "mergedAt": "2026-06-15T12:00:00Z",
+          "contributionScore": 1.75,
+          "deepRating": {
+            "prNumber": 30042,
+            "consequence": {
+              "rating": 2,
+              "justification": "[FIXTURE] plausible user-facing outcome",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30042",
+              "basis": "inference"
+            },
+            "reach": {
+              "rating": 2,
+              "justification": "[FIXTURE] subsystem-level reach",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30042",
+              "basis": "inference"
+            },
+            "leverage": {
+              "rating": 2,
+              "justification": "[FIXTURE] reusable foundation",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30042",
+              "basis": "inference"
+            },
+            "riskReductionQuality": {
+              "rating": 3,
+              "justification": "[FIXTURE] reliability improvement",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30042",
+              "basis": "inference"
+            },
+            "confidence": "high"
+          },
+          "iterationIntensity": 1.4,
+          "negativeEvidence": []
+        },
+        {
+          "prNumber": 30043,
+          "title": "[FIXTURE] Add feature-flag local evaluation",
+          "url": "https://github.com/PostHog/posthog/pull/30043",
+          "mergedAt": "2026-06-15T12:00:00Z",
+          "contributionScore": 1.5,
+          "deepRating": {
+            "prNumber": 30043,
+            "consequence": {
+              "rating": 2,
+              "justification": "[FIXTURE] plausible user-facing outcome",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30043",
+              "basis": "inference"
+            },
+            "reach": {
+              "rating": 2,
+              "justification": "[FIXTURE] subsystem-level reach",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30043",
+              "basis": "inference"
+            },
+            "leverage": {
+              "rating": 2,
+              "justification": "[FIXTURE] reusable foundation",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30043",
+              "basis": "inference"
+            },
+            "riskReductionQuality": {
+              "rating": 1,
+              "justification": "[FIXTURE] reliability improvement",
+              "evidenceUrl": "https://github.com/PostHog/posthog/pull/30043",
+              "basis": "inference"
+            },
+            "confidence": "high"
+          },
+          "iterationIntensity": 1.4,
+          "negativeEvidence": []
+        }
+      ],
+      "reviewedCount": 23
+    }
+  ],
+  "nextConsidered": [
+    {
+      "login": "fixture-donald",
+      "portfolioScore": 3.19,
+      "bestPrUrl": "https://github.com/PostHog/posthog/pull/30051"
+    },
+    {
+      "login": "fixture-margaret",
+      "portfolioScore": 3.06,
+      "bestPrUrl": "https://github.com/PostHog/posthog/pull/30052"
+    },
+    {
+      "login": "fixture-john",
+      "portfolioScore": 2.94,
+      "bestPrUrl": "https://github.com/PostHog/posthog/pull/30053"
+    },
+    {
+      "login": "fixture-tim",
+      "portfolioScore": 2.81,
+      "bestPrUrl": "https://github.com/PostHog/posthog/pull/30054"
+    },
+    {
+      "login": "fixture-radia",
+      "portfolioScore": 2.69,
+      "bestPrUrl": "https://github.com/PostHog/posthog/pull/30055"
+    }
+  ],
+  "signalsNotScored": [
+    {
+      "signal": "Line-level code survival",
+      "wouldMeasure": "did the code persist or get overwritten",
+      "whyExcluded": "blame archaeology exceeds budget; false 'overwritten' tags are worse than none"
+    },
+    {
+      "signal": "Repo-wide churn scoring",
+      "wouldMeasure": "rework as a mechanical score",
+      "whyExcluded": "cannot distinguish healthy iteration from thrash without validation"
+    },
+    {
+      "signal": "Issue-thread stewardship",
+      "wouldMeasure": "clarification and triage labor",
+      "whyExcluded": "not attributable to a rankable unit in this pipeline"
+    },
+    {
+      "signal": "Review stewardship as a ranked lane",
+      "wouldMeasure": "review depth and influence",
+      "whyExcluded": "requires review-thread analysis over all PRs; top future signal"
+    },
+    {
+      "signal": "AI-assistance attribution",
+      "wouldMeasure": "human vs AI authorship",
+      "whyExcluded": "not observable in public data"
+    },
+    {
+      "signal": "Streaks / consistency gamification",
+      "wouldMeasure": "activity cadence",
+      "whyExcluded": "volume metrics wearing a fun hat — the family this methodology rejects"
+    }
+  ],
+  "methodologyNote": "GitHub-observable impact, not total performance. Every merged PR in the frozen 90-day window was individually triaged against anchored examples; the top 10 contributors were deep-rated on cited evidence by a single judge; 5 published. Association is not employment."
+}
