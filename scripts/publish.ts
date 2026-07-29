@@ -373,6 +373,13 @@ function main() {
     ...(existsSync("data/analysis/pulse.json")
       ? { pulse: JSON.parse(readFileSync("data/analysis/pulse.json", "utf8")) as unknown }
       : {}),
+    ...(existsSync("data/analysis/churn-graph-published.json")
+      ? {
+          churnGraph: JSON.parse(
+            readFileSync("data/analysis/churn-graph-published.json", "utf8")
+          ) as unknown,
+        }
+      : {}),
   };
 
   if (errors.length) {
