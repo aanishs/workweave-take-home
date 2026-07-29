@@ -1,0 +1,2380 @@
+[
+  {
+    "login": "webjunkie",
+    "association": "CONTRIBUTOR",
+    "provisionalScore": 8.75,
+    "reviewedCount": 226,
+    "reviewedQuery": "repo:PostHog/posthog is:pr is:merged merged:2026-04-30T01:08:25Z..2026-07-29T01:08:25Z reviewed-by:webjunkie -author:webjunkie",
+    "flagged": false,
+    "ratings": [
+      {
+        "prNumber": 52408,
+        "consequence": {
+          "rating": 3,
+          "justification": "Fail-closed ORM access plausibly prevents cross-tenant data exposure by raising instead of silently returning unscoped rows.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/52408",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 3,
+          "justification": "The change spans 57 files and applies a tenant-isolation framework across models, APIs, routing, and background tasks.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/52408",
+          "basis": "fact"
+        },
+        "leverage": {
+          "rating": 3,
+          "justification": "Reusable context managers, decorators, managers, querysets, base models, Semgrep rules, and coverage checks form a foundation for broader adoption.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/52408",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 3,
+          "justification": "Successful checks, an approval, fail-closed defaults, explicit escape hatches, static-analysis rules, and tests collectively add active guardrails despite rollout concerns.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/52408",
+          "basis": "inference"
+        },
+        "confidence": "high",
+        "counterfactual": "Without this work, tenant scoping would likely remain dependent on code review, leaving accidental unscoped ORM queries able to return cross-team data."
+      },
+      {
+        "prNumber": 68872,
+        "consequence": {
+          "rating": 2,
+          "justification": "Consolidating divergent ownership sources and parsers plausibly makes reviewer assignment and ownership tooling more consistent across the repository.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/68872",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 3,
+          "justification": "The PR changes 74 files and serves four named consumers: reviewer auto-assignment, hogli lint, the ownership skill, and Stamphog.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/68872",
+          "basis": "fact"
+        },
+        "leverage": {
+          "rating": 3,
+          "justification": "A canonical distributed format and standalone resolver package explicitly provide shared infrastructure for current and future ownership consumers.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/68872",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 1,
+          "justification": "The PR drew extensive review and an approval, but its recorded check state is FAILURE, indicating unresolved or unclear landing friction.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/68872",
+          "basis": "fact"
+        },
+        "confidence": "high",
+        "counterfactual": "Without this work, ownership consumers would likely continue interpreting multiple metadata sources independently, preserving semantic drift and ordering footguns."
+      },
+      {
+        "prNumber": 70407,
+        "consequence": {
+          "rating": 2,
+          "justification": "The hosted GitHub App review flow and Slack digest plausibly create a meaningful new product capability, but the record does not show adoption or observed outcomes.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/70407",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The implementation spans 112 files and introduces a full product subsystem, while explicitly remaining off the posthog/posthog review path initially.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/70407",
+          "basis": "fact"
+        },
+        "leverage": {
+          "rating": 3,
+          "justification": "The hosted webhook, Temporal workflow, repository policy, and shared sandbox establish infrastructure intended to enable review service adoption by other repositories.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/70407",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 2,
+          "justification": "Successful checks and extensive review support a clean landing, while HMAC isolation, deduplication, trusted default-branch policy loading, and sandboxing address key execution risks.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/70407",
+          "basis": "inference"
+        },
+        "confidence": "medium"
+      }
+    ]
+  },
+  {
+    "login": "Gilbert09",
+    "association": "MEMBER",
+    "provisionalScore": 8.5,
+    "reviewedCount": 291,
+    "reviewedQuery": "repo:PostHog/posthog is:pr is:merged merged:2026-04-30T01:08:25Z..2026-07-29T01:08:25Z reviewed-by:Gilbert09 -author:Gilbert09",
+    "flagged": false,
+    "ratings": [
+      {
+        "prNumber": 72023,
+        "consequence": {
+          "rating": 3,
+          "justification": "The migration plausibly delivers security and reliability gains by preventing off-host requests, secret leakage, and common connector failure modes across roughly 130 sources.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/72023",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The PR says it “Migrates ~130 hand-rolled data-warehouse source connectors” but remains within the data-warehouse product area.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/72023",
+          "basis": "fact"
+        },
+        "leverage": {
+          "rating": 3,
+          "justification": "It adds shared, “additive and opt-in” framework capabilities for pagination, authentication, retries, dependent resources, host pinning, and redaction.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/72023",
+          "basis": "fact"
+        },
+        "riskReductionQuality": {
+          "rating": 3,
+          "justification": "Successful checks, 15 reviews, source-specific tests, and explicit SSRF and secret-redaction guardrails indicate clean execution that actively removes footguns.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/72023",
+          "basis": "fact"
+        },
+        "confidence": "high",
+        "counterfactual": "Without this work, PostHog would likely retain duplicated connector machinery and broader exposure to inconsistent retry, pagination, SSRF, and secret-handling behavior across warehouse sources."
+      },
+      {
+        "prNumber": 73588,
+        "consequence": {
+          "rating": 3,
+          "justification": "The new execution path plausibly prevents warehouse-sync deadlocks and worker OOMs on large Delta tables while preserving atomic, idempotent writes.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/73588",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The PR replaces the incremental Delta merge execution path for the warehouse-sync subsystem rather than a single connector or the whole PostHog platform.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/73588",
+          "basis": "fact"
+        },
+        "leverage": {
+          "rating": 3,
+          "justification": "It “Adds `rust/deltalite`, a library crate” with reusable core logic and workspace integration, establishing a foundation for streaming partition upserts.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/73588",
+          "basis": "fact"
+        },
+        "riskReductionQuality": {
+          "rating": 3,
+          "justification": "Successful checks, 24 reviews, 39 Rust unit tests, bounded-memory streaming, atomic commits, and idempotency tags show tested execution with explicit reliability guardrails.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/73588",
+          "basis": "fact"
+        },
+        "confidence": "high",
+        "counterfactual": "Without this work, large incremental warehouse syncs would likely remain vulnerable to the reproduced bounded-memory deadlock or unbounded-memory worker OOMs."
+      },
+      {
+        "prNumber": 55946,
+        "consequence": {
+          "rating": 1,
+          "justification": "The refactor plausibly improves maintainability and test reliability for MySQL, but it changes only the reference implementation and leaves six other SQL sources unchanged.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/55946",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 1,
+          "justification": "The body states, “This PR collapses that for MySQL” and “The other six SQL sources are unchanged,” limiting current adoption to one source component.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/55946",
+          "basis": "fact"
+        },
+        "leverage": {
+          "rating": 3,
+          "justification": "The new `SQLSourceImplementation` is described as “the driver contract every SQL source implements,” with six additional migrations anticipated in follow-ups.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/55946",
+          "basis": "fact"
+        },
+        "riskReductionQuality": {
+          "rating": 3,
+          "justification": "Successful checks, approval with only minor comments, shared query tests, and real-MySQL `testcontainers` coverage actively reduce abstraction and integration-test risk.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/55946",
+          "basis": "fact"
+        },
+        "confidence": "medium"
+      }
+    ]
+  },
+  {
+    "login": "andrewm4894",
+    "association": "MEMBER",
+    "provisionalScore": 8,
+    "reviewedCount": 264,
+    "reviewedQuery": "repo:PostHog/posthog is:pr is:merged merged:2026-04-30T01:08:25Z..2026-07-29T01:08:25Z reviewed-by:andrewm4894 -author:andrewm4894",
+    "flagged": false,
+    "ratings": [
+      {
+        "prNumber": 57757,
+        "consequence": {
+          "rating": 2,
+          "justification": "The sandboxed scout runtime plausibly adds a meaningful Signals capability, although the record states that no team was enabled at merge.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57757",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The change spans the Signals product area and its Temporal, permission, scope, OAuth, and frontend integrations rather than the entire shared platform.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57757",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 3,
+          "justification": "The runtime, coordinator, durable memory, tool surfaces, and skill seeding form a foundation for enrolling teams and extending the scout fleet.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/issues/57939",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 3,
+          "justification": "Successful checks, extensive review, targeted tests, sandbox-only write scope, and the wildcard-token guard indicate clean execution that actively constrains privileged writes.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57757",
+          "basis": "inference"
+        },
+        "confidence": "medium"
+      },
+      {
+        "prNumber": 54588,
+        "consequence": {
+          "rating": 2,
+          "justification": "The Tagger model and CRUD API plausibly provide a meaningful new LLM Analytics capability, though this PR is explicitly only the data layer of a larger stack.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/54588",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The model, API, taxonomy, generated clients, and worker reload hook span the LLM Analytics product area and supporting subsystems.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/54588",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 3,
+          "justification": "The persistent model, API, lifecycle separation, generated clients, and Redis reload mechanism establish primitives that later workflow, scheduler, and frontend work can build upon.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/54588",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 2,
+          "justification": "The PR merged with successful checks and substantial review activity, with no explicit revert or corrective follow-up in the supplied record.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/54588",
+          "basis": "inference"
+        },
+        "confidence": "medium"
+      },
+      {
+        "prNumber": 54589,
+        "consequence": {
+          "rating": 2,
+          "justification": "Executing LLM and Hog taggers, emitting tag events, and enforcing trial quotas plausibly turns the Tagger data layer into a meaningful operational capability.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/54589",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The workflow affects tag execution, event emission, quota handling, email notifications, and Temporal worker registration across the LLM Analytics subsystem.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/54589",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 2,
+          "justification": "The workflow and supporting activities provide reusable execution structure for taggers, but remain specialized to this feature rather than a general platform.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/54589",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 1,
+          "justification": "The supplied record explicitly reports \"checks: FAILURE,\" so the merge carries execution friction despite tests, reviews, and quota safeguards described in the PR.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/54589",
+          "basis": "fact"
+        },
+        "confidence": "medium"
+      }
+    ]
+  },
+  {
+    "login": "jose-sequeira",
+    "association": "CONTRIBUTOR",
+    "provisionalScore": 8,
+    "reviewedCount": 78,
+    "reviewedQuery": "repo:PostHog/posthog is:pr is:merged merged:2026-04-30T01:08:25Z..2026-07-29T01:08:25Z reviewed-by:jose-sequeira -author:jose-sequeira",
+    "flagged": false,
+    "ratings": [
+      {
+        "prNumber": 72823,
+        "consequence": {
+          "rating": 2,
+          "justification": "Folding recurring $identify merge storms into a single transaction plausibly reduces ingestion-analytics lag and database contention.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/72823",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The 38-file change spans the ingestion pipeline, person stores, transaction repositories, cohorts, and feature-flag overrides.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/72823",
+          "basis": "fact"
+        },
+        "leverage": {
+          "rating": 3,
+          "justification": "It adds a reusable \"prescan hook\" and \"batched repository primitives\" that can support further grouped ingestion optimizations.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/72823",
+          "basis": "fact"
+        },
+        "riskReductionQuality": {
+          "rating": 3,
+          "justification": "Checks were \"SUCCESS,\" while default-off flagging, a team allowlist, and \"deterministic lock ordering\" provide explicit rollout and concurrency guardrails.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/72823",
+          "basis": "fact"
+        },
+        "confidence": "medium"
+      },
+      {
+        "prNumber": 58802,
+        "consequence": {
+          "rating": 3,
+          "justification": "Coordinated concurrency limits and backpressure plausibly prevent the described silent loss of ingestion batches after transport retries and offset advancement.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/58802",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The nine-file change coordinates the Rust consumer, Node.js workers, transport, pipeline configuration, and ingestion API server.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/58802",
+          "basis": "fact"
+        },
+        "leverage": {
+          "rating": 2,
+          "justification": "A shared \"INGESTION_WORKER_CONCURRENT_BATCHES\" contract and per-worker semaphore establish reusable concurrency control across both ingestion services.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/58802",
+          "basis": "fact"
+        },
+        "riskReductionQuality": {
+          "rating": 3,
+          "justification": "Checks were \"SUCCESS,\" an approving review said \"LGTM,\" and transport integration coverage accompanies guardrails against retry-driven batch loss.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/58802",
+          "basis": "fact"
+        },
+        "confidence": "high",
+        "counterfactual": "Without this work, PostHog would likely remain exposed to network-failure retry loops that can exhaust retries, fail to commit offsets, and silently advance past ingestion messages."
+      },
+      {
+        "prNumber": 60223,
+        "consequence": {
+          "rating": 2,
+          "justification": "Worker-lifetime caches with batch-aware release plausibly preserve cross-batch caching while preventing concurrent batches from evicting each other's entries.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/60223",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The 47-file change spans analytics and AI ingestion subpipelines, person and group stores, event-processing steps, and associated tests.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/60223",
+          "basis": "fact"
+        },
+        "leverage": {
+          "rating": 3,
+          "justification": "The new \"flush() + releaseBatch(batchId) + shutdown()\" lifecycle creates a reusable foundation for persistent stores under concurrent batch processing.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/60223",
+          "basis": "fact"
+        },
+        "riskReductionQuality": {
+          "rating": 2,
+          "justification": "Checks were \"SUCCESS\" and tests are represented, but 15 review threads and a \"CHANGES_REQUESTED\" review show material landing friction.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/60223",
+          "basis": "fact"
+        },
+        "confidence": "medium"
+      }
+    ]
+  },
+  {
+    "login": "matheus-vb",
+    "association": "MEMBER",
+    "provisionalScore": 8,
+    "reviewedCount": 51,
+    "reviewedQuery": "repo:PostHog/posthog is:pr is:merged merged:2026-04-30T01:08:25Z..2026-07-29T01:08:25Z reviewed-by:matheus-vb -author:matheus-vb",
+    "flagged": false,
+    "ratings": [
+      {
+        "prNumber": 61317,
+        "consequence": {
+          "rating": 2,
+          "justification": "The stream-native cohorts MVP plausibly removes major scaling ceilings from write amplification, periodic full recomputation, and ClickHouse diff-query memory pressure, but no observed rollout outcome is documented.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/61317",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 3,
+          "justification": "The 186-file change spans cohort membership, ingestion, person merging, Kafka configuration, and flag-evaluation infrastructure, indicating shared-platform reach.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/61317",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 3,
+          "justification": "A stream-native cohort architecture is foundational infrastructure intended to support broader rollout and future cohort processing work.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/61317",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 2,
+          "justification": "Checks were SUCCESS, the PR drew 15 reviews and 68 review threads, and an initial blocking item was followed by approval with no explicit revert or follow-up reference.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/61317",
+          "basis": "fact"
+        },
+        "confidence": "medium"
+      },
+      {
+        "prNumber": 58460,
+        "consequence": {
+          "rating": 2,
+          "justification": "The PR plausibly delivers a meaningful deployments backend through project management and deployment lifecycle actions including redeploy, rollback, cancel, logs, and events, though the frontend remained scaffolded.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/58460",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The 52-file change establishes a complete deployments product-area backend across models, APIs, adapters, RBAC, migrations, and integrations.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/58460",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 3,
+          "justification": "The stated \"full v1 surface,\" domain contracts, adapter layer, and lifecycle API form a foundation on which deployment frontends and additional providers can build.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/58460",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 3,
+          "justification": "Checks were SUCCESS, 17 reviews and 23 threads scrutinized the work, while encrypted credentials, an append-only audit log, and the DB-level \"one_active_deployment_per_project\" constraint actively reduce risk.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/58460",
+          "basis": "fact"
+        },
+        "confidence": "medium"
+      },
+      {
+        "prNumber": 58882,
+        "consequence": {
+          "rating": 2,
+          "justification": "Correcting the writer/reader Redis mismatch plausibly removes a recurring cause of multi-second /flags p99/p999 latency spikes, but no post-merge latency result is provided.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/58882",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 3,
+          "justification": "Because the fix affects the shared /flags configuration-serving path and the dedicated Redis cache consumed by the Rust feature-flags service, it plausibly reaches many flag-evaluation clients.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/58882",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 1,
+          "justification": "The fallback-aware cache-alias behavior is modestly reusable, but the contribution primarily repairs one specific remote-config cache mismatch.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/58882",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 3,
+          "justification": "Checks were SUCCESS, an approving review was recorded, dedicated tests were added, and the change directly removes the documented cache footgun while preserving dev and test fallback behavior.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/58882",
+          "basis": "fact"
+        },
+        "confidence": "high",
+        "counterfactual": "Without this work, PostHog would likely continue sending most array/config.json cache reads to S3 and remain exposed to recurring multi-second /flags tail-latency spikes when S3 slowed."
+      }
+    ]
+  },
+  {
+    "login": "yasen-posthog",
+    "association": "CONTRIBUTOR",
+    "provisionalScore": 8,
+    "reviewedCount": 62,
+    "reviewedQuery": "repo:PostHog/posthog is:pr is:merged merged:2026-04-30T01:08:25Z..2026-07-29T01:08:25Z reviewed-by:yasen-posthog -author:yasen-posthog",
+    "flagged": false,
+    "ratings": [
+      {
+        "prNumber": 67329,
+        "consequence": {
+          "rating": 3,
+          "justification": "Closing approval bypasses across scheduled changes, experiments, copying, creation, and direct edits plausibly hardens a consequential authorization control.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/67329",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The change spans the approvals subsystem and essentially every feature-flag mutation path, but is not a repository-wide shared platform change.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/67329",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 2,
+          "justification": "A fail-closed gate based on validated changes and a bypass-matrix suite provide a reusable enforcement pattern for multiple mutation paths.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/67329",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 3,
+          "justification": "Checks succeeded, about 60 backend tests were added, and the change actively removes authorization footguns while covering the bypass matrix.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/67329",
+          "basis": "inference"
+        },
+        "confidence": "high",
+        "counterfactual": "Without this work, feature-flag policies would likely remain bypassable through several sibling write paths despite appearing enforced on direct edits."
+      },
+      {
+        "prNumber": 56037,
+        "consequence": {
+          "rating": 3,
+          "justification": "Adding data-warehouse RBAC and closing saved-query and project-wide mutation bypasses plausibly delivers substantial authorization hardening.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/56037",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The work covers numerous data-warehouse APIs, resources, joins, modeling jobs, lineage, and provisioning within one broad product subsystem.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/56037",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 3,
+          "justification": "Registering `warehouse_objects` as an RBAC resource creates an explicit access-control foundation inherited by warehouse tables and views.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/56037",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 3,
+          "justification": "Successful checks, an approving review, targeted access-control tests, and removal of multiple authorization bypasses indicate clean execution that actively reduces risk.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/56037",
+          "basis": "inference"
+        },
+        "confidence": "high",
+        "counterfactual": "Without this work, Advanced Permissions customers would likely remain unable to reliably restrict warehouse changes, with several APIs continuing to bypass project access controls."
+      },
+      {
+        "prNumber": 57364,
+        "consequence": {
+          "rating": 2,
+          "justification": "Actionable in-app diagnostics for DNS, certificates, HTTP-01, event delivery, and expiry plausibly eliminate recurring support-dependent troubleshooting for reverse proxies.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57364",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The capability spans the managed-proxy backend, settings UI, Max, and MCP, giving it product-area reach without becoming a general shared platform.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57364",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 2,
+          "justification": "The typed diagnostic endpoint is reused through the in-app report, MCP tool, and contextual Max tool, making it more than a one-off UI addition.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57364",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 2,
+          "justification": "Successful checks, substantial review activity, and dedicated diagnostic tests support a clean landing, but no observed reliability outcome or explicit follow-up evidence is provided.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57364",
+          "basis": "inference"
+        },
+        "confidence": "medium"
+      }
+    ]
+  },
+  {
+    "login": "mayteio",
+    "association": "CONTRIBUTOR",
+    "provisionalScore": 8,
+    "reviewedCount": 115,
+    "reviewedQuery": "repo:PostHog/posthog is:pr is:merged merged:2026-04-30T01:08:25Z..2026-07-29T01:08:25Z reviewed-by:mayteio -author:mayteio",
+    "flagged": false,
+    "ratings": [
+      {
+        "prNumber": 72913,
+        "consequence": {
+          "rating": 3,
+          "justification": "Encrypting API keys and auth headers previously stored as plaintext plausibly prevents sensitive-data exposure across snapshots, revisions, and activity-log diffs.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/72913",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The change spans the Workflows API, worker execution, flow-management services, revisions, drafts, and activity logging.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/72913",
+          "basis": "fact"
+        },
+        "leverage": {
+          "rating": 2,
+          "justification": "It mirrors the reusable \"HogFunction.encrypted_inputs pattern\" and applies secret handling across multiple HogFlow action types and write paths.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/72913",
+          "basis": "fact"
+        },
+        "riskReductionQuality": {
+          "rating": 3,
+          "justification": "The PR removes a plaintext-secret footgun, includes API and service tests, passed checks, and drew 23 reviews with no explicit revert or follow-up reference.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/72913",
+          "basis": "fact"
+        },
+        "confidence": "high",
+        "counterfactual": "Without this work, HogFlow secrets would likely remain exposed in actions JSON, draft snapshots, revisions, and activity-log diffs."
+      },
+      {
+        "prNumber": 60388,
+        "consequence": {
+          "rating": 2,
+          "justification": "Adding tools to create, test, iterate, run, enable, disable, and archive workflows plausibly gives MCP agents a meaningful new product capability.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/60388",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The contribution touches the Workflows backend and frontend schemas plus the shared MCP schema, generated API, and tool registry.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/60388",
+          "basis": "fact"
+        },
+        "leverage": {
+          "rating": 3,
+          "justification": "The \"base MCP tools\" establish a full workflow lifecycle and generated schema foundation on which additional workflow-agent operations can build.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/60388",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 3,
+          "justification": "It adds explicit guardrails including \"No one-shot active creation\" and destructive-action confirmation, while checks succeeded and 12 reviews were recorded.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/60388",
+          "basis": "fact"
+        },
+        "confidence": "medium"
+      },
+      {
+        "prNumber": 61001,
+        "consequence": {
+          "rating": 2,
+          "justification": "Batch execution, scheduling, and blast-radius tooling plausibly enables agents to operate broadcast workflows while controlling audience-scale mistakes.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/61001",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The change spans workflow batch jobs and scheduling, cohorts, generated APIs, MCP schemas, and MCP workflow handlers.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/61001",
+          "basis": "fact"
+        },
+        "leverage": {
+          "rating": 2,
+          "justification": "The new batch tools compose existing REST operations into reusable MCP primitives such as \"workflows-blast-radius\" and \"workflows-run-batch.\"",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/61001",
+          "basis": "fact"
+        },
+        "riskReductionQuality": {
+          "rating": 3,
+          "justification": "The work moves safeguards previously confined to the frontend into API/MCP flows, adds blast-radius controls, passed checks, and drew 13 reviews.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/61001",
+          "basis": "fact"
+        },
+        "confidence": "medium"
+      }
+    ]
+  },
+  {
+    "login": "benjackwhite",
+    "association": "CONTRIBUTOR",
+    "provisionalScore": 8,
+    "reviewedCount": 28,
+    "reviewedQuery": "repo:PostHog/posthog is:pr is:merged merged:2026-04-30T01:08:25Z..2026-07-29T01:08:25Z reviewed-by:benjackwhite -author:benjackwhite",
+    "flagged": false,
+    "ratings": [
+      {
+        "prNumber": 64997,
+        "consequence": {
+          "rating": 3,
+          "justification": "The per-principal identity and approval model plausibly delivers major authorization hardening by replacing an “unverified email” authz signal and adding encrypted credentials with single-use PKCE state.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/64997",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 3,
+          "justification": "The change spans 173 files and lets agents act across “native tools & MCP” for Slack, JWT, PostHog, and other principal sources.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/64997",
+          "basis": "fact"
+        },
+        "leverage": {
+          "rating": 3,
+          "justification": "It introduces “Two pluggable axes,” a generic Oauth2AuthProvider, and an IdentityProvider abstraction intended to support multiple principal sources and credential providers.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/64997",
+          "basis": "fact"
+        },
+        "riskReductionQuality": {
+          "rating": 3,
+          "justification": "Successful checks, 23 reviews, security-review activity, encrypted storage, single-use PKCE state, and removal of the Slack-to-PostHog email-match bridge collectively show clean execution with active guardrails.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/64997",
+          "basis": "fact"
+        },
+        "confidence": "high",
+        "counterfactual": "Without this work, agent actions would likely continue depending on session-owner credentials or unsafe identity bridging instead of principal-bound authorization and approvals."
+      },
+      {
+        "prNumber": 50936,
+        "consequence": {
+          "rating": 2,
+          "justification": "A capture endpoint, Kafka topics, rate limiting, ClickHouse storage, and HogQL support plausibly establish a meaningful new metrics-ingestion capability.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/50936",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The PR adds a “basic ingestion pipeline” across capture, Kafka, ClickHouse, HogQL, and Node configuration, reaching the metrics subsystem rather than a single component.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/50936",
+          "basis": "fact"
+        },
+        "leverage": {
+          "rating": 3,
+          "justification": "Described as “Metrics capture and ingestion scaffolding,” it supplies the storage, transport, query, and service foundations for subsequent metrics work.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/50936",
+          "basis": "fact"
+        },
+        "riskReductionQuality": {
+          "rating": 1,
+          "justification": "The record shows failed checks, a “waiting” label, and testing limited to “built and run locally,” despite substantial review activity and added rate limiting.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/50936",
+          "basis": "fact"
+        },
+        "confidence": "medium"
+      },
+      {
+        "prNumber": 57142,
+        "consequence": {
+          "rating": 3,
+          "justification": "Replacing a design with three validated rebalance race conditions plausibly provides an incident-class reliability gain by preventing revoked-partition work, stranded broker assignments, and offset-store races.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57142",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 3,
+          "justification": "The shared Kafka consumer is used across CDP, ingestion, error tracking, evaluation scheduling, cohorts, and job queues, with both versions retaining common metrics.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57142",
+          "basis": "fact"
+        },
+        "leverage": {
+          "rating": 3,
+          "justification": "A createKafkaConsumer factory, per-service rollout flag, preserved v1 implementation, and shared metrics provide a reusable migration foundation for many consumers.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57142",
+          "basis": "fact"
+        },
+        "riskReductionQuality": {
+          "rating": 3,
+          "justification": "Successful checks, explicit integration tests, an approving review, a reversible per-service flag, and leaving v1 untouched combine clean execution with active rollout-risk reduction.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57142",
+          "basis": "fact"
+        },
+        "confidence": "high",
+        "counterfactual": "Without this work, Kafka-backed services would likely remain exposed to the three validated rebalance races and increasingly risky in-place fixes."
+      }
+    ]
+  },
+  {
+    "login": "sortafreel",
+    "association": "CONTRIBUTOR",
+    "provisionalScore": 8,
+    "reviewedCount": 82,
+    "reviewedQuery": "repo:PostHog/posthog is:pr is:merged merged:2026-04-30T01:08:25Z..2026-07-29T01:08:25Z reviewed-by:sortafreel -author:sortafreel",
+    "flagged": false,
+    "ratings": [
+      {
+        "prNumber": 64651,
+        "consequence": {
+          "rating": 3,
+          "justification": "The automatic multi-pass review and separate finding validation plausibly create a major reliability capability for agent-generated PRs.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/64651",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 3,
+          "justification": "The workflow applies when contributors “Add the `reviewhog` label to a PR,” making it a repository-wide review surface rather than one product component.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/64651",
+          "basis": "fact"
+        },
+        "leverage": {
+          "rating": 3,
+          "justification": "“Per-user customization via skills” and configurable review perspectives establish a foundation that can support future review policies.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/64651",
+          "basis": "fact"
+        },
+        "riskReductionQuality": {
+          "rating": 3,
+          "justification": "“checks: SUCCESS,” 94 reviews, 65 review threads, and a separate validation agent provide unusually strong execution and explicit false-positive guardrails.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/64651",
+          "basis": "fact"
+        },
+        "confidence": "medium"
+      },
+      {
+        "prNumber": 56241,
+        "consequence": {
+          "rating": 2,
+          "justification": "Replacing rate-limited GitHub code search with a synchronized local repository cache plausibly removes a meaningful scaling bottleneck for Signals repo selection.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/56241",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The change spans the Signals agent, integration models, migrations, HogQL schema, and shared async helpers, indicating subsystem-level reach.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/56241",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 3,
+          "justification": "The cache is “exposed via HogQL as `system.integration_repository_cache`,” creating a reusable repository-data interface for code-grounded agents.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/56241",
+          "basis": "fact"
+        },
+        "riskReductionQuality": {
+          "rating": 3,
+          "justification": "“checks: SUCCESS,” dedicated helper and system-table tests, and eviction of orphan rows actively guard cache consistency while avoiding the API cap.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/56241",
+          "basis": "fact"
+        },
+        "confidence": "medium"
+      },
+      {
+        "prNumber": 57655,
+        "consequence": {
+          "rating": 2,
+          "justification": "Replacing an error-prone classifier with code-grounded discovery plausibly produces a noticeable improvement in automatic repository selection for Slack requests.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57655",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The discovery agent is a “shared module” used by the PostHog Code Slack bot and Signals, so the change reaches multiple flows within the code-assistance area.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57655",
+          "basis": "fact"
+        },
+        "leverage": {
+          "rating": 2,
+          "justification": "The module is “also used by Signals,” demonstrating reuse beyond the immediate Slack-bot integration.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57655",
+          "basis": "fact"
+        },
+        "riskReductionQuality": {
+          "rating": 2,
+          "justification": "“checks: SUCCESS,” 22 reviews, 30 review threads, evaluation code, and targeted tests support a clean landing, but no observed risk-reduction outcome is documented.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57655",
+          "basis": "fact"
+        },
+        "confidence": "medium"
+      }
+    ]
+  },
+  {
+    "login": "mariusandra",
+    "association": "COLLABORATOR",
+    "provisionalScore": 8,
+    "reviewedCount": 161,
+    "reviewedQuery": "repo:PostHog/posthog is:pr is:merged merged:2026-04-30T01:08:25Z..2026-07-29T01:08:25Z reviewed-by:mariusandra -author:mariusandra",
+    "flagged": false,
+    "ratings": [
+      {
+        "prNumber": 61108,
+        "consequence": {
+          "rating": 2,
+          "justification": "The large HogQL overhaul plausibly delivers meaningful query-planning and metadata improvements by preserving type facts and enabling narrowly guarded optimizations.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/61108",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 3,
+          "justification": "The change spans 134 files across the shared HogQL AST, context, materialized columns, queries, cohorts, trends, and funnels.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/61108",
+          "basis": "fact"
+        },
+        "leverage": {
+          "rating": 3,
+          "justification": "The PR describes a type-system foundation that supplies optimizer inputs and preserves metadata across functions, properties, casts, arrays, tuples, maps, and aggregates.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/61108",
+          "basis": "fact"
+        },
+        "riskReductionQuality": {
+          "rating": 2,
+          "justification": "Checks succeeded and extensive review occurred, but 22 reviews, 25 threads, repeated changes requests, and very high iteration intensity indicate substantial landing friction.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/61108",
+          "basis": "fact"
+        },
+        "confidence": "medium"
+      },
+      {
+        "prNumber": 61781,
+        "consequence": {
+          "rating": 2,
+          "justification": "A markdown-backed notebook engine plausibly provides a meaningful new editing surface with human-readable, mergeable storage shared with AI tooling.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/61781",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The 117-file change covers the notebook product area across frontend editing, embedded components, API integration, and HogAI notebook creation.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/61781",
+          "basis": "fact"
+        },
+        "leverage": {
+          "rating": 3,
+          "justification": "The new engine establishes markdown as the source of truth and bridges reusable embedded tags to the existing notebook node ecosystem.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/61781",
+          "basis": "fact"
+        },
+        "riskReductionQuality": {
+          "rating": 2,
+          "justification": "Checks succeeded, two reviewers approved, tests are represented in the file sample, and rollout was gated by a flag, although one approval called it a research preview or experimental rewrite.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/61781",
+          "basis": "fact"
+        },
+        "confidence": "medium"
+      },
+      {
+        "prNumber": 63257,
+        "consequence": {
+          "rating": 3,
+          "justification": "The work plausibly prevents notebook data loss during conversion and conflict handling while restoring comments, mentions, downgrade support, and block reordering.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/63257",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The change affects the markdown-notebook subsystem, including collaboration, document modeling, formatting, discussions, conflict diffs, and conversion behavior.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/63257",
+          "basis": "fact"
+        },
+        "leverage": {
+          "rating": 2,
+          "justification": "The inline reference grammar, collaboration model, downgrade path, and conflict-diff machinery form reusable notebook capabilities rather than a single isolated fix.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/63257",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 3,
+          "justification": "Checks succeeded, the PR was approved, test files cover notebook, diff, collaboration, and discussion behavior, and the change explicitly addresses silent conversion loss and discarded conflict text.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/63257",
+          "basis": "fact"
+        },
+        "confidence": "medium"
+      }
+    ]
+  },
+  {
+    "login": "tomasfarias",
+    "association": "CONTRIBUTOR",
+    "provisionalScore": 8,
+    "reviewedCount": 65,
+    "reviewedQuery": "repo:PostHog/posthog is:pr is:merged merged:2026-04-30T01:08:25Z..2026-07-29T01:08:25Z reviewed-by:tomasfarias -author:tomasfarias",
+    "flagged": false,
+    "ratings": [
+      {
+        "prNumber": 69690,
+        "consequence": {
+          "rating": 2,
+          "justification": "Adds role-assumption authentication for S3 and Redshift batch-export paths, plausibly enabling customers to use AWS roles instead of static credentials.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/69690",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "Changes integration models, APIs, services, settings, and multiple batch-export destinations across the batch-exports subsystem.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/69690",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 2,
+          "justification": "The integration-backed double-hop role mechanism is a reusable authentication foundation for AWS export destinations and anticipated Redshift integration support.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/issues/37558",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 2,
+          "justification": "The large cross-layer change passed checks and includes model, API, Redshift utility, and role-assumption activity tests, with no explicit negative follow-up evidence.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/69690",
+          "basis": "inference"
+        },
+        "confidence": "medium"
+      },
+      {
+        "prNumber": 56776,
+        "consequence": {
+          "rating": 2,
+          "justification": "Introduces a new FileDownload destination that exports on demand to managed regional buckets and records downloadable-file metadata, creating a noticeable new batch-export capability.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/56776",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "Touches persistence, migrations, service orchestration, Temporal pipelines, destination logic, settings, generated schemas, and tests within the batch-exports product area.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/56776",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 2,
+          "justification": "Builds a storage-abstracted destination on the existing S3 exporter and a durable download model that the subsequent API layer can consume.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/56776",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 2,
+          "justification": "Checks succeeded and dedicated activity and workflow tests landed, although the user-facing API was explicitly deferred to a follow-up PR.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/56776",
+          "basis": "inference"
+        },
+        "confidence": "medium"
+      },
+      {
+        "prNumber": 58110,
+        "consequence": {
+          "rating": 2,
+          "justification": "Adds three typed endpoints for creating and retrieving on-demand file-download exports, plausibly making the previously added backend destination usable through the product API.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/58110",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "Connects HTTP routing, service and Temporal execution, destination behavior, settings, generated clients, and API tests across the batch-exports product area.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/58110",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 2,
+          "justification": "A separate typed API module and generated OpenAPI client surface provide a reusable interface for file-download export workflows and future evolution.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/58110",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 2,
+          "justification": "The implementation passed checks and includes dedicated API tests plus explicit request typing, with no documented revert or corrective follow-up.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/58110",
+          "basis": "inference"
+        },
+        "confidence": "medium"
+      }
+    ]
+  },
+  {
+    "login": "daniloc",
+    "association": "CONTRIBUTOR",
+    "provisionalScore": 8,
+    "reviewedCount": 16,
+    "reviewedQuery": "repo:PostHog/posthog is:pr is:merged merged:2026-04-30T01:08:25Z..2026-07-29T01:08:25Z reviewed-by:daniloc -author:daniloc",
+    "flagged": false,
+    "ratings": [
+      {
+        "prNumber": 69107,
+        "consequence": {
+          "rating": 3,
+          "justification": "The fail-closed defaults, SQL-layer owner/team scoping for IDOR prevention, bounded inputs, and boot-time gating plausibly deliver an incident-class security and reliability gain.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/69107",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 3,
+          "justification": "The change is described as the \"platform half\" and hardens shared agent-platform invariants across 109 files, including backend, generated contracts, and CI.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/69107",
+          "basis": "fact"
+        },
+        "leverage": {
+          "rating": 3,
+          "justification": "It replaces repeatedly answered call-site questions with \"single-source vocabularies,\" generated artifacts, compile-time requirements, and CI freshness enforcement.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/69107",
+          "basis": "fact"
+        },
+        "riskReductionQuality": {
+          "rating": 3,
+          "justification": "Successful checks, approval, fail-closed behavior, scoped SQL authorization, boot assertions, and freshness tests collectively add explicit guardrails with no cited revert or hotfix.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/69107",
+          "basis": "fact"
+        },
+        "confidence": "high",
+        "counterfactual": "Without this work, the agent platform would likely retain recurring fail-open, authorization, vocabulary-drift, and unbounded-input failure classes that individual call sites could reintroduce."
+      },
+      {
+        "prNumber": 61292,
+        "consequence": {
+          "rating": 3,
+          "justification": "Isolating malformed live revisions plausibly prevents one schema-drifted spec from aborting the fleet-wide cron sweep while restoring API authoring compatibility for cron agents.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/61292",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 3,
+          "justification": "The affected read is explicitly described as \"fleet-wide\" and the failure as stopping \"every agent's cron across the whole instance.\"",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/61292",
+          "basis": "fact"
+        },
+        "leverage": {
+          "rating": 2,
+          "justification": "The changes cover multiple bulk revision reads and synchronize Django, Zod, frontend, and MCP schema representations, creating a reusable subsystem-level resilience pattern.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/61292",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 1,
+          "justification": "The PR drew approval and includes test-file changes, but its recorded check state is \"FAILURE,\" leaving landing quality materially uncertain despite no cited revert.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/61292",
+          "basis": "fact"
+        },
+        "confidence": "medium"
+      },
+      {
+        "prNumber": 64385,
+        "consequence": {
+          "rating": 2,
+          "justification": "Marketplace distribution, skill import, and zip export plausibly add a meaningful user-visible capability for adopting and moving skills across Claude Code and Codex.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/64385",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The PR spans the skills product area's APIs, authentication, Git transport, packaging, tests, and integrations with two major external agent harnesses.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/64385",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 3,
+          "justification": "The stated goal is a \"spec-compliant representation for any consumer,\" while marketplace adapters, credentials, Git smart HTTP, and packaging establish a distribution foundation.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/64385",
+          "basis": "fact"
+        },
+        "riskReductionQuality": {
+          "rating": 3,
+          "justification": "Successful checks, final approval after 24 reviews, packaging tests, skill-scoped credentials, and cited \"zip-bomb defenses\" and bounded reads show both execution scrutiny and active guardrails.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/64385",
+          "basis": "fact"
+        },
+        "confidence": "high",
+        "counterfactual": "Without this work, PostHog's skill store would likely remain harder to adopt from major agent harnesses and lack a reusable, low-risk import and export distribution path."
+      }
+    ]
+  },
+  {
+    "login": "charlesvien",
+    "association": "MEMBER",
+    "provisionalScore": 8,
+    "reviewedCount": 31,
+    "reviewedQuery": "repo:PostHog/posthog is:pr is:merged merged:2026-04-30T01:08:25Z..2026-07-29T01:08:25Z reviewed-by:charlesvien -author:charlesvien",
+    "flagged": false,
+    "ratings": [
+      {
+        "prNumber": 70604,
+        "consequence": {
+          "rating": 3,
+          "justification": "The PR plausibly delivers a major automation capability by letting users define recurring agent work that runs on schedules, GitHub events, or API triggers.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/70604",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The stated scope includes the \"backend and MCP surface\" and spans the tasks subsystem, triggers, models, APIs, and supporting shared code.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/70604",
+          "basis": "fact"
+        },
+        "leverage": {
+          "rating": 3,
+          "justification": "The shared `fire_loop()` path and extensible trigger model form a foundation for multiple recurring automation workflows rather than one fixed use case.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/70604",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 3,
+          "justification": "The implementation explicitly adds \"dedup, daily rate caps\" and overlap policies under a per-team advisory lock, with successful checks and extensive review activity.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/70604",
+          "basis": "fact"
+        },
+        "confidence": "high",
+        "counterfactual": "Without this work, PostHog would likely lack a managed backend foundation for safely scheduling and triggering recurring agent automations."
+      },
+      {
+        "prNumber": 62067,
+        "consequence": {
+          "rating": 2,
+          "justification": "Separating long-lived task streams from Django plausibly creates a meaningful reliability and scalability improvement for live agent-task execution.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/62067",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The PR introduces a standalone service, deployment workflows, security CI, routing, and task-backend integration across the agent-task subsystem.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/62067",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 3,
+          "justification": "The service explicitly lets the streaming workload \"deploy and scale on its own cadence,\" establishing an independently operable foundation for future task streaming.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/62067",
+          "basis": "fact"
+        },
+        "riskReductionQuality": {
+          "rating": 3,
+          "justification": "The change isolates streams from \"web-app deploy churn,\" landed with successful checks, dedicated CI/CD and security workflows, and an approving supply-chain security review.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/62067",
+          "basis": "fact"
+        },
+        "confidence": "high",
+        "counterfactual": "Without this work, long-lived task streams would likely remain coupled to web-tier deployment and scaling behavior, preserving a recurring reliability constraint."
+      },
+      {
+        "prNumber": 73069,
+        "consequence": {
+          "rating": 2,
+          "justification": "Persisting skill bundles on loops plausibly enables the noticeable new capability of running reusable skills in server-fired loop executions.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/73069",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The change spans the Loops API, storage model, run creation, Temporal client, generated frontend contracts, and tests within the tasks subsystem.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/73069",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 2,
+          "justification": "The new skill-bundle storage API and run-seeding path provide reusable infrastructure for many loop skills, although they remain scoped to Loops.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/73069",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 3,
+          "justification": "The PR \"verifies base64 and sha256,\" caps bundle count and size, restricts identity-bearing changes to owners, and fails safely instead of running with missing skills; checks succeeded and tests are listed.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/73069",
+          "basis": "fact"
+        },
+        "confidence": "high",
+        "counterfactual": "Without this work, server-fired loops would likely be unable to execute client-provided skills reliably and could not safely persist those bundles across runs."
+      }
+    ]
+  },
+  {
+    "login": "rorylshanks",
+    "association": "CONTRIBUTOR",
+    "provisionalScore": 7.25,
+    "reviewedCount": 79,
+    "reviewedQuery": "repo:PostHog/posthog is:pr is:merged merged:2026-04-30T01:08:25Z..2026-07-29T01:08:25Z reviewed-by:rorylshanks -author:rorylshanks",
+    "flagged": false,
+    "ratings": [
+      {
+        "prNumber": 63448,
+        "consequence": {
+          "rating": 3,
+          "justification": "Adds HogQL and data-lifecycle support for native JSON event columns, plausibly enabling substantial events-storage savings while preserving query performance.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/63448",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 3,
+          "justification": "The change spans the events schema, HogQL, ClickHouse queries, data lifecycle, CI, and tests across 186 files, indicating shared platform reach.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/63448",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 3,
+          "justification": "Native JSON schema support is foundational infrastructure for validating and eventually evolving the production events table and its downstream query ecosystem.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/63448",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 3,
+          "justification": "The PR says it adds support to validate the result \"safely against real workloads,\" and it landed with successful checks, 15 reviews, and extensive test changes.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/63448",
+          "basis": "inference"
+        },
+        "confidence": "medium"
+      },
+      {
+        "prNumber": 58762,
+        "consequence": {
+          "rating": 1,
+          "justification": "Enabling the analyzer plausibly improved query planning temporarily, but the explicit subsequent revert sharply limits confidence in any durable gain.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59378",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 3,
+          "justification": "The title explicitly says \"enable clickhouse analyzer for all teams,\" indicating deployment across the shared ClickHouse query platform.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/58762",
+          "basis": "fact"
+        },
+        "leverage": {
+          "rating": 2,
+          "justification": "Centralizing analyzer behavior in ClickHouse defaults created a reusable subsystem-wide configuration pattern, although the implementation was later reverted.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59378",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 0,
+          "justification": "A follow-up is explicitly titled \"fix: revert \\\"feat(clickhouse): enable clickhouse analyzer for all teams\\\",\\\" providing direct negative execution evidence.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59378",
+          "basis": "fact"
+        },
+        "confidence": "high",
+        "counterfactual": "Without this work, PostHog would likely have avoided the analyzer-wide rollout and the need for its attributed revert, while also delaying discovery of analyzer compatibility issues."
+      },
+      {
+        "prNumber": 59404,
+        "consequence": {
+          "rating": 1,
+          "justification": "The patch plausibly restores retention queries broken by the new analyzer, but the record does not establish the bug's breadth or an observed post-merge outcome.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59404",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 1,
+          "justification": "The four changed files are confined to retention query construction and retention-related snapshots, indicating one product component.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59404",
+          "basis": "fact"
+        },
+        "leverage": {
+          "rating": 0,
+          "justification": "This appears to be a targeted compatibility correction for retention queries rather than a reusable API, pattern, or platform capability.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59404",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 1,
+          "justification": "Although two reviewers approved it and snapshots changed, the recorded checks status is \"FAILURE\" and the testing section contains no completed test evidence.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59404",
+          "basis": "fact"
+        },
+        "confidence": "medium"
+      }
+    ]
+  },
+  {
+    "login": "pauldambra",
+    "association": "MEMBER",
+    "provisionalScore": 7,
+    "reviewedCount": 226,
+    "reviewedQuery": "repo:PostHog/posthog is:pr is:merged merged:2026-04-30T01:08:25Z..2026-07-29T01:08:25Z reviewed-by:pauldambra -author:pauldambra",
+    "flagged": false,
+    "ratings": [
+      {
+        "prNumber": 57179,
+        "consequence": {
+          "rating": 3,
+          "justification": "Canceling animations that retained detached React trees plausibly prevents the documented multi-GB memory growth and browser OOM crashes during extended SPA use.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57179",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 3,
+          "justification": "The shared hook was applied to loading primitives and App.tsx, so the reliability improvement plausibly spans many scenes and user workflows.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57179",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 2,
+          "justification": "A shared useCancelAnimationsOnUnmount hook provides a reusable mitigation for other animation-bearing components, though it is not a general platform.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57179",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 3,
+          "justification": "Successful checks plus heap-retainer analysis and a 250-navigation forced-GC simulation support a clean change that actively removes a recurring browser-memory footgun.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57179",
+          "basis": "inference"
+        },
+        "confidence": "high",
+        "counterfactual": "Without this work, extended PostHog SPA sessions would likely continue accumulating animation-pinned detached trees, increasing memory use and eventual browser-crash risk."
+      },
+      {
+        "prNumber": 57357,
+        "consequence": {
+          "rating": 2,
+          "justification": "An exact-match index plausibly turns a reported 740 ms query consuming 7.3% of writer read time into a materially cheaper recurring operation.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57357",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The index affects a hot home-view query executed roughly 104,000 times daily, giving it product-area and production-database reach.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57357",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 1,
+          "justification": "The index may benefit matching event-definition lookups beyond the named caller, but it remains a targeted optimization for one query shape.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57357",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 3,
+          "justification": "The migration uses CREATE INDEX CONCURRENTLY, passed checks, and received the required human approval, reducing deployment and database-locking risk.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57357",
+          "basis": "inference"
+        },
+        "confidence": "high",
+        "counterfactual": "Without this work, the high-volume team-and-name lookup would likely remain a disproportionate source of production writer read time."
+      },
+      {
+        "prNumber": 57372,
+        "consequence": {
+          "rating": 2,
+          "justification": "Backend enforcement of plan-tier caps plausibly bounds AI-summary concurrency and LLM cost while creating a meaningful subscription upgrade boundary.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57372",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The change spans organization-tier resolution, subscription APIs, generated clients, paywalls, and editing UI across the subscriptions product area.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57372",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 3,
+          "justification": "The new resource-limits registry and evaluator form reusable infrastructure for enforcing additional organization-scoped product limits.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57372",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 1,
+          "justification": "Backend and evaluator tests are present, but the recorded check state is FAILURE and 22 review threads indicate substantial landing friction or unresolved uncertainty.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57372",
+          "basis": "inference"
+        },
+        "confidence": "medium"
+      }
+    ]
+  },
+  {
+    "login": "vdekrijger",
+    "association": "CONTRIBUTOR",
+    "provisionalScore": 7,
+    "reviewedCount": 108,
+    "reviewedQuery": "repo:PostHog/posthog is:pr is:merged merged:2026-04-30T01:08:25Z..2026-07-29T01:08:25Z reviewed-by:vdekrijger -author:vdekrijger",
+    "flagged": false,
+    "ratings": [
+      {
+        "prNumber": 53837,
+        "consequence": {
+          "rating": 2,
+          "justification": "Removing the obsolete Celery alert-check path plausibly eliminates duplicate orchestration complexity and preserves important alert behavior under Temporal.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/53837",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The change spans alert models, scheduling, migrations, evaluation, subscriptions, retention, and tests, indicating subsystem-wide reach.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/53837",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 2,
+          "justification": "Consolidating alert orchestration on Temporal and relocating shared check helpers creates a cleaner base for subsequent alert work.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/53837",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 2,
+          "justification": "The PR reports \"checks: SUCCESS,\" restores lost test coverage, and uses a two-phase column removal, but explicitly depends on \"stacked follow-up #59177.\"",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/53837",
+          "basis": "fact"
+        },
+        "confidence": "medium"
+      },
+      {
+        "prNumber": 56727,
+        "consequence": {
+          "rating": 2,
+          "justification": "Auto-disabling permanently undeliverable subscriptions plausibly stops recurring retries, misleading SLO failures, and silent no-op deliveries while notifying owners.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/56727",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "Backend delivery behavior, API handling, management UI, generated schemas, and tests are affected across the subscriptions product area.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/56727",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 1,
+          "justification": "The implementation reuses the alert auto-disable pattern but remains primarily a targeted subscriptions workflow improvement.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/56727",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 2,
+          "justification": "The record shows \"checks: SUCCESS\" and dedicated auto-disable tests, while also stating that \"Additional types / alignment will be done in a follow up PR.\"",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/56772",
+          "basis": "fact"
+        },
+        "confidence": "medium"
+      },
+      {
+        "prNumber": 59624,
+        "consequence": {
+          "rating": 2,
+          "justification": "Opening insight and dashboard subscriptions to free-tier organizations plausibly creates a meaningful new product capability for those users.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59624",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The change crosses subscription APIs, billing-aware limits, insight entry points, subscription screens, paywall UI, schemas, stories, and tests.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59624",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 2,
+          "justification": "A centralized subscription-limit check synchronized to the alerts allowance provides a reusable entitlement mechanism rather than a UI-only gate.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59624",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 3,
+          "justification": "The record shows \"checks: SUCCESS,\" a backend POST \"hard limit,\" fail-open frontend behavior, and explicit protection that \"Editing and viewing existing subscriptions is never gated.\"",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59624",
+          "basis": "fact"
+        },
+        "confidence": "medium"
+      }
+    ]
+  },
+  {
+    "login": "robbie-c",
+    "association": "MEMBER",
+    "provisionalScore": 7,
+    "reviewedCount": 41,
+    "reviewedQuery": "repo:PostHog/posthog is:pr is:merged merged:2026-04-30T01:08:25Z..2026-07-29T01:08:25Z reviewed-by:robbie-c -author:robbie-c",
+    "flagged": false,
+    "ratings": [
+      {
+        "prNumber": 58748,
+        "consequence": {
+          "rating": 2,
+          "justification": "The grammar change plausibly preserves valid assignment programs while removing unbounded parser lookahead, a meaningful HogQL correctness and parsing improvement.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/58748",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The change spans generated parsers, the HogQL grammar, parser integration, and HogVM tests, so it affects the HogQL parsing subsystem rather than one component.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/58748",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 2,
+          "justification": "Folding assignment into the general expression-statement rule plausibly provides a simpler grammar foundation for subsequent parser work.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/58748",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 2,
+          "justification": "The record shows \"checks: SUCCESS\" and an approving review after three review threads.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/58748",
+          "basis": "fact"
+        },
+        "confidence": "medium"
+      },
+      {
+        "prNumber": 58857,
+        "consequence": {
+          "rating": 3,
+          "justification": "Rejecting unknown characters plausibly prevents authored Hog programs from silently becoming different executable programs, an incident-class correctness improvement.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/58857",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The change covers HogQL/Hog lexer and parser artifacts across C++, Python, WASM, and frontend packaging, reaching the parsing subsystem broadly.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/58857",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 2,
+          "justification": "A catch-all lexer token creates a reusable fail-closed invariant for every currently or subsequently unrecognized character.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/58857",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 3,
+          "justification": "The record shows \"checks: SUCCESS\" and an approval, while the catch-all rule actively removes the footgun of lexer recovery silently dropping input.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/58857",
+          "basis": "inference"
+        },
+        "confidence": "medium"
+      },
+      {
+        "prNumber": 58949,
+        "consequence": {
+          "rating": 2,
+          "justification": "A native Rust parser with structural-AST shadow comparison plausibly adds meaningful parser-validation and migration capability, although the C++ backend still returns every shipped AST.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/58949",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The work spans a new Rust parser, parser integrations, generated artifacts, CI workflows, frontend schema, and tests within the HogQL subsystem.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/58949",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 3,
+          "justification": "The PR explicitly describes the backend as \"a step toward a faster, memory-safe parser\" and provides shadow comparison and sampling mechanisms for gradual future rollout.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/58949",
+          "basis": "fact"
+        },
+        "riskReductionQuality": {
+          "rating": 3,
+          "justification": "The record shows \"checks: SUCCESS\" and two approvals, while reference-parser shadowing and divergence failures provide active rollout guardrails.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/58949",
+          "basis": "inference"
+        },
+        "confidence": "medium"
+      }
+    ]
+  },
+  {
+    "login": "sampennington",
+    "association": "CONTRIBUTOR",
+    "provisionalScore": 7,
+    "reviewedCount": 158,
+    "reviewedQuery": "repo:PostHog/posthog is:pr is:merged merged:2026-04-30T01:08:25Z..2026-07-29T01:08:25Z reviewed-by:sampennington -author:sampennington",
+    "flagged": false,
+    "ratings": [
+      {
+        "prNumber": 59812,
+        "consequence": {
+          "rating": 2,
+          "justification": "The new PieChart plausibly gives Trends pie/donut insights feature-parity on hog-charts and removes a meaningful split in their rendering path.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59812",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The data says pie/donut is a \"common display type\" and the change spans the Trends integration plus 25 chart-library and interaction files.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59812",
+          "basis": "fact"
+        },
+        "leverage": {
+          "rating": 3,
+          "justification": "The PR adds a reusable \"RadialChart base plus a concrete PieChart\" and explicitly prepares SQL viz and DataVisualization migrations.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59812",
+          "basis": "fact"
+        },
+        "riskReductionQuality": {
+          "rating": 2,
+          "justification": "Checks succeeded, an approval was recorded, and tests are present, although 21 review threads and repeated needs-changes feedback prevent a guardrail-level score.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59812",
+          "basis": "fact"
+        },
+        "confidence": "medium"
+      },
+      {
+        "prNumber": 59880,
+        "consequence": {
+          "rating": 1,
+          "justification": "The primitive plausibly advances the BoxPlot migration, but the data explicitly says it \"isn't user-visible\" and is \"not used anywhere yet.\"",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59880",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 1,
+          "justification": "The PR \"only adds the library primitive\" and does not touch Trends integration, feature flags, or persons-modal integration.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59880",
+          "basis": "fact"
+        },
+        "leverage": {
+          "rating": 2,
+          "justification": "It adds a reusable BoxPlot primitive following the shared geometry, canvas, hit-testing, and React layering conventions of hog-charts.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59880",
+          "basis": "fact"
+        },
+        "riskReductionQuality": {
+          "rating": 2,
+          "justification": "Checks succeeded and the data lists Storybook snapshots plus focused geometry, component, and cursor hit-testing tests, despite 32 review threads.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59880",
+          "basis": "fact"
+        },
+        "confidence": "medium"
+      },
+      {
+        "prNumber": 60130,
+        "consequence": {
+          "rating": 2,
+          "justification": "The port plausibly fixes the recurring gap where stickiness bar insights never reached hog-charts even with the existing flag enabled.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/60130",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The change makes the existing stickiness flag cover \"line, area, and bar\" across the stickiness insight display surface.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/60130",
+          "basis": "fact"
+        },
+        "leverage": {
+          "rating": 1,
+          "justification": "It reuses shared stickiness transforms and handlers, but the delivered capability remains primarily a port of one chart branch.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/60130",
+          "basis": "fact"
+        },
+        "riskReductionQuality": {
+          "rating": 2,
+          "justification": "Checks succeeded and dedicated component and transform tests landed; review described two pre-merge fixes but no revert or follow-up failure is recorded.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/60130",
+          "basis": "fact"
+        },
+        "confidence": "medium"
+      }
+    ]
+  },
+  {
+    "login": "lricoy",
+    "association": "MEMBER",
+    "provisionalScore": 7,
+    "reviewedCount": 149,
+    "reviewedQuery": "repo:PostHog/posthog is:pr is:merged merged:2026-04-30T01:08:25Z..2026-07-29T01:08:25Z reviewed-by:lricoy -author:lricoy",
+    "flagged": false,
+    "ratings": [
+      {
+        "prNumber": 59075,
+        "consequence": {
+          "rating": 2,
+          "justification": "Accelerating the stated highest-volume unaccelerated web-analytics query plausibly delivers a noticeable performance and cost improvement, though no observed post-merge outcome is provided.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59075",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "Changes spanning the web-analytics UI, HogQL, ClickHouse schema and migrations plausibly affect the web-analytics product area rather than a single component.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59075",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 3,
+          "justification": "Wiring the query through the newer \"lazy_computation\" framework and establishing a preaggregated table plausibly creates a foundation for the explicitly listed follow-on query shapes and eager computation.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59075",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 1,
+          "justification": "The record explicitly reports \"checks: FAILURE\" despite multiple reviews and no cited revert, making execution quality unclear.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59075",
+          "basis": "fact"
+        },
+        "confidence": "medium"
+      },
+      {
+        "prNumber": 59665,
+        "consequence": {
+          "rating": 2,
+          "justification": "Extending lazy precomputation to the identified next highest-impact PATHS tile plausibly removes a recurring expensive-query burden from a visible web-analytics flow.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59665",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The ClickHouse table, query runner, cache warming, shared eligibility logic and frontend integration plausibly affect the web-analytics subsystem broadly.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59665",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 2,
+          "justification": "The \"Shared eligibility gate\" and extension of an existing lazy-precompute mechanism provide reusable infrastructure for sibling web-analytics queries.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59665",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 1,
+          "justification": "Although the record says \"checks: SUCCESS\" and shows two approvals, it also explicitly says \"Gates denied\" for migrations, size and complexity and notes substantive concerns.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59665",
+          "basis": "fact"
+        },
+        "confidence": "medium"
+      },
+      {
+        "prNumber": 59713,
+        "consequence": {
+          "rating": 2,
+          "justification": "Precomputing recurring browser, OS, country and channel breakdown queries plausibly produces a noticeable performance improvement across a commonly used web-stats surface.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59713",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The work spans shared query eligibility, ClickHouse storage, backend runners, schemas and frontend behavior, plausibly reaching the broader web-analytics subsystem.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59713",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 2,
+          "justification": "The shared module, runner protocol and discriminator-based table plausibly form a reusable pattern for multiple breakdown types without constituting a repository-wide platform.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59713",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 2,
+          "justification": "The record reports \"checks: SUCCESS,\" two approvals including ClickHouse review, test-related files, and no explicit revert or follow-up reference.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59713",
+          "basis": "fact"
+        },
+        "confidence": "medium"
+      }
+    ]
+  },
+  {
+    "login": "danielcarletti",
+    "association": "CONTRIBUTOR",
+    "provisionalScore": 7,
+    "reviewedCount": 387,
+    "reviewedQuery": "repo:PostHog/posthog is:pr is:merged merged:2026-04-30T01:08:25Z..2026-07-29T01:08:25Z reviewed-by:danielcarletti -author:danielcarletti",
+    "flagged": false,
+    "ratings": [
+      {
+        "prNumber": 57698,
+        "consequence": {
+          "rating": 2,
+          "justification": "Adding multi-schema warehouse support and per-column selection plausibly delivered a noticeable capability while reducing unnecessary ingestion of sensitive or unwanted columns.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57698",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The 48-file change spans the data-warehouse UI and Postgres ingestion, CDC, pipeline, and schema-discovery paths, indicating product-area reach.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57698",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 3,
+          "justification": "The stated design makes column-oriented features such as computed columns and masking land once across both warehouse and direct access modes, indicating an enabling foundation.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57698",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 1,
+          "justification": "Checks were \"SUCCESS,\" but a review was \"CHANGES_REQUESTED\" because \"the lack of incrementalfield param will be breaking incremental syncs,\" demonstrating material landing friction.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57698",
+          "basis": "fact"
+        },
+        "confidence": "medium"
+      },
+      {
+        "prNumber": 58162,
+        "consequence": {
+          "rating": 2,
+          "justification": "Fixing CDC jobs that remained stuck in Running and restoring their UI logs plausibly resolved a recurring, user-visible reliability and observability failure.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/58162",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The change spans CDC workflows, queue processing, logging infrastructure, warehouse APIs, management tooling, and frontend types, indicating subsystem-wide impact.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/58162",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 1,
+          "justification": "Most changes address the CDC flow and its associated UX defects, with only limited evidence that the logging work establishes a broadly reusable API.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/58162",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 3,
+          "justification": "Checks were \"SUCCESS,\" dedicated CDC queue and logger tests are listed, and the work removes stuck-job, missing-log, configuration-mismatch, and availability-disagreement failure modes.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/58162",
+          "basis": "inference"
+        },
+        "confidence": "medium"
+      },
+      {
+        "prNumber": 60155,
+        "consequence": {
+          "rating": 2,
+          "justification": "Extending column selection to five major SQL sources plausibly reduced wide-table sync cost and gave users meaningful control over sensitive or expensive columns.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/60155",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The implementation covers MySQL, MSSQL, BigQuery, Snowflake, and Redshift plus the warehouse-mode UI, giving it broad data-warehouse product-area reach.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/60155",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 2,
+          "justification": "The five drivers consume shared projection primitives introduced by the preceding stack, demonstrating a reusable cross-driver pattern even though this PR mainly adopts it.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/60155",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 2,
+          "justification": "Checks were \"SUCCESS,\" the PR received an \"APPROVED\" review, and source-specific test files are listed for four of the five enabled drivers.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/60155",
+          "basis": "fact"
+        },
+        "confidence": "medium"
+      }
+    ]
+  },
+  {
+    "login": "ReeceJones",
+    "association": "CONTRIBUTOR",
+    "provisionalScore": 7,
+    "reviewedCount": 89,
+    "reviewedQuery": "repo:PostHog/posthog is:pr is:merged merged:2026-04-30T01:08:25Z..2026-07-29T01:08:25Z reviewed-by:ReeceJones -author:ReeceJones",
+    "flagged": false,
+    "ratings": [
+      {
+        "prNumber": 54795,
+        "consequence": {
+          "rating": 3,
+          "justification": "Introduces security-sensitive enforcement intended to prevent users with \"None\" access from referencing or reading protected event and person properties in HogQL.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/54795",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 3,
+          "justification": "The change spans 44 files and touches shared HogQL infrastructure, event and person properties, session recordings, web analytics, settings, and the access-control product.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/54795",
+          "basis": "fact"
+        },
+        "leverage": {
+          "rating": 3,
+          "justification": "It adds a reusable \"PropertyAccessControl\" model and \"logic helpers\" that establish a foundation for enforcing property permissions across additional surfaces.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/54795",
+          "basis": "fact"
+        },
+        "riskReductionQuality": {
+          "rating": 2,
+          "justification": "Checks succeeded and the PR added tests, but 14 review threads and two \"CHANGES_REQUESTED\" reviews show substantial review friction.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/54795",
+          "basis": "fact"
+        },
+        "confidence": "high",
+        "counterfactual": "Without this work, PostHog would likely lack a central mechanism for preventing unauthorized HogQL access to sensitive event and person properties."
+      },
+      {
+        "prNumber": 54796,
+        "consequence": {
+          "rating": 3,
+          "justification": "Closes an authorization bypass where users could still retrieve restricted values from the raw \"properties\" JSON despite property-level access rules.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/54796",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The fix changes the HogQL SQL-query path and access-control backend across six files, affecting the subsystem that returns event and person property JSON.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/54796",
+          "basis": "fact"
+        },
+        "leverage": {
+          "rating": 1,
+          "justification": "The stated change is narrowly to \"strip restricted properties\" from returned JSON, extending the prior foundation rather than creating a broadly reusable new one.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/54796",
+          "basis": "fact"
+        },
+        "riskReductionQuality": {
+          "rating": 1,
+          "justification": "A reviewer reported local testing and approval, but the recorded checks were \"FAILURE\" and another review requested changes.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/54796",
+          "basis": "fact"
+        },
+        "confidence": "high",
+        "counterfactual": "Without this work, unauthorized users would likely remain able to recover restricted properties through the raw properties JSON in SQL queries."
+      },
+      {
+        "prNumber": 54797,
+        "consequence": {
+          "rating": 3,
+          "justification": "Extends access-control enforcement to prevent event and person APIs from unintentionally returning restricted properties and removes their exposure in filter choices.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/54797",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The change crosses the events view, property filters, event and person APIs, generated frontend schemas, and MCP-generated types.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/54797",
+          "basis": "fact"
+        },
+        "leverage": {
+          "rating": 2,
+          "justification": "It applies shared restricted-property logic through \"property_access_control.py\" and API tests across multiple event, person, and taxonomy surfaces.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/54797",
+          "basis": "fact"
+        },
+        "riskReductionQuality": {
+          "rating": 2,
+          "justification": "Checks succeeded and tests were added, though the approving reviewer said to \"double-check the bot’s comments,\" limiting evidence for a fully clean landing.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/54797",
+          "basis": "fact"
+        },
+        "confidence": "high",
+        "counterfactual": "Without this work, restricted properties would likely continue leaking through event or person API responses and appearing in filter dropdowns."
+      }
+    ]
+  },
+  {
+    "login": "rafaeelaudibert",
+    "association": "MEMBER",
+    "provisionalScore": 7,
+    "reviewedCount": 250,
+    "reviewedQuery": "repo:PostHog/posthog is:pr is:merged merged:2026-04-30T01:08:25Z..2026-07-29T01:08:25Z reviewed-by:rafaeelaudibert -author:rafaeelaudibert",
+    "flagged": false,
+    "ratings": [
+      {
+        "prNumber": 57752,
+        "consequence": {
+          "rating": 2,
+          "justification": "Adding pganalyze findings to the existing signals grouping and report pipeline plausibly gives users a meaningful new database-performance signal source.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57752",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The change spans warehouse ingestion, signal emission, schemas, and Inbox UI, indicating product-area reach rather than a single component.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57752",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 2,
+          "justification": "The registered emitter and new warehouse source extend reusable source and signal infrastructure that can support continued integration work.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57752",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 2,
+          "justification": "Checks were \"SUCCESS,\" the PR received an approval, and dedicated pganalyze test files are listed, despite gate friction over migrations and size.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57752",
+          "basis": "fact"
+        },
+        "confidence": "medium"
+      },
+      {
+        "prNumber": 59126,
+        "consequence": {
+          "rating": 2,
+          "justification": "Contextual MCP hints across successful user actions plausibly create a noticeable new product surface for discovering and adopting the MCP integration.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59126",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "A globally mounted hint system used across feature flags, experiments, dashboards, SQL, and other surfaces reaches a broad product area.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59126",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 2,
+          "justification": "The shared \"tryShowMCPHint(surfaceKey)\" helper, reusable cards and toasts, cooldown logic, and persistent opt-out form an extensible pattern for additional surfaces.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59126",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 1,
+          "justification": "The record shows 18 reviews and 12 threads but the final check state is explicitly \"FAILURE,\" leaving execution quality and validation unclear.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59126",
+          "basis": "fact"
+        },
+        "confidence": "medium"
+      },
+      {
+        "prNumber": 59128,
+        "consequence": {
+          "rating": 3,
+          "justification": "Restricting impersonation-minted OAuth tokens to read-only scopes, suppressing refresh tokens, shortening lifetime, and revoking them at logout plausibly closes a serious authorization exposure.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59128",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 3,
+          "justification": "Because the change enforces policy in shared OAuth, middleware, scope, and token-model paths, it plausibly protects the platform wherever staff impersonation can initiate OAuth.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59128",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 2,
+          "justification": "Persisted impersonation attribution and centralized scope, lifetime, refresh, and revocation enforcement provide reusable security primitives beyond one UI flow.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59128",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 3,
+          "justification": "Checks were \"SUCCESS,\" two reviewers approved, one reported testing it \"end to end with claude desktop,\" and dedicated OAuth impersonation and scope tests are listed.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59128",
+          "basis": "fact"
+        },
+        "confidence": "high",
+        "counterfactual": "Without this work, OAuth credentials minted during staff impersonation would likely retain broader scopes or remain usable beyond the impersonation session, increasing the chance of unauthorized customer-account changes."
+      }
+    ]
+  },
+  {
+    "login": "z0br0wn",
+    "association": "CONTRIBUTOR",
+    "provisionalScore": 7,
+    "reviewedCount": 91,
+    "reviewedQuery": "repo:PostHog/posthog is:pr is:merged merged:2026-04-30T01:08:25Z..2026-07-29T01:08:25Z reviewed-by:z0br0wn -author:z0br0wn",
+    "flagged": false,
+    "ratings": [
+      {
+        "prNumber": 56831,
+        "consequence": {
+          "rating": 3,
+          "justification": "The new handoff protocol plausibly prevents the described window where writes \"could be lost or land at the wrong owner,\" an incident-class data-integrity gain.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/56831",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The change spans the PersonHog coordinator, leader, routing table, store, pod logic, and integration tests, indicating subsystem-wide reach.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/56831",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 3,
+          "justification": "The reusable \"Freezing → Warming → Complete state machine\" establishes a foundation for safe partition handoffs and explicitly reserves a warming window for follow-up cache preparation.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/56831",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 3,
+          "justification": "The PR had successful checks, two approvals, integration and k3s tests, and adds draining, buffering, and atomic assignment advancement to remove handoff footguns.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/56831",
+          "basis": "fact"
+        },
+        "confidence": "high",
+        "counterfactual": "Without this work, PersonHog partition handoffs would likely retain a cutover window in which in-flight writes could be lost or routed to the wrong owner."
+      },
+      {
+        "prNumber": 68716,
+        "consequence": {
+          "rating": 2,
+          "justification": "Raw leader-path passthrough plausibly removes a serialization round-trip, supports compressed property updates, and simplifies the former typed proxy path.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/68716",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The change crosses generated Node.js and Python clients, protobuf definitions, common partitioning, and PersonHog leader service code, affecting a full subsystem path.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/68716",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 2,
+          "justification": "Shared Kafka-compatible murmur2 partitioning and metadata-based raw forwarding provide reusable infrastructure for multiple leader-path operations.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/68716",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 1,
+          "justification": "Although one reviewer approved with \"Looks good to me,\" the recorded checks state is \"FAILURE,\" leaving execution quality and validation materially uncertain.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/68716",
+          "basis": "fact"
+        },
+        "confidence": "medium"
+      },
+      {
+        "prNumber": 69029,
+        "consequence": {
+          "rating": 3,
+          "justification": "Durable-state reconciliation plausibly prevents dead pods from accepting writes mid-handoff, crash-restarted pods from remaining cold indefinitely, and stale acknowledgements from compromising freeze safety.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/69029",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The work spans coordinator, routers, leader pods, shared assignment coordination, etcd-backed storage, and protocol integration tests, covering the PersonHog coordination subsystem.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/69029",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 3,
+          "justification": "Deriving local state from \"durable state\" rather than accumulated watch events establishes a reusable self-repairing coordination model for future protocol behavior.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/69029",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 3,
+          "justification": "Successful checks, two approvals, dedicated \"protocol_hardening\" tests, and explicit defenses against lease loss, stale acknowledgements, and crash-restart wedges show clean execution that actively reduces risk.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/69029",
+          "basis": "fact"
+        },
+        "confidence": "high",
+        "counterfactual": "Without this work, missed or raced etcd events would likely continue leaving PersonHog components permanently diverged, permitting unsafe serving or indefinite cold-pod failures."
+      }
+    ]
+  },
+  {
+    "login": "meikelmosby",
+    "association": "COLLABORATOR",
+    "provisionalScore": 7,
+    "reviewedCount": 83,
+    "reviewedQuery": "repo:PostHog/posthog is:pr is:merged merged:2026-04-30T01:08:25Z..2026-07-29T01:08:25Z reviewed-by:meikelmosby -author:meikelmosby",
+    "flagged": false,
+    "ratings": [
+      {
+        "prNumber": 54418,
+        "consequence": {
+          "rating": 2,
+          "justification": "Decoupling email delivery from Hog execution plausibly enables independent throttling and prevents email work from interfering with event processing.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/54418",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The change spans 26 files and introduces queue-aware routing across the workflows/CDP subsystem.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/54418",
+          "basis": "fact"
+        },
+        "leverage": {
+          "rating": 3,
+          "justification": "A dedicated queue kind, worker, and origin-queue routing establish infrastructure for future execution budgets and delivery controls.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/54418",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 2,
+          "justification": "Checks succeeded, tests were changed, and the PR received human approval after nine review threads.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/54418",
+          "basis": "fact"
+        },
+        "confidence": "medium"
+      },
+      {
+        "prNumber": 55728,
+        "consequence": {
+          "rating": 2,
+          "justification": "The replay APIs and feature-flagged UI plausibly restore workflow runs blocked by the described deduplication bug without rerunning completed steps.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/55728",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The 16-file change crosses Python and Node APIs, generated clients, and the workflows product UI.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/55728",
+          "basis": "fact"
+        },
+        "leverage": {
+          "rating": 2,
+          "justification": "Reusable replay and blocked-run endpoints provide a recovery mechanism that the workflow UI and future operational tooling can build on.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/55728",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 2,
+          "justification": "Checks succeeded and both Python and Node test files were changed, though the supplied reviews show no explicit human approval.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/55728",
+          "basis": "fact"
+        },
+        "confidence": "medium"
+      },
+      {
+        "prNumber": 57512,
+        "consequence": {
+          "rating": 3,
+          "justification": "Replacing the dominant Redis CPU consumer's write-heavy read path plausibly delivers an incident-class reliability and capacity improvement.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57512",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "Only two HogWatcher files changed, but the body identifies this path as active across all CDP consumers and dominant in production Redis CPU usage.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57512",
+          "basis": "fact"
+        },
+        "leverage": {
+          "rating": 1,
+          "justification": "The optimization benefits repeated HogWatcher state checks but remains a narrowly targeted implementation change rather than a reusable API.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57512",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 3,
+          "justification": "The PR removes unnecessary writes from a production-hot read path, adds focused tests, passed checks, and received human approval.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/57512",
+          "basis": "fact"
+        },
+        "confidence": "high",
+        "counterfactual": "Without this work, PostHog would likely have continued issuing high-volume EVALSHA calls and unnecessary Redis writes from HogWatcher checks, preserving a demonstrated CDP reliability bottleneck."
+      }
+    ]
+  },
+  {
+    "login": "abhischekt",
+    "association": "CONTRIBUTOR",
+    "provisionalScore": 6.75,
+    "reviewedCount": 17,
+    "reviewedQuery": "repo:PostHog/posthog is:pr is:merged merged:2026-04-30T01:08:25Z..2026-07-29T01:08:25Z reviewed-by:abhischekt -author:abhischekt",
+    "flagged": false,
+    "ratings": [
+      {
+        "prNumber": 46846,
+        "consequence": {
+          "rating": 3,
+          "justification": "Preventing a long-running quota cron from overwriting fresh billing fields plausibly avoids plan misapplication and billing-data corruption.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/46846",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The change governs quota limiting for every organization processed by the billing cron, making it subsystem-wide rather than a single UI flow.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/46846",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 1,
+          "justification": "The body describes \"Two targeted changes\" in quota_limiting.py, indicating a focused fix with limited reuse.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/46846",
+          "basis": "fact"
+        },
+        "riskReductionQuality": {
+          "rating": 3,
+          "justification": "The PR had successful checks, dedicated quota-limiting tests, substantial review iteration, and directly removes a stale-write footgun without an explicit revert or follow-up.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/46846",
+          "basis": "inference"
+        },
+        "confidence": "high",
+        "counterfactual": "Without this work, plan changes arriving during quota runs would likely remain vulnerable to stale evaluation and overwritten billing fields."
+      },
+      {
+        "prNumber": 66974,
+        "consequence": {
+          "rating": 2,
+          "justification": "Restoring Conversations Slack signals to Salesforce plausibly re-enables customer-activity automations that had gone dark after the Pylon migration.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/66974",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 2,
+          "justification": "The workflow spans Conversations, Slack, Salesforce enrichment, Temporal scheduling, migrations, and account-level go-to-market automation.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/66974",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 2,
+          "justification": "It \"Reuses the existing Salesforce enrichment plumbing\" and adds a scheduled workflow that extends a shared enrichment subsystem.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/66974",
+          "basis": "fact"
+        },
+        "riskReductionQuality": {
+          "rating": 3,
+          "justification": "Successful checks, extensive workflow and cache tests, continue-as-new paging, and \"SKIP overlap\" collectively provide explicit operational guardrails.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/66974",
+          "basis": "inference"
+        },
+        "confidence": "medium"
+      },
+      {
+        "prNumber": 59023,
+        "consequence": {
+          "rating": 3,
+          "justification": "Signing forwarded billing webhooks plausibly hardens request authenticity and payload integrity against spoofing or modification.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59023",
+          "basis": "inference"
+        },
+        "reach": {
+          "rating": 1,
+          "justification": "The change is confined to billing-provider webhook forwarding across three billing and settings files, indicating one integration flow.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59023",
+          "basis": "inference"
+        },
+        "leverage": {
+          "rating": 1,
+          "justification": "A stable signed body establishes a reusable verification mechanism, but the supplied record only shows it applied to one forwarding path.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59023",
+          "basis": "inference"
+        },
+        "riskReductionQuality": {
+          "rating": 3,
+          "justification": "Successful checks, dedicated billing-manager tests, two approvals, and receiver-verifiable signatures actively reduce a security footgun with no explicit negative follow-up.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/59023",
+          "basis": "inference"
+        },
+        "confidence": "high",
+        "counterfactual": "Without this work, the billing service would likely continue receiving forwarded webhooks without a reliable way to verify their PostHog origin or integrity."
+      }
+    ]
+  }
+]
