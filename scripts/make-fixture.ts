@@ -129,6 +129,15 @@ const snapshot = {
   ],
   methodologyNote:
     "GitHub-observable impact, not total performance. Every merged PR in the frozen 90-day window was individually triaged against anchored examples; the top 10 contributors were deep-rated on cited evidence by a single judge; 5 published. Association is not employment.",
+  pulse: {
+    busiestDay: { date: "2026-06-16", merged: 318 },
+    quietestDay: { date: "2026-05-24", merged: 4 },
+    busiestHourUtc: { hour: 14, merged: 874 },
+    largestPr: { number: 30001, url: pr(30001), additions: 117000, deletions: 34000, title: "[FIXTURE] monster refactor" },
+    medianHoursToMerge: 13.3,
+    longestOpenMerged: { number: 30002, url: pr(30002), days: 119, title: "[FIXTURE] one-line docs fix, 119 days" },
+    topBot: { login: "posthog-bot", prsExcluded: 150 },
+  },
 };
 
 // CLOBBER GUARD (adverse P1 fix, fail-CLOSED): only an explicit fixture:true

@@ -359,6 +359,9 @@ function main() {
           .signalsNotScored,
     methodologyNote:
       "GitHub-observable impact, not total performance. Every merged PR in the frozen 90-day window was individually triaged against anchored examples; the top candidates were deep-rated on cited evidence by a single judge; 5 published. Association is not employment.",
+    ...(existsSync("data/analysis/pulse.json")
+      ? { pulse: JSON.parse(readFileSync("data/analysis/pulse.json", "utf8")) as unknown }
+      : {}),
   };
 
   if (errors.length) {

@@ -1,0 +1,32 @@
+{
+  "busiestDay": {
+    "date": "2026-06-16",
+    "merged": 318
+  },
+  "quietestDay": {
+    "date": "2026-05-24",
+    "merged": 4
+  },
+  "busiestHourUtc": {
+    "hour": 14,
+    "merged": 874
+  },
+  "largestPr": {
+    "number": 64872,
+    "url": "https://github.com/PostHog/posthog/pull/64872",
+    "additions": 1177367,
+    "deletions": 341189,
+    "title": "chore(rbac): merge master and reuse shared AC helpers for hogql object deny set"
+  },
+  "medianHoursToMerge": 13.3,
+  "longestOpenMerged": {
+    "number": 47825,
+    "url": "https://github.com/PostHog/posthog/pull/47825",
+    "days": 119,
+    "title": "fix(onboarding): Update example posthog.capture call in python onboarding doc"
+  },
+  "topBot": {
+    "login": "posthog",
+    "prsExcluded": 431
+  }
+}

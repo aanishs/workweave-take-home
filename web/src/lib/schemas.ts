@@ -253,6 +253,20 @@ export const ImpactSnapshot = z.object({
   nextConsidered: z.array(NextConsidered),
   signalsNotScored: z.array(SignalNotScored),
   methodologyNote: z.string().min(1),
+  /** Repo pulse — deterministic repo-level trivia. The repo is the character;
+   *  people are never gamified (no streaks, no per-person badges). Optional:
+   *  absence never blocks publish or render. */
+  pulse: z
+    .object({
+      busiestDay: z.object({ date: z.string(), merged: z.number().int() }),
+      quietestDay: z.object({ date: z.string(), merged: z.number().int() }),
+      busiestHourUtc: z.object({ hour: z.number().int().min(0).max(23), merged: z.number().int() }),
+      largestPr: z.object({ number: z.number().int(), url: PosthogUrl, additions: z.number().int(), deletions: z.number().int(), title: z.string() }),
+      medianHoursToMerge: z.number().nonnegative(),
+      longestOpenMerged: z.object({ number: z.number().int(), url: PosthogUrl, days: z.number().int(), title: z.string() }),
+      topBot: z.object({ login: z.string(), prsExcluded: z.number().int() }),
+    })
+    .optional(),
 }).superRefine((s, ctx) => {
   // Count arithmetic must reconcile inside the snapshot itself.
   const { preExclusionLocal, analyzed, botPrsExcluded, ghostPrs, triaged } = s.counts;
