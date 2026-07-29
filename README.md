@@ -3,7 +3,11 @@
 Who were the most impactful PostHog contributors in the last 90 days — with every
 conclusion clickable back to its GitHub evidence?
 
-**Live dashboard:** _(production URL in submission)_ · **Assignment:** WorkWeave take-home
+**Live dashboard:** https://posthog-impact-aanishs-projects.vercel.app · **Assignment:** WorkWeave take-home
+
+![Dashboard — evidence-cited top 5 with per-dimension ratings, score math, and repo pulse](docs/img/dashboard-2.jpg)
+
+![Code flow — how the window's code evolved (supersession map; descriptive only, never a score input)](docs/img/dashboard-1.jpg)
 
 ## How impact is measured (not lines, not counts)
 
