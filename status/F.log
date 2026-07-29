@@ -13,3 +13,5 @@
 [20:23] FROZEN — real top5 renders cleanly both viewports; dist 500K (gate 1.5MB), snapshot 64KB; no banner; competition ranks in drawer (6,6,8,9x4…); intensity capped 50+ w/ exact title (646.33 verified); churn+pulse real; console clean; network same-origin only
 [20:26] ADVERSE FROZEN — P1:2 fixed:2 (boundary-tie rank seeding from published top5 rank; integer score keys for tie equality) P2:1 fixed:1 (empty nextConsidered omits section); ranks re-verified on real data
 [20:40] POLISH unscored-signals — code-survival context chip (plain text, tooltip, never a meter), Score math prefix, iteration-intensity explainer titles; both viewports clean, dist 500K
+[20:42] ADVERSE POLISH unscored-signals — P1:1 fixed:1 (null-safe ratio guard) P2:2 fixed:2 (999.5k→M boundary; finite/range guard); Gilbert09 '73% (879k of 1.2M)' verified
+[20:42] FROZEN (re-freeze) — micro-patch verified both viewports, console clean, dist 500K

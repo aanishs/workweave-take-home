@@ -68,8 +68,10 @@ export function EvidencePanel({ contributor }: EvidencePanelProps) {
           Also reviewed {contributor.reviewedCount} of the window&rsquo;s merged
           PRs — context, not part of the ranking
         </p>
-        {contributor.unscoredSignals !== undefined &&
-          contributor.unscoredSignals.codeSurvivalRatio !== null && (
+        {contributor.unscoredSignals?.codeSurvivalRatio != null &&
+          Number.isFinite(contributor.unscoredSignals.codeSurvivalRatio) &&
+          contributor.unscoredSignals.codeSurvivalRatio >= 0 &&
+          contributor.unscoredSignals.codeSurvivalRatio <= 1 && (
             <p className="panel-context" title={CODE_SURVIVAL_EXPLAINER}>
               Code survival:{" "}
               {Math.round(contributor.unscoredSignals.codeSurvivalRatio * 100)}% (
