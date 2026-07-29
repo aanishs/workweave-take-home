@@ -1,2 +1,3 @@
 [17:57] CONTRACTS READY — schemas, rubric, fixture (validates), web shell, 5 tests green, both typechecks pass
 [18:04] ADVERSE CONTRACTS READY — P1:10 fixed:10 P2:5 deferred (publisher-scope: corpus check, ordering; declined: counterfactual reject-vs-strip per plan §2.3)
+[18:09] LEAD TOOLING READY — score.ts (24 tests green), publish.ts gates, verify.ts anti-circular harness, vercel.json
