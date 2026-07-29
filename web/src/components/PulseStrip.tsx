@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { ImpactSnapshot } from "../lib/schemas";
 import { fmtDate, fmtInt } from "../lib/format";
 
@@ -15,8 +16,27 @@ function Sep() {
   );
 }
 
+/** In the aria-hidden ticker duplicate, links degrade to plain text. */
+function Ref({
+  href,
+  title,
+  hidden,
+  children,
+}: {
+  href: string;
+  title: string;
+  hidden: boolean;
+  children: ReactNode;
+}) {
+  if (hidden) return <span>{children}</span>;
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" title={title}>
+      {children}
+    </a>
+  );
+}
+
 function PulseItems({ pulse: p, hidden }: { pulse: Pulse; hidden: boolean }) {
-  const tab = hidden ? -1 : undefined;
   return (
     <>
       <span>
@@ -34,15 +54,9 @@ function PulseItems({ pulse: p, hidden }: { pulse: Pulse; hidden: boolean }) {
       <Sep />
       <span>
         largest PR{" "}
-        <a
-          href={p.largestPr.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          title={p.largestPr.title}
-          tabIndex={tab}
-        >
+        <Ref href={p.largestPr.url} title={p.largestPr.title} hidden={hidden}>
           #{p.largestPr.number}
-        </a>{" "}
+        </Ref>{" "}
         (+{fmtInt(p.largestPr.additions)}/−{fmtInt(p.largestPr.deletions)})
       </span>
       <Sep />
@@ -50,15 +64,13 @@ function PulseItems({ pulse: p, hidden }: { pulse: Pulse; hidden: boolean }) {
       <Sep />
       <span>
         longest-open merged{" "}
-        <a
+        <Ref
           href={p.longestOpenMerged.url}
-          target="_blank"
-          rel="noopener noreferrer"
           title={p.longestOpenMerged.title}
-          tabIndex={tab}
+          hidden={hidden}
         >
           #{p.longestOpenMerged.number}
-        </a>{" "}
+        </Ref>{" "}
         ({fmtInt(p.longestOpenMerged.days)} days)
       </span>
       <Sep />

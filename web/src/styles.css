@@ -647,6 +647,11 @@ button {
   flex: 1;
   min-width: 0;
   overflow: hidden;
+}
+
+/* Block by default so the static (reduced-motion) mode truly ellipsizes. */
+.pulse-track {
+  overflow: hidden;
   text-overflow: ellipsis;
 }
 
@@ -676,6 +681,12 @@ button {
   .pulse-viewport:hover .pulse-track {
     animation-play-state: paused;
   }
+}
+
+/* Keyboard and touch pause — not hover-only (accessibility contract). */
+.pulse-viewport:focus-within .pulse-track,
+.pulse-viewport:active .pulse-track {
+  animation-play-state: paused;
 }
 
 @keyframes pulse-scroll {
