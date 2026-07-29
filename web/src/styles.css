@@ -1354,3 +1354,22 @@ button {
     border-radius: 0;
   }
 }
+
+/* Evidence row: deterministic fetched facts, each deep-linked on GitHub. */
+.evidence-refs {
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule, #e7e2dd);
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted, #6b6560);
+}
+.evidence-refs-label {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 11px;
+  color: var(--muted, #6b6560);
+}
+.evidence-refs a {
+  white-space: nowrap;
+}

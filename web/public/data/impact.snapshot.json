@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "fixture": false,
-  "generatedAt": "2026-07-29T03:38:31.454Z",
+  "generatedAt": "2026-07-29T04:32:29.336Z",
   "repo": "PostHog/posthog",
   "window": {
     "cutoff": "2026-04-30T01:08:25Z",
@@ -126,6 +126,13 @@
             "counterfactual": "Without this work, agent actions would likely continue depending on session-owner credentials or unsafe identity bridging instead of principal-bound authorization and approvals."
           },
           "iterationIntensity": 24.36,
+          "evidenceRefs": {
+            "changedFiles": 173,
+            "reviewThreads": 24,
+            "checkState": "SUCCESS",
+            "crossReferencedPrs": 5,
+            "linkedIssues": []
+          },
           "negativeEvidence": []
         },
         {
@@ -164,6 +171,13 @@
             "counterfactual": "Without this work, Kafka-backed services would likely remain exposed to the three validated rebalance races and increasingly risky in-place fixes."
           },
           "iterationIntensity": 44.85,
+          "evidenceRefs": {
+            "changedFiles": 22,
+            "reviewThreads": 8,
+            "checkState": "SUCCESS",
+            "crossReferencedPrs": 0,
+            "linkedIssues": []
+          },
           "negativeEvidence": []
         },
         {
@@ -201,6 +215,13 @@
             "confidence": "medium"
           },
           "iterationIntensity": 2.1,
+          "evidenceRefs": {
+            "changedFiles": 44,
+            "reviewThreads": 16,
+            "checkState": "FAILURE",
+            "crossReferencedPrs": 1,
+            "linkedIssues": []
+          },
           "negativeEvidence": []
         }
       ],
@@ -255,6 +276,13 @@
             "counterfactual": "Without this work, the agent platform would likely retain recurring fail-open, authorization, vocabulary-drift, and unbounded-input failure classes that individual call sites could reintroduce."
           },
           "iterationIntensity": 134.2,
+          "evidenceRefs": {
+            "changedFiles": 109,
+            "reviewThreads": 3,
+            "checkState": "SUCCESS",
+            "crossReferencedPrs": 2,
+            "linkedIssues": []
+          },
           "negativeEvidence": []
         },
         {
@@ -293,6 +321,13 @@
             "counterfactual": "Without this work, PostHog's skill store would likely remain harder to adopt from major agent harnesses and lack a reusable, low-risk import and export distribution path."
           },
           "iterationIntensity": 56.23,
+          "evidenceRefs": {
+            "changedFiles": 35,
+            "reviewThreads": 11,
+            "checkState": "SUCCESS",
+            "crossReferencedPrs": 0,
+            "linkedIssues": []
+          },
           "negativeEvidence": []
         },
         {
@@ -330,6 +365,13 @@
             "confidence": "medium"
           },
           "iterationIntensity": 1.03,
+          "evidenceRefs": {
+            "changedFiles": 9,
+            "reviewThreads": 2,
+            "checkState": "FAILURE",
+            "crossReferencedPrs": 0,
+            "linkedIssues": []
+          },
           "negativeEvidence": []
         }
       ],
@@ -383,6 +425,13 @@
             "confidence": "medium"
           },
           "iterationIntensity": 135.75,
+          "evidenceRefs": {
+            "changedFiles": 263,
+            "reviewThreads": 65,
+            "checkState": "SUCCESS",
+            "crossReferencedPrs": 1,
+            "linkedIssues": []
+          },
           "negativeEvidence": []
         },
         {
@@ -420,6 +469,13 @@
             "confidence": "medium"
           },
           "iterationIntensity": 1.07,
+          "evidenceRefs": {
+            "changedFiles": 39,
+            "reviewThreads": 46,
+            "checkState": "SUCCESS",
+            "crossReferencedPrs": 0,
+            "linkedIssues": []
+          },
           "negativeEvidence": []
         },
         {
@@ -457,6 +513,13 @@
             "confidence": "medium"
           },
           "iterationIntensity": 1.07,
+          "evidenceRefs": {
+            "changedFiles": 14,
+            "reviewThreads": 30,
+            "checkState": "SUCCESS",
+            "crossReferencedPrs": 2,
+            "linkedIssues": []
+          },
           "negativeEvidence": []
         }
       ],
@@ -511,6 +574,13 @@
             "counterfactual": "Without this work, tenant scoping would likely remain dependent on code review, leaving accidental unscoped ORM queries able to return cross-team data."
           },
           "iterationIntensity": 646.33,
+          "evidenceRefs": {
+            "changedFiles": 57,
+            "reviewThreads": 27,
+            "checkState": "SUCCESS",
+            "crossReferencedPrs": 0,
+            "linkedIssues": []
+          },
           "negativeEvidence": []
         },
         {
@@ -549,6 +619,13 @@
             "counterfactual": "Without this work, ownership consumers would likely continue interpreting multiple metadata sources independently, preserving semantic drift and ordering footguns."
           },
           "iterationIntensity": 158.9,
+          "evidenceRefs": {
+            "changedFiles": 74,
+            "reviewThreads": 51,
+            "checkState": "FAILURE",
+            "crossReferencedPrs": 3,
+            "linkedIssues": []
+          },
           "negativeEvidence": []
         },
         {
@@ -586,6 +663,13 @@
             "confidence": "medium"
           },
           "iterationIntensity": 52.2,
+          "evidenceRefs": {
+            "changedFiles": 112,
+            "reviewThreads": 302,
+            "checkState": "SUCCESS",
+            "crossReferencedPrs": 1,
+            "linkedIssues": []
+          },
           "negativeEvidence": []
         }
       ],
@@ -640,6 +724,13 @@
             "counterfactual": "Without this work, PostHog would likely retain duplicated connector machinery and broader exposure to inconsistent retry, pagination, SSRF, and secret-handling behavior across warehouse sources."
           },
           "iterationIntensity": 1.02,
+          "evidenceRefs": {
+            "changedFiles": 974,
+            "reviewThreads": 7,
+            "checkState": "SUCCESS",
+            "crossReferencedPrs": 3,
+            "linkedIssues": []
+          },
           "negativeEvidence": []
         },
         {
@@ -678,6 +769,13 @@
             "counterfactual": "Without this work, large incremental warehouse syncs would likely remain vulnerable to the reproduced bounded-memory deadlock or unbounded-memory worker OOMs."
           },
           "iterationIntensity": 19.25,
+          "evidenceRefs": {
+            "changedFiles": 34,
+            "reviewThreads": 13,
+            "checkState": "SUCCESS",
+            "crossReferencedPrs": 1,
+            "linkedIssues": []
+          },
           "negativeEvidence": []
         },
         {
@@ -715,6 +813,13 @@
             "confidence": "medium"
           },
           "iterationIntensity": 243.52,
+          "evidenceRefs": {
+            "changedFiles": 22,
+            "reviewThreads": 7,
+            "checkState": "SUCCESS",
+            "crossReferencedPrs": 1,
+            "linkedIssues": []
+          },
           "negativeEvidence": []
         }
       ],

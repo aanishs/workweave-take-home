@@ -121,6 +121,18 @@ export const RatedContribution = z
     deepRating: DeepRating,
     /** sum(per-commit additions) / net additions; null = n/a (zero denominator). */
     iterationIntensity: z.number().nonnegative().nullable(),
+    /** Deterministic fetched facts, each deep-linkable on GitHub. Optional. */
+    evidenceRefs: z
+      .object({
+        changedFiles: z.number().int().nonnegative(),
+        reviewThreads: z.number().int().nonnegative(),
+        checkState: z.string().nullable(),
+        crossReferencedPrs: z.number().int().nonnegative(),
+        linkedIssues: z.array(
+          z.object({ number: z.number().int(), title: z.string(), url: PosthogUrl })
+        ),
+      })
+      .optional(),
     /** Explicitly attributed reverts / follow-up fixes only. */
     negativeEvidence: z.array(
       z.object({ url: PosthogUrl, note: z.string().min(1) })
