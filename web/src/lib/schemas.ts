@@ -140,19 +140,8 @@ export const RatedContribution = z
         message: `url ${c.url} is not the canonical pull URL for PR #${c.prNumber}`,
       });
     }
-    // contributionScore must equal the equal-weighted mean of ratings (±0.01).
-    const mean =
-      (c.deepRating.consequence.rating +
-        c.deepRating.reach.rating +
-        c.deepRating.leverage.rating +
-        c.deepRating.riskReductionQuality.rating) /
-      4;
-    if (Math.abs(c.contributionScore - mean) > 0.011) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        message: `contributionScore ${c.contributionScore} != dimension mean ${mean.toFixed(2)}`,
-      });
-    }
+    // NOTE: contributionScore-vs-ratings arithmetic is verified at snapshot level
+    // using the snapshot's OWN rubric weights (not hardcoded equal weights here).
   });
 export type RatedContribution = z.infer<typeof RatedContribution>;
 
@@ -302,18 +291,59 @@ export const ImpactSnapshot = z.object({
       message: "a PR is attributed to more than one published contributor",
     });
   }
-  // Ranks: exactly 1..5 with ties only as explicit equal ranks + tieNote.
+  // Contribution score arithmetic, verified with the snapshot's OWN rubric weights.
+  const w = s.rubric.dimensions;
+  for (const c of s.top5) {
+    for (const con of c.contributions) {
+      const d = con.deepRating;
+      const weighted =
+        d.consequence.rating * w.consequence +
+        d.reach.rating * w.reach +
+        d.leverage.rating * w.leverage +
+        d.riskReductionQuality.rating * w.riskReductionQuality;
+      if (Math.abs(con.contributionScore - weighted) > 0.011) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: `PR #${con.prNumber}: contributionScore ${con.contributionScore} != rubric-weighted ${weighted.toFixed(2)}`,
+        });
+      }
+    }
+  }
+  // Ranks: span 1..5, order must follow portfolioScore desc; residual EXACT ties
+  // (identical top-3 score triples per the final tiebreak) must share a rank + tieNote.
   const ranks = s.top5.map((c) => c.rank).sort((a, b) => a - b);
   if (ranks[0] !== 1 || ranks.some((r) => r > 5)) {
     ctx.addIssue({ code: z.ZodIssueCode.custom, message: "top5 ranks must span 1..5" });
   }
-  for (const c of s.top5) {
-    const shared = s.top5.filter((o) => o.rank === c.rank).length > 1;
-    if (shared && !c.tieNote) {
+  const byRank = [...s.top5].sort((a, b) => a.rank - b.rank);
+  for (let i = 1; i < byRank.length; i++) {
+    if (byRank[i]!.portfolioScore > byRank[i - 1]!.portfolioScore + 0.011) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: `rank ${c.rank} is tied but ${c.login} has no tieNote adjudication`,
+        message: `rank order violates portfolioScore: ${byRank[i]!.login} (rank ${byRank[i]!.rank}) outscores ${byRank[i - 1]!.login}`,
       });
+    }
+  }
+  const triple = (c: (typeof s.top5)[number]) =>
+    c.contributions
+      .slice(0, 3)
+      .map((x) => x.contributionScore)
+      .join("|");
+  for (const c of s.top5) {
+    const sameTriple = s.top5.filter((o) => triple(o) === triple(c));
+    if (sameTriple.length > 1) {
+      const sharedRank = sameTriple.every((o) => o.rank === c.rank);
+      if (!sharedRank) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: `${c.login}: identical score triple with another contributor but different rank (final tiebreak exhausted -> must tie)`,
+        });
+      } else if (!c.tieNote) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: `rank ${c.rank} is a residual tie but ${c.login} has no tieNote adjudication`,
+        });
+      }
     }
   }
 });

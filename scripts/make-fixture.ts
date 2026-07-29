@@ -76,7 +76,7 @@ const top5 = [
   contributor("fixture-ada", "MEMBER", 1, "Rebuilt the query caching layer that every insight depends on", [[3, 3, 3, 2], [3, 2, 2, 2], [2, 2, 2, 1]], 30001),
   contributor("fixture-grace", "MEMBER", 2, "Closed the top reliability gaps in session replay ingestion", [[3, 3, 2, 2], [2, 2, 2, 3], [2, 2, 2, 1]], 30011),
   contributor("fixture-alan", "CONTRIBUTOR", 3, "Shipped local feature-flag evaluation used by every SDK", [[3, 2, 3, 1], [2, 2, 2, 2], [2, 1, 2, 1]], 30021),
-  contributor("fixture-edsger", "MEMBER", 4, "Simplified the most volatile area of the pipeline codebase", [[2, 3, 2, 2], [2, 2, 2, 2], [2, 1, 1, 2]], 30031),
+  contributor("fixture-edsger", "MEMBER", 4, "Simplified the most volatile area of the pipeline codebase", [[2, 3, 2, 2], [2, 2, 2, 2], [2, 1, 1, 1]], 30031),
   contributor("fixture-barbara", "MEMBER", 5, "Landed the abstraction that unblocked three product teams", [[2, 2, 3, 2], [2, 2, 1, 2], [1, 2, 2, 1]], 30041),
 ];
 
@@ -131,17 +131,23 @@ const snapshot = {
     "GitHub-observable impact, not total performance. Every merged PR in the frozen 90-day window was individually triaged against anchored examples; the top 10 contributors were deep-rated on cited evidence by a single judge; 5 published. Association is not employment.",
 };
 
-// CLOBBER GUARD (adverse P1 fix): never overwrite REAL published data with fixture.
+// CLOBBER GUARD (adverse P1 fix, fail-CLOSED): only an explicit fixture:true
+// file may be overwritten. Real, legacy, malformed, or marker-less data refuses.
 for (const p of ["data/published/impact.snapshot.json", "web/public/data/impact.snapshot.json"]) {
   if (existsSync(p)) {
-    const existing: unknown = JSON.parse(readFileSync(p, "utf8"));
-    if (
-      typeof existing === "object" &&
-      existing !== null &&
-      (existing as { fixture?: unknown }).fixture === false
-    ) {
+    let overwritable = false;
+    try {
+      const existing: unknown = JSON.parse(readFileSync(p, "utf8"));
+      overwritable =
+        typeof existing === "object" &&
+        existing !== null &&
+        (existing as { fixture?: unknown }).fixture === true;
+    } catch {
+      overwritable = false; // malformed = not provably fixture = refuse
+    }
+    if (!overwritable) {
       throw new Error(
-        `REFUSING to overwrite ${p}: it contains REAL (non-fixture) published data.`
+        `REFUSING to overwrite ${p}: not provably fixture data (fixture !== true).`
       );
     }
   }

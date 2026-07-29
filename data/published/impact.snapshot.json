@@ -420,8 +420,8 @@
       "login": "fixture-edsger",
       "association": "MEMBER",
       "rank": 4,
-      "portfolioScore": 3.63,
-      "computedLine": "Portfolio 3.63 = 2.25 (PR #30031) + 0.5×2 + 0.25×1.5",
+      "portfolioScore": 3.56,
+      "computedLine": "Portfolio 3.56 = 2.25 (PR #30031) + 0.5×2 + 0.25×1.25",
       "impactThesis": "[FIXTURE] Simplified the most volatile area of the pipeline codebase",
       "contributions": [
         {
@@ -504,7 +504,7 @@
           "title": "[FIXTURE] Add feature-flag local evaluation",
           "url": "https://github.com/PostHog/posthog/pull/30033",
           "mergedAt": "2026-06-15T12:00:00Z",
-          "contributionScore": 1.5,
+          "contributionScore": 1.25,
           "deepRating": {
             "prNumber": 30033,
             "consequence": {
@@ -526,7 +526,7 @@
               "basis": "inference"
             },
             "riskReductionQuality": {
-              "rating": 2,
+              "rating": 1,
               "justification": "[FIXTURE] reliability improvement",
               "evidenceUrl": "https://github.com/PostHog/posthog/pull/30033",
               "basis": "inference"
