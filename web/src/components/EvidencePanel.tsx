@@ -13,7 +13,7 @@ const DIMENSION_LABELS: ReadonlyArray<{
   { key: "consequence", label: "Consequence" },
   { key: "reach", label: "Reach" },
   { key: "leverage", label: "Leverage" },
-  { key: "riskReductionQuality", label: "Risk reduction & execution quality" },
+  { key: "riskReductionQuality", label: "Risk reduction & quality" },
 ];
 
 interface EvidencePanelProps {
@@ -32,25 +32,37 @@ export function EvidencePanel({ contributor }: EvidencePanelProps) {
   return (
     <section className="panel" aria-label={`Evidence for ${contributor.login}`}>
       <div className="panel-head">
-        <h2 className="panel-login">
-          <span className="panel-rank">#{contributor.rank}</span> {contributor.login}
-          <span className="tag tag-association">{contributor.association}</span>
-        </h2>
+        <div className="panel-id">
+          <h2 className="panel-login">
+            <span className="panel-rank">#{contributor.rank}</span>{" "}
+            {contributor.login}
+          </h2>
+          <span className="pill pill-assoc">
+            {contributor.association.toLowerCase().replace(/_/g, " ")}
+          </span>
+        </div>
         <p className="panel-thesis">{contributor.impactThesis}</p>
-        <p className="computed-line" title="Computed from the rubric's portfolio weights">
-          {contributor.computedLine}
-        </p>
+        <div className="score-card">
+          <div>
+            <span className="score-num">{fmtScore(contributor.portfolioScore)}</span>
+            <span className="score-label">portfolio score</span>
+          </div>
+          <p className="computed-line" title="Computed from the rubric's portfolio weights">
+            {contributor.computedLine}
+          </p>
+        </div>
         {contributor.tieNote !== undefined && (
           <p className="tie-note">
-            <span className="tag tag-tie">tie</span> {contributor.tieNote}
+            <span className="pill pill-tie">tie</span> {contributor.tieNote}
           </p>
         )}
         <p className="panel-context">
-          Reviewed {contributor.reviewedCount} of the window&rsquo;s merged PRs{" "}
-          <span className="tag tag-context">context — not ranked</span>
+          Also reviewed {contributor.reviewedCount} of the window&rsquo;s merged PRs{" "}
+          <span className="pill pill-quiet">context · not ranked</span>
         </p>
       </div>
 
+      <h3 className="section-label">Top contributions</h3>
       <div className="accordion">
         {contributor.contributions.slice(0, 3).map((c) => (
           <ContributionItem
@@ -85,10 +97,10 @@ function ContributionItem({ contribution: c, expanded, onToggle }: ContributionI
         onClick={onToggle}
       >
         <span className="acc-chevron" aria-hidden="true">
-          {expanded ? "▾" : "▸"}
+          ▶
         </span>
         <span className="acc-title">
-          <span className="acc-pr">PR #{c.prNumber}</span> {c.title}
+          <span className="acc-pr">#{c.prNumber}</span> {c.title}
         </span>
         <span className="acc-meta">
           <span className="acc-date">{fmtDate(c.mergedAt)}</span>
@@ -102,20 +114,11 @@ function ContributionItem({ contribution: c, expanded, onToggle }: ContributionI
               <Dimension key={key} label={label} rating={c.deepRating[key]} />
             ))}
           </div>
-          <div className="acc-footer">
-            <span>
-              Iteration intensity:{" "}
-              <strong>{fmtIterationIntensity(c.iterationIntensity)}</strong>
-            </span>
-            <a href={c.url} target="_blank" rel="noopener noreferrer">
-              View PR on GitHub ↗
-            </a>
-          </div>
           {c.negativeEvidence.length > 0 && (
             <ul className="negative-evidence">
               {c.negativeEvidence.map((n) => (
                 <li key={n.url}>
-                  <span className="tag tag-negative">negative evidence</span>{" "}
+                  <span className="pill pill-negative">negative evidence</span>{" "}
                   <a href={n.url} target="_blank" rel="noopener noreferrer">
                     {n.note}
                   </a>
@@ -125,10 +128,19 @@ function ContributionItem({ contribution: c, expanded, onToggle }: ContributionI
           )}
           {c.deepRating.counterfactual !== undefined && (
             <p className="counterfactual">
-              <span className="tag tag-inference">inference</span> Without this:{" "}
-              {c.deepRating.counterfactual}
+              <span className="pill pill-inference">inference</span> If this hadn&rsquo;t
+              shipped: {c.deepRating.counterfactual}
             </p>
           )}
+          <div className="acc-footer">
+            <span>
+              Iteration intensity:{" "}
+              <strong>{fmtIterationIntensity(c.iterationIntensity)}</strong>
+            </span>
+            <a href={c.url} target="_blank" rel="noopener noreferrer">
+              View PR on GitHub ↗
+            </a>
+          </div>
         </div>
       )}
     </div>
@@ -140,11 +152,16 @@ function Dimension({ label, rating }: { label: string; rating: DimensionRating }
     <div className="dim">
       <div className="dim-head">
         <span className="dim-label">{label}</span>
+        <span className="dots" aria-hidden="true">
+          {[0, 1, 2].map((i) => (
+            <span key={i} className={`dot${i < rating.rating ? " on" : ""}`} />
+          ))}
+        </span>
         <span className="dim-rating">{rating.rating}/3</span>
       </div>
       <p className="dim-just">
         {rating.justification}{" "}
-        <span className={`tag tag-${rating.basis}`}>{rating.basis}</span>{" "}
+        <span className={`pill pill-${rating.basis}`}>{rating.basis}</span>{" "}
         <a href={rating.evidenceUrl} target="_blank" rel="noopener noreferrer">
           evidence ↗
         </a>

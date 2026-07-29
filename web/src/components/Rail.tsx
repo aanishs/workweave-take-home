@@ -24,7 +24,7 @@ export function Rail({ contributors, selectedLogin, onSelect }: RailProps) {
               <span className="rail-login">
                 {c.login}
                 {c.tieNote !== undefined && (
-                  <span className="tag tag-tie" title={c.tieNote}>
+                  <span className="pill pill-tie" title={c.tieNote}>
                     tie
                   </span>
                 )}
