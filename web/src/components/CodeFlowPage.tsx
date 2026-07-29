@@ -121,8 +121,10 @@ export function CodeFlowPage({ graph, fixture }: CodeFlowPageProps) {
             <h2 className="section-label">Top flows</h2>
             <p className="flow-footnote">
               Arrows point from the author who built upon code to the author
-              whose code was superseded. Drag to pan, scroll to zoom, click a
-              node to focus that author.
+              whose code was superseded; node size and edge width scale with
+              lines. Drag to pan, scroll to zoom, click a node to focus that
+              author. The largest flows are listed below; the complete edge set
+              is available to assistive technology.
             </p>
             <ol>
               {edges.slice(0, 8).map((e) => (
@@ -183,6 +185,7 @@ function FlowGraph({
     ForceGraphMethods<NodeObject<GraphNode>, LinkObject<GraphNode, GraphLink>> | undefined
   >(undefined);
   const didFit = useRef(false);
+  const mounted = useRef(false);
   const [width, setWidth] = useState(560);
 
   useEffect(() => {
@@ -196,10 +199,17 @@ function FlowGraph({
     return () => ro.disconnect();
   }, []);
 
-  const reducedMotion = useMemo(
-    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-    []
+  const [reducedMotion, setReducedMotion] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
   );
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   const { data, maxInv, maxLines } = useMemo(() => {
     const inv = new Map<string, number>();
@@ -227,14 +237,36 @@ function FlowGraph({
     };
   }, [edges]);
 
+  // At scale, only the most-involved nodes carry always-on labels; the rest
+  // label on zoom, and every author stays in tooltips + the accessible list.
+  const alwaysLabeled = useMemo(
+    () =>
+      new Set(
+        [...data.nodes]
+          .sort((a, b) => b.involvement - a.involvement)
+          .slice(0, 8)
+          .map((n) => n.id)
+      ),
+    [data]
+  );
+
+  // Re-fit after container resizes or the data changes (skip initial mount —
+  // the engine-stop handler does the first fit).
+  useEffect(() => {
+    if (!mounted.current) {
+      mounted.current = true;
+      return;
+    }
+    const t = setTimeout(() => fgRef.current?.zoomToFit(0, 60), 400);
+    return () => clearTimeout(t);
+  }, [width, data]);
+
   return (
-    <div
-      ref={containerRef}
-      className="flow-graph"
-      role="img"
-      aria-label={`Force graph of cross-author code flow between ${data.nodes.length} authors. Each direction is listed under Top flows.`}
-    >
-      <ForceGraph2D
+    <div className="flow-graph">
+      {/* The canvas is decorative for AT; the selector + these lists are the
+          canonical, complete representation. */}
+      <div ref={containerRef} className="flow-graph-canvas" aria-hidden="true">
+        <ForceGraph2D
         ref={fgRef}
         width={width}
         height={430}
@@ -256,7 +288,7 @@ function FlowGraph({
         linkWidth={(l: GraphLink) => 1 + 5 * (l.lines / maxLines)}
         linkColor={() => "rgba(234, 95, 62, 0.45)"}
         linkDirectionalArrowLength={5}
-        linkDirectionalArrowRelPos={1}
+        linkDirectionalArrowRelPos={0.82}
         linkDirectionalArrowColor={() => "rgba(216, 83, 47, 0.9)"}
         cooldownTicks={reducedMotion ? 0 : 200}
         warmupTicks={reducedMotion ? 150 : 0}
@@ -272,14 +304,15 @@ function FlowGraph({
           ctx.strokeStyle = "#d8532f";
           ctx.stroke();
           // Labels stay legible: top-involvement nodes always, the rest only
-          // once zoomed in.
-          if (n.involvement / maxInv > 0.25 || scale > 1.6) {
+          // once zoomed in; long logins truncate (full name in tooltip/list).
+          if (alwaysLabeled.has(n.id) || scale > 1.6) {
+            const label = n.id.length > 16 ? `${n.id.slice(0, 15)}…` : n.id;
             const fontSize = Math.min(12, Math.max(10 / scale, 3.5));
             ctx.font = `600 ${fontSize}px Inter, system-ui, sans-serif`;
             ctx.textAlign = "center";
             ctx.textBaseline = "top";
             ctx.fillStyle = "#54251f";
-            ctx.fillText(n.id, n.x, n.y + r + 2 / scale);
+            ctx.fillText(label, n.x, n.y + r + 2 / scale);
           }
         }}
         nodePointerAreaPaint={(n: GraphNode, color, ctx) => {
@@ -290,7 +323,17 @@ function FlowGraph({
           ctx.fillStyle = color;
           ctx.fill();
         }}
-      />
+        />
+      </div>
+      {/* Complete accessible edge set — exact values, no hover required. */}
+      <ul className="visually-hidden">
+        {data.links.map((l) => (
+          <li key={`${endpointId(l.source)}→${endpointId(l.target)}`}>
+            {endpointId(l.source)} built upon {fmtInt(l.lines)} lines of{" "}
+            {endpointId(l.target)}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

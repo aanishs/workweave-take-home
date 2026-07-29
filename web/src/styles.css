@@ -774,12 +774,17 @@ button {
 }
 
 .flow-graph {
-  height: 430px;
   min-width: 0;
-  overflow: hidden;
   background: var(--surface);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
+}
+
+.flow-graph-canvas {
+  height: 430px;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius-card);
 }
 
 .subject-select {
