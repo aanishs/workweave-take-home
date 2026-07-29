@@ -13,40 +13,59 @@ import {
   TriageResult,
 } from "../web/src/lib/schemas.js";
 
-/** data/analysis/triage.json */
-export const TriageFile = z.object({
-  results: z.array(TriageResult),
-  /** per-worker mean significance — drift visibility */
-  workerMeans: z.record(z.string(), z.number()),
-  anchorsUsed: z.array(z.number().int()).min(4).max(6),
-});
-export type TriageFile = z.infer<typeof TriageFile>;
+/** data/analysis/triage.json — Tab D writes a bare array; canonicalized here. */
+export const TriageFile = z
+  .array(TriageResult)
+  .transform((results) => ({ results }));
+export type TriageFile = z.output<typeof TriageFile>;
 
-/** data/analysis/shortlist.json */
-export const ShortlistCandidate = z.object({
+/**
+ * data/analysis/shortlist.json — accepts Tab D's on-disk field names
+ * (shortlist/score/c5/c4/c3/topPrs) and canonicalizes to the Lead-side names.
+ */
+const RawShortlistEntry = z.object({
   login: GithubLogin,
   association: AuthorAssociation,
-  provisionalScore: z.number().nonnegative(),
-  /** deterministic tiebreak counts */
-  count5: z.number().int().nonnegative(),
-  count4: z.number().int().nonnegative(),
-  count3: z.number().int().nonnegative(),
-  /** PR numbers of the candidate's top contributions, best-first, up to 4 */
-  topPrNumbers: z.array(z.number().int().positive()).min(1).max(4),
+  score: z.number().nonnegative(),
+  c5: z.number().int().nonnegative(),
+  c4: z.number().int().nonnegative(),
+  c3: z.number().int().nonnegative(),
+  topPrs: z
+    .array(
+      z.object({
+        prNumber: z.number().int().positive(),
+        significance: z.number().int().min(0).max(5),
+      })
+    )
+    .min(1),
 });
-export const ShortlistFile = z.object({
-  fallback: z.boolean(),
-  candidates: z.array(ShortlistCandidate).min(5),
-  nearMisses: z.array(
-    z.object({
-      login: GithubLogin,
-      prNumber: z.number().int().positive(),
-      significance: z.number().int().min(0).max(5),
-      reason: z.string().min(1),
-    })
-  ),
-});
-export type ShortlistFile = z.infer<typeof ShortlistFile>;
+export const ShortlistFile = z
+  .object({
+    fallback: z.boolean(),
+    shortlist: z.array(RawShortlistEntry).min(5),
+    nearMisses: z.array(
+      z.object({
+        login: GithubLogin,
+        prNumber: z.number().int().positive(),
+        significance: z.number().int().min(0).max(5),
+        reason: z.string().min(1),
+      })
+    ),
+  })
+  .transform((f) => ({
+    fallback: f.fallback,
+    nearMisses: f.nearMisses,
+    candidates: f.shortlist.map((c) => ({
+      login: c.login,
+      association: c.association,
+      provisionalScore: c.score,
+      count5: c.c5,
+      count4: c.c4,
+      count3: c.c3,
+      topPrNumbers: c.topPrs.map((p) => p.prNumber),
+    })),
+  }));
+export type ShortlistFile = z.output<typeof ShortlistFile>;
 
 /** data/analysis/deep-ratings.json — ONE judge across all candidates */
 export const EnrichedContribution = z.object({
@@ -60,7 +79,8 @@ export const EnrichedContribution = z.object({
   ),
 });
 export const DeepRatingsFile = z.object({
-  judge: z.literal("single-pass"),
+  /** judge identity string — e.g. "codex-exec/gpt-x single-prompt" */
+  judge: z.string().min(1),
   candidates: z.array(
     z.object({
       login: GithubLogin,

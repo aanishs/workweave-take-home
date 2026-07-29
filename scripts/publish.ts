@@ -21,6 +21,7 @@ import {
   DeepRatingsFile,
   RankedFile,
   ShortlistFile,
+  TriageFile,
   VerifierReport,
 } from "./pipeline-schemas.js";
 import { contributionScore, portfolioScore, rankPortfolios } from "./score.js";
@@ -74,10 +75,8 @@ function main() {
   const ranked = RankedFile.parse(read("data/analysis/ranked.json"));
   const deep = DeepRatingsFile.parse(read("data/analysis/deep-ratings.json"));
   const prov = Provenance.parse(read("data/analysis/provenance.json"));
-  const triageCount = (read("data/analysis/triage.json") as { results: unknown[] })
-    .results.length;
-  const shortlistFallback = (read("data/analysis/shortlist.json") as { fallback: boolean })
-    .fallback;
+  const triageCount = TriageFile.parse(read("data/analysis/triage.json")).results
+    .length;
   const tieNotes = parseTieNotes(process.argv.slice(2));
 
   const errors: string[] = [];
@@ -337,7 +336,7 @@ function main() {
       deepRated: deep.candidates.reduce((a, c) => a + c.ratings.length, 0),
     },
     reconciliationQuery: prov.reconciliationQuery,
-    usedFallbackShortlist: shortlistFallback,
+    usedFallbackShortlist: shortlist.fallback,
     exclusions: prov.exclusions,
     rubric: {
       version: rubric.version,

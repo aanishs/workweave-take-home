@@ -159,11 +159,18 @@ function cmpCandidates(
   );
 }
 
-function shortlistFrom(
-  prs: NormalizedPR[],
-  triage: TriageResult[],
-  fallback: boolean
-): void {
+interface Candidate {
+  login: string;
+  association: string;
+  score: number;
+  c5: number;
+  c4: number;
+  c3: number;
+  topPrs: { prNumber: number; significance: number }[];
+}
+
+/** Validated aggregation: triage rows -> sorted candidates (full tiebreak key + login order). */
+function computeCandidates(prs: NormalizedPR[], triage: TriageResult[]): Candidate[] {
   const byNumber = new Map(prs.map((p) => [p.number, p]));
   // One-to-one corpus validation (also guards disk re-entry via --reshortlist):
   // every triage row maps to a corpus PR, no duplicates, full coverage.
@@ -206,6 +213,16 @@ function shortlistFrom(
   // login comparator is display-order determinism ONLY — boundary tie inclusion
   // below still tests cmpCandidates (score/c5/c4/c3), so it can't exclude ties.
   candidates.sort((a, b) => cmpCandidates(a, b) || a.login.toLowerCase().localeCompare(b.login.toLowerCase()));
+  return candidates;
+}
+
+function shortlistFrom(
+  prs: NormalizedPR[],
+  triage: TriageResult[],
+  fallback: boolean
+): void {
+  const byNumber = new Map(prs.map((p) => [p.number, p]));
+  const candidates = computeCandidates(prs, triage);
   const cutIdx = Math.min(9, candidates.length - 1);
   const boundary = candidates[cutIdx];
   if (!boundary) throw new Error("no candidates to shortlist");
@@ -260,6 +277,84 @@ function shortlistFrom(
   }
 }
 
+/**
+ * Human-adjudicated shortlist expansion: provisional top-N (full-key boundary
+ * ties included) + named near-miss additions, deduped, backfilled to target.
+ * Composition is code; the additions are the human's on-the-record decision.
+ */
+function expandShortlist(
+  prs: NormalizedPR[],
+  triage: TriageResult[],
+  topN: number,
+  target: number,
+  additions: string[]
+): void {
+  const candidates = computeCandidates(prs, triage);
+  const cutIdx = Math.min(topN - 1, candidates.length - 1);
+  const boundary = candidates[cutIdx];
+  if (!boundary) throw new Error("no candidates");
+  const core = candidates.filter(
+    (c, i) => i <= cutIdx || cmpCandidates(c, boundary) === 0
+  );
+  // Boundary-tie check: with ties included above, nobody beyond `core` may
+  // share the boundary's full key. This must be zero by construction — verify.
+  const cutTies = candidates
+    .slice(core.length)
+    .filter((c) => cmpCandidates(c, boundary) === 0).length;
+
+  const chosen = new Map(core.map((c) => [c.login.toLowerCase(), c]));
+  const byLogin = new Map(candidates.map((c) => [c.login.toLowerCase(), c]));
+  const adjudicatedAdditions: string[] = [];
+  for (const login of additions) {
+    const c = byLogin.get(login.toLowerCase());
+    if (!c) throw new Error(`adjudicated addition "${login}" not found among contributors`);
+    if (!chosen.has(c.login.toLowerCase())) {
+      chosen.set(c.login.toLowerCase(), c);
+      adjudicatedAdditions.push(c.login);
+    }
+  }
+  for (const c of candidates) {
+    if (chosen.size >= target) break;
+    if (!chosen.has(c.login.toLowerCase())) chosen.set(c.login.toLowerCase(), c);
+  }
+  const shortlist = [...chosen.values()].sort(
+    (a, b) => cmpCandidates(a, b) || a.login.toLowerCase().localeCompare(b.login.toLowerCase())
+  );
+
+  writeFileSync(
+    "data/analysis/shortlist.json",
+    JSON.stringify(
+      {
+        fallback: false,
+        adjudicated: true,
+        note: `Human-adjudicated expansion: provisional top ${topN} (boundary ties included) + near-miss additions [${additions.join(", ")}], deduped, backfilled to ${target}. Additions listed in adjudicatedAdditions were NOT in the provisional top ${topN}.`,
+        adjudicatedAdditions,
+        boundaryTieCheck:
+          cutTies === 0
+            ? `PASS: no contributor beyond the shortlist shares the rank-${topN} boundary's full tiebreak key`
+            : `FAIL: ${cutTies} contributors share the boundary key but were cut`,
+        shortlist,
+        nearMisses: [],
+      },
+      null,
+      2
+    )
+  );
+  console.log(`EXPANDED SHORTLIST (${shortlist.length}):`);
+  for (const [i, c] of shortlist.entries()) {
+    const adj = adjudicatedAdditions.includes(c.login) ? " [ADJUDICATED ADD]" : "";
+    console.log(
+      `  ${i + 1}. ${c.login} [${c.association}] provisional ${c.score.toFixed(2)} (5s:${c.c5} 4s:${c.c4} 3s:${c.c3})${adj}`
+    );
+  }
+  console.log(
+    cutTies === 0
+      ? `BOUNDARY-TIE CHECK: PASS — nobody sharing the rank-${topN} full key was cut`
+      : `BOUNDARY-TIE CHECK: FAIL — ${cutTies} tied contributors cut`
+  );
+  if (cutTies !== 0) process.exit(5);
+}
+
 // ---------- deterministic fallback (pre-declared, §2.1) ----------
 
 function fallbackSignificance(pr: NormalizedPR): number {
@@ -278,6 +373,20 @@ async function main(): Promise<void> {
   const prs = z
     .array(NormalizedPR)
     .parse(JSON.parse(readFileSync("data/normalized/prs.json", "utf8")));
+  if (process.argv.includes("--expand")) {
+    const triage = z
+      .array(TriageResult)
+      .parse(JSON.parse(readFileSync("data/analysis/triage.json", "utf8")));
+    const argOf = (flag: string): string | undefined => {
+      const i = process.argv.indexOf(flag);
+      return i === -1 ? undefined : process.argv[i + 1];
+    };
+    const topN = Number(argOf("--top") ?? 20);
+    const target = Number(argOf("--target") ?? 25);
+    const additions = (argOf("--add") ?? "").split(",").filter(Boolean);
+    expandShortlist(prs, triage, topN, target, additions);
+    return;
+  }
   if (process.argv.includes("--reshortlist")) {
     // Recompute shortlist from the committed triage.json (validated in
     // shortlistFrom) without re-running the LLM pass.
