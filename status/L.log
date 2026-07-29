@@ -9,3 +9,4 @@
 [18:42] QA DRY-RUN (gate-5 preview) — PASS: swap/accordion/drawer/Escape/both viewports/0 console errors; findings relayed to F
 [19:03] L4 PREP DONE — contract adapters (28 tests), verifier workflow script staged (13-agent panel + ordering check, evidence-first protocol)
 [19:08] PULSE DATA READY — real corpus stats computed; snapshot field optional; UI strip remains stretch
+[19:20] L4-L5 DRESS REHEARSAL PASS — full chain on synthetic data: all gates fire correctly, happy path publishes; 2 bugs fixed (error-order, signals fallback)
