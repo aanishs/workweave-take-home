@@ -4,3 +4,4 @@
 [18:51] ADVERSE TRIAGED — P1:2 fixed:2 (already enforced upstream; belt-and-suspenders asserts added in shortlistFrom) P2:4 fixed:2 (deterministic ordering) deferred:2 (login-casing split impossible with canonical API data; association-precedence display-only)
 [19:05] TIMINGS — FETCH 18:08-18:24 (131 pages, 11680 PRs); TRIAGE 18:29-18:49 (434 batches, 24 workers)
 [19:40] DEEP-RATED — 25 candidates, 75 ratings, 0 retries after transport fix (first launch: argv-prompt stdin hang, all flagged, relaunched); confidence h28/m47/l0, counterfactuals 28, boundary-tie check PASS (from expansion)
+[19:45] ADVERSE DEEP-RATED — P1:4 fixed:3 declined:1 (per-candidate Codex judge is the human-adjudicated design; fixed: per-PR URL allowlist [1 real violation found, vdekrijger re-rated + all 75 revalidated], authorship assert, coverage-integrity asserts) P2:3 deferred (gh error classification, marker strictness, numeric arg validation — none reachable in committed data)

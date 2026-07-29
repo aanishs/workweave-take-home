@@ -316,6 +316,12 @@ async function enrichMain(topN: number): Promise<void> {
       for (const n of prNums) {
         const base = byNumber.get(n);
         if (!base) throw new Error(`shortlisted PR #${n} not in normalized corpus`);
+        // Authorship integrity: a candidate may only be enriched with PRs the
+        // normalized corpus attributes to them (adverse-gate P1).
+        if (base.author?.login.toLowerCase() !== cand.login.toLowerCase())
+          throw new Error(
+            `PR #${n} is authored by ${base.author?.login ?? "(ghost)"}, not shortlist candidate ${cand.login}`
+          );
         const enriched = await enrichPr(n);
         contributions.push({
           ...enriched,
@@ -463,22 +469,32 @@ function normalizeRating(item: unknown): unknown {
   return o;
 }
 
-/** URLs a candidate's ratings may cite: strictly its own contributions' corpus. */
-function candidateAllowedUrls(cand: EnrichedCandidate): Set<string> {
-  const allowed = new Set<string>();
+/**
+ * Per-PR evidence allowlist: a rating may cite only URLs DISPLAYED in that
+ * contribution's own block (its PR url, its linked issues, its revert/follow-up
+ * refs) — not a sibling contribution's corpus (adverse-gate P1).
+ */
+function perPrAllowedUrls(cand: EnrichedCandidate): Map<number, Set<string>> {
+  const byPr = new Map<number, Set<string>>();
   for (const x of cand.contributions) {
-    allowed.add(String(x["url"]));
+    const allowed = new Set<string>([String(x["url"])]);
     for (const i of (x["linkedIssues"] as { url: string }[]) ?? []) allowed.add(i.url);
-    for (const r of (x["crossReferencedPrs"] as { url: string }[]) ?? []) allowed.add(r.url);
     for (const n of (x["negativeEvidenceCandidates"] as { url: string }[]) ?? []) allowed.add(n.url);
+    byPr.set(Number(x["prNumber"]), allowed);
   }
-  return allowed;
+  return byPr;
 }
 
 /** Rate one candidate; returns validated ratings or null if the pass failed. */
 async function rateCandidate(cand: EnrichedCandidate): Promise<DeepRating[] | null> {
-  const expected = new Set(cand.contributions.map((x) => Number(x["prNumber"])));
-  const allowed = candidateAllowedUrls(cand);
+  // Coverage integrity: non-empty, unique PR numbers (adverse-gate P1).
+  const prNums = cand.contributions.map((x) => Number(x["prNumber"]));
+  if (prNums.length === 0 || prNums.some((n) => !Number.isInteger(n) || n <= 0))
+    throw new Error(`${cand.login}: empty or invalid contribution set`);
+  const expected = new Set(prNums);
+  if (expected.size !== prNums.length)
+    throw new Error(`${cand.login}: duplicate prNumber in contributions`);
+  const allowedByPr = perPrAllowedUrls(cand);
   const raw = await callCodexJudge(candidateBlock(cand));
   const json = extractRatingsJson(raw);
   if (json === null) {
@@ -503,17 +519,21 @@ async function rateCandidate(cand: EnrichedCandidate): Promise<DeepRating[] | nu
     }
     ratings.push(r.data);
   }
-  // Code counts: exact per-candidate coverage + corpus-membership of every URL.
+  // Code counts: exact per-candidate coverage + per-PR corpus membership of every URL.
   const got = new Set(ratings.map((r) => r.prNumber));
-  if (got.size !== ratings.length || got.size !== expected.size || [...expected].some((n) => !got.has(n))) {
+  if (ratings.length !== prNums.length || got.size !== ratings.length || [...expected].some((n) => !got.has(n))) {
     console.error(`[rate] ${cand.login}: coverage mismatch (expected [${[...expected].join(",")}], got [${[...got].join(",")}])`);
     return null;
   }
-  const badUrl = ratings.find((r) =>
-    [r.consequence, r.reach, r.leverage, r.riskReductionQuality].some((d) => !allowed.has(d.evidenceUrl))
-  );
+  const badUrl = ratings.find((r) => {
+    const allowed = allowedByPr.get(r.prNumber);
+    return (
+      !allowed ||
+      [r.consequence, r.reach, r.leverage, r.riskReductionQuality].some((d) => !allowed.has(d.evidenceUrl))
+    );
+  });
   if (badUrl) {
-    console.error(`[rate] ${cand.login}: PR #${badUrl.prNumber} cites a URL outside its own corpus`);
+    console.error(`[rate] ${cand.login}: PR #${badUrl.prNumber} cites a URL outside that PR's own displayed evidence`);
     return null;
   }
   return ratings;

@@ -1440,25 +1440,25 @@
         "prNumber": 53837,
         "consequence": {
           "rating": 2,
-          "justification": "Removing the obsolete Celery alert-check path plausibly eliminates duplicate orchestration complexity and preserves important alert behavior under Temporal.",
+          "justification": "Removing the \"now-dead Celery orchestration layer\" plausibly improves alert-check reliability and maintainability while preserving lost test coverage.",
           "evidenceUrl": "https://github.com/PostHog/posthog/pull/53837",
           "basis": "inference"
         },
         "reach": {
           "rating": 2,
-          "justification": "The change spans alert models, scheduling, migrations, evaluation, subscriptions, retention, and tests, indicating subsystem-wide reach.",
+          "justification": "The change spans alert orchestration, scheduling, migrations, models, retention, evaluation, and subscription tests, affecting the alerts subsystem.",
           "evidenceUrl": "https://github.com/PostHog/posthog/pull/53837",
           "basis": "inference"
         },
         "leverage": {
-          "rating": 2,
-          "justification": "Consolidating alert orchestration on Temporal and relocating shared check helpers creates a cleaner base for subsequent alert work.",
+          "rating": 1,
+          "justification": "Consolidating alert checks under Temporal simplifies future maintenance, but the work is primarily removal and migration of one subsystem rather than a new reusable platform.",
           "evidenceUrl": "https://github.com/PostHog/posthog/pull/53837",
           "basis": "inference"
         },
         "riskReductionQuality": {
           "rating": 2,
-          "justification": "The PR reports \"checks: SUCCESS,\" restores lost test coverage, and uses a two-phase column removal, but explicitly depends on \"stacked follow-up #59177.\"",
+          "justification": "Checks were \"SUCCESS,\" a human approved it, and the two-phase column removal avoids mid-rollout crashes, though the physical drop depended on stacked follow-up #59177.",
           "evidenceUrl": "https://github.com/PostHog/posthog/pull/53837",
           "basis": "fact"
         },
@@ -1468,26 +1468,26 @@
         "prNumber": 56727,
         "consequence": {
           "rating": 2,
-          "justification": "Auto-disabling permanently undeliverable subscriptions plausibly stops recurring retries, misleading SLO failures, and silent no-op deliveries while notifying owners.",
+          "justification": "Auto-disabling permanently undeliverable subscriptions plausibly stops recurring retries, improves failure-rate signal quality, and gives affected owners a recovery signal.",
           "evidenceUrl": "https://github.com/PostHog/posthog/pull/56727",
           "basis": "inference"
         },
         "reach": {
           "rating": 2,
-          "justification": "Backend delivery behavior, API handling, management UI, generated schemas, and tests are affected across the subscriptions product area.",
+          "justification": "The implementation crosses subscription delivery tasks, API behavior, management UI, generated schemas, and tests, reaching the subscriptions product area.",
           "evidenceUrl": "https://github.com/PostHog/posthog/pull/56727",
           "basis": "inference"
         },
         "leverage": {
-          "rating": 1,
-          "justification": "The implementation reuses the alert auto-disable pattern but remains primarily a targeted subscriptions workflow improvement.",
+          "rating": 2,
+          "justification": "It \"mirrors the alert auto-disable pattern\" and establishes reusable permanent-versus-transient failure handling for subscription delivery.",
           "evidenceUrl": "https://github.com/PostHog/posthog/pull/56727",
           "basis": "inference"
         },
         "riskReductionQuality": {
           "rating": 2,
-          "justification": "The record shows \"checks: SUCCESS\" and dedicated auto-disable tests, while also stating that \"Additional types / alignment will be done in a follow up PR.\"",
-          "evidenceUrl": "https://github.com/PostHog/posthog/pull/56772",
+          "justification": "Checks were \"SUCCESS\" and dedicated backend and frontend tests are listed, but additional alignment was deferred to follow-up PR #56772.",
+          "evidenceUrl": "https://github.com/PostHog/posthog/pull/56727",
           "basis": "fact"
         },
         "confidence": "medium"
@@ -1496,25 +1496,25 @@
         "prNumber": 59624,
         "consequence": {
           "rating": 2,
-          "justification": "Opening insight and dashboard subscriptions to free-tier organizations plausibly creates a meaningful new product capability for those users.",
+          "justification": "Making insight and dashboard subscriptions available on the \"free tier\" plausibly creates a meaningful new capability for free organizations while enforcing a usage cap.",
           "evidenceUrl": "https://github.com/PostHog/posthog/pull/59624",
           "basis": "inference"
         },
         "reach": {
           "rating": 2,
-          "justification": "The change crosses subscription APIs, billing-aware limits, insight entry points, subscription screens, paywall UI, schemas, stories, and tests.",
+          "justification": "The change affects subscription API enforcement, billing-aware limits, creation and editing UI, insight navigation, schemas, and tests across the subscriptions product area.",
           "evidenceUrl": "https://github.com/PostHog/posthog/pull/59624",
           "basis": "inference"
         },
         "leverage": {
           "rating": 2,
-          "justification": "A centralized subscription-limit check synchronized to the alerts allowance provides a reusable entitlement mechanism rather than a UI-only gate.",
+          "justification": "Reading the allowance \"live from the alert free-tier constant\" creates shared entitlement behavior that keeps alerts and subscriptions synchronized.",
           "evidenceUrl": "https://github.com/PostHog/posthog/pull/59624",
           "basis": "inference"
         },
         "riskReductionQuality": {
-          "rating": 3,
-          "justification": "The record shows \"checks: SUCCESS,\" a backend POST \"hard limit,\" fail-open frontend behavior, and explicit protection that \"Editing and viewing existing subscriptions is never gated.\"",
+          "rating": 2,
+          "justification": "Checks were \"SUCCESS,\" backend enforcement remains the \"hard limit,\" and test files cover limit logic and gating, although the body makes \"no manual testing\" claim.",
           "evidenceUrl": "https://github.com/PostHog/posthog/pull/59624",
           "basis": "fact"
         },
