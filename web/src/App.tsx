@@ -74,7 +74,9 @@ export function App() {
 
   const { snapshot } = state;
 
-  if (route === "#code-flow" && snapshot.churnGraph !== undefined) {
+  // Normalize hash variants like #code-flow/ or #code-flow?x=1.
+  const routePath = route.split(/[/?]/)[0];
+  if (routePath === "#code-flow" && snapshot.churnGraph !== undefined) {
     return <CodeFlowPage graph={snapshot.churnGraph} fixture={snapshot.fixture} />;
   }
 

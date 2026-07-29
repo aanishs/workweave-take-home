@@ -45,7 +45,17 @@ export function CodeFlowPage({ graph, fixture }: CodeFlowPageProps) {
   // and a purely built-upon author would otherwise collapse to a sliver.
   // Direction lives in `directed` and is phrased in the tooltip.
   const { authors, matrix, edges, directed } = useMemo(() => {
-    const clean = graph.topEdges.filter((e) => Number.isSafeInteger(e.lines));
+    // Defensive even where the schema already guarantees it: cross-author
+    // only, positive safe integers, exact (byPr, ofPr) duplicates aggregated.
+    const byPair = new Map<string, ChurnGraph["topEdges"][number]>();
+    for (const e of graph.topEdges) {
+      if (!Number.isSafeInteger(e.lines) || e.lines <= 0) continue;
+      if (e.byAuthor === e.ofAuthor) continue;
+      const k = `${e.byPr}->${e.ofPr}`;
+      const prev = byPair.get(k);
+      byPair.set(k, prev ? { ...prev, lines: prev.lines + e.lines } : e);
+    }
+    const clean = [...byPair.values()];
     const authorSet = new Set<string>();
     const directed = new Map<string, number>();
     for (const e of clean) {
@@ -65,7 +75,7 @@ export function CodeFlowPage({ graph, fixture }: CodeFlowPageProps) {
         matrix[c]![r] = (matrix[c]![r] ?? 0) + e.lines;
       }
     }
-    const edges = [...clean].sort((a, b) => b.lines - a.lines);
+    const edges = clean.sort((a, b) => b.lines - a.lines);
     return { authors, matrix, edges, directed };
   }, [graph]);
 
@@ -96,6 +106,14 @@ export function CodeFlowPage({ graph, fixture }: CodeFlowPageProps) {
         </div>
       </div>
 
+      <p className="flow-disclaimer">
+        <strong>
+          Descriptive only — never a measure of contributor quality and never an
+          input to the ranking.
+        </strong>{" "}
+        {graph.disclaimer}
+      </p>
+
       <div className="flow-self">
         <span className="flow-self-num num">{fmtInt(graph.selfIterationLines)}</span>{" "}
         lines superseded by their own authors — healthy iteration. The chord
@@ -108,7 +126,11 @@ export function CodeFlowPage({ graph, fixture }: CodeFlowPageProps) {
         </p>
       ) : (
         <div className="flow-grid">
-          <div className="flow-chord" aria-label="Chord diagram of cross-author code flow">
+          <div
+            className="flow-chord"
+            role="img"
+            aria-label={`Chord diagram of cross-author code flow between ${authors.length} authors. Ribbon width is the combined two-way volume for a pair; each direction is listed under Top flows.`}
+          >
             <ResponsiveChord
               data={matrix}
               keys={authors}
@@ -155,6 +177,10 @@ export function CodeFlowPage({ graph, fixture }: CodeFlowPageProps) {
           </div>
           <div className="flow-list">
             <h2 className="section-label">Top flows</h2>
+            <p className="flow-footnote">
+              Ribbon width shows a pair&rsquo;s combined two-way volume; each
+              direction is spelled out below and in the tooltips.
+            </p>
             <ol>
               {edges.slice(0, 8).map((e) => (
                 <li key={`${e.byPr}-${e.ofPr}`}>
@@ -180,13 +206,6 @@ export function CodeFlowPage({ graph, fixture }: CodeFlowPageProps) {
         </div>
       )}
 
-      <p className="flow-disclaimer">
-        <strong>
-          Descriptive only — never a measure of contributor quality and never an
-          input to the ranking.
-        </strong>{" "}
-        {graph.disclaimer}
-      </p>
     </div>
   );
 }
